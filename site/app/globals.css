@@ -256,6 +256,141 @@
   }
 }
 
+/* ---------- Método: palco com foto, botões e cartão (metodo.tsx) ----------
+   Celular: foto, botões e cartão um embaixo do outro. Computador (.metodo-palco--unico):
+   a foto ocupa o palco; botões no canto de cima e o cartão no canto de baixo.
+   A troca de foto é um cruzamento de opacidade. Sem JavaScript, o cartão mostra
+   todos os tópicos (o "um por vez" só vale sob html.js-motion). */
+.metodo-palco {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.metodo-fotos {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--tint);
+}
+.metodo-foto {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+.metodo-foto[data-ativa] {
+  opacity: 1;
+}
+.metodo-foto img {
+  object-fit: cover;
+}
+.metodo-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.metodo-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.metodo-botao {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--tint);
+  color: var(--muted-foreground);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.metodo-botao:hover {
+  color: var(--foreground);
+}
+.metodo-botao:active {
+  transform: scale(0.97);
+  transition-duration: 0ms;
+}
+.metodo-botao[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--foreground);
+}
+.metodo-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--field-foreground);
+  padding: clamp(22px, 2.4vw, 34px);
+}
+.metodo-pratica {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+html.js-motion .metodo-pratica:not([data-ativa]) {
+  display: none;
+}
+html.js-motion .metodo-pratica[data-ativa] {
+  animation: metodo-entra 380ms var(--ease-out);
+}
+@keyframes metodo-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (min-width: 1024px) {
+  .metodo-palco--unico {
+    position: relative;
+    height: min(86svh, 820px);
+  }
+  .metodo-palco--unico .metodo-fotos {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  /* no computador os botões ficam sobre a foto: fundo claro sólido para ler */
+  .metodo-palco--unico .metodo-botoes {
+    position: absolute;
+    top: clamp(16px, 2.5vw, 40px);
+    right: clamp(16px, 2.5vw, 40px);
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .metodo-palco--unico .metodo-grupo {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .metodo-palco--unico .metodo-botao {
+    background: var(--background);
+  }
+  .metodo-palco--unico .metodo-botao[aria-pressed="true"] {
+    background: var(--brand);
+  }
+  .metodo-palco--unico .metodo-painel {
+    position: absolute;
+    left: clamp(16px, 2.5vw, 40px);
+    bottom: clamp(16px, 2.5vw, 40px);
+    width: min(460px, calc(100% - 32px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metodo-foto {
+    transition: none;
+  }
+  html.js-motion .metodo-pratica[data-ativa] {
+    animation: none;
+  }
+}
+
 /* ---------- about: portrait as drop cap ---------- */
 .dropcap-portrait {
   float: left;

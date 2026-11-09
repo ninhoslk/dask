@@ -245,7 +245,7 @@ const definicoes = [
   secao({
     id: "metodo",
     nome: "Método (SAS e Árvore)",
-    descricao: "Os dois parceiros pedagógicos, com logo e link.",
+    descricao: "Os dois parceiros pedagógicos: cada tópico é um botão que troca a foto e o texto.",
     unica: true,
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Aprender fazendo, com método." },
@@ -268,13 +268,15 @@ const definicoes = [
       },
       {
         chave: "sasFotos",
-        rotulo: "SAS · fotos (1 grande e 2 quadradas)",
+        rotulo: "SAS · fotos (uma por tópico, na mesma ordem)",
+        ajuda: "A foto que aparece ao escolher cada tópico do SAS.",
         tipo: "imagens",
         fixo: true,
         padrao: [
           { src: "/fotos/sas-turma.jpg", alt: "Estudantes resolvendo exercícios juntos em sala de aula" },
           { src: "/fotos/realidade-virtual.jpg", alt: "Aluno do Dask usando óculos de realidade virtual em aula" },
           { src: "/fotos/sas-maker.jpg", alt: "Estudantes montando um projeto de cultura maker" },
+          { src: "/fotos/ciencia-colecao.jpg", alt: "Alunas do Dask observando a coleção de insetos no laboratório de ciências" },
         ],
       },
       { chave: "arvoreTitulo", rotulo: "Árvore · título", tipo: "texto", padrao: "Leitura todo dia, com a Árvore" },
@@ -291,7 +293,8 @@ const definicoes = [
       },
       {
         chave: "arvoreFotos",
-        rotulo: "Árvore · fotos (1 grande e 2 quadradas)",
+        rotulo: "Árvore · fotos (uma por tópico, na mesma ordem)",
+        ajuda: "A foto que aparece ao escolher cada tópico da Árvore.",
         tipo: "imagens",
         fixo: true,
         padrao: [
