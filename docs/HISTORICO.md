@@ -83,6 +83,16 @@ SAS, **sem criar foto nova**.
 17. O 21st.dev (Magic) e o Chrome DevTools MCP foram instalados mas **não usados**.
 18. O freio de tentativas de login do painel (`app/admin/login/acoes.ts`) fica na memória de cada instância do servidor; na Vercel cada instância conta separado. O limite por IP do próprio Supabase Auth continua valendo por trás. Para um freio único, seria preciso guardar as tentativas no banco (tabela + função), o que pede uma migração nova.
 
+## Seção Método refeita (nov/2026)
+
+Escolhida pelo cliente entre quatro maquetes (índice, mosaico, "uma aula", manchete): a
+"uma aula", com botões em vez de troca pela rolagem. Fundo claro (antes era azul, como
+Conquistas logo abaixo). No computador, uma foto grande com os 7 tópicos do SAS e da
+Árvore como botões no canto e um cartão azul com o tópico escolhido; no celular, um
+bloco para cada parceiro, com foto, botões e cartão próprios. Cada tópico usa a foto da
+mesma posição (o SAS ganhou a 4ª vaga, com a coleção de ciências como padrão). Sem
+JavaScript, o cartão mostra os 7 tópicos.
+
 ## Possíveis melhorias de design (auditoria de nov/2026)
 
 Medido no build de produção, em Chrome headless, nas larguras 1440, 768 e 390 px,

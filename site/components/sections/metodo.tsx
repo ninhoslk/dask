@@ -1,129 +1,130 @@
+"use client"
+
+import { useId, useState } from "react"
 import Image from "next/image"
 import { ArrowUpRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import type { ConteudoDe } from "@/lib/conteudo/esquema"
-import type { Imagem } from "@/lib/conteudo/esquema"
+import type { ConteudoDe, Imagem, Item } from "@/lib/conteudo/esquema"
 
-function Lista({ itens }: { itens: { titulo: string; texto: string }[] }) {
-  return (
-    <dl className="mt-8 flex max-w-[52ch] flex-col gap-7">
-      {itens.map((p, i) => (
-        <div
-          key={p.titulo}
-          data-reveal
-          style={{ "--d": `${120 + i * 70}ms` } as React.CSSProperties}
-          className="flex flex-col gap-1.5"
-        >
-          {/* título em cima e texto embaixo: o espaço entre itens (gap-7) é bem
-              maior que o de dentro (gap-1.5), então cada par se lê como um bloco */}
-          <dt className="text-lg font-semibold leading-snug text-brand">{p.titulo}</dt>
-          <dd className="leading-relaxed opacity-90">{p.texto}</dd>
-        </div>
-      ))}
-    </dl>
-  )
+// Método: a foto grande é o palco e cada tópico do SAS e da Árvore é um botão.
+// Ao clicar, a foto e o cartão azul trocam para aquele tópico.
+//   - Computador: um palco só, com os 7 botões no canto da foto.
+//   - Celular e tablet: um palco para o SAS e outro para a Árvore, cada um com
+//     a própria foto, os próprios botões e o próprio cartão.
+// Cada tópico usa a foto da mesma posição (sasFotos / arvoreFotos).
+// Só opacity e transform animam; com movimento reduzido, a troca é instantânea.
+// Sem JavaScript os botões não funcionam: então nada fica escondido e o cartão
+// mostra todos os tópicos (o "um por vez" só vale sob html.js-motion).
+
+type Parceiro = {
+  id: "sas" | "arvore"
+  nome: string
+  logo: React.ReactNode
+  site: string
+  botao: string
 }
 
-type Foto = Imagem & { className?: string }
+type Pratica = Item & { foto: Imagem; parceiro: Parceiro }
 
-// One partner: text with its logo on one side, a compact photo cluster on the
-// other (one wide picture beside two stacked squares), so both columns end at
-// about the same height. Logo and "Ver mais" open the partner's own site.
-function Parceiro({
-  nome,
-  verMais,
-  site,
-  logo,
-  titulo,
-  texto,
-  itens,
-  fotos,
-  invertido = false,
+const logoSas = <Image src="/logos/sas.png" alt="SAS Educação" width={201} height={88} className="h-8 w-auto" />
+const logoArvore = <Image src="/logos/arvore.svg" alt="Árvore" width={130} height={29} className="h-7 w-auto" />
+
+function praticasDe(itens: Item[], fotos: Imagem[], parceiro: Parceiro): Pratica[] {
+  return itens.map((it, i) => ({ ...it, foto: fotos[i % fotos.length], parceiro }))
+}
+
+function Palco({
+  praticas,
+  grupos,
   className,
+  tamanhoFoto,
 }: {
-  nome: string
-  verMais: string
-  site: string
-  logo: React.ReactNode
-  titulo: string
-  texto?: string
-  itens: { titulo: string; texto: string }[]
-  fotos: Foto[]
-  invertido?: boolean
+  praticas: Pratica[]
+  /** botões separados por parceiro (no computador, os dois grupos juntos) */
+  grupos: { parceiro: Parceiro; inicio: number; fim: number }[]
   className?: string
+  tamanhoFoto: string
 }) {
-  const [grande, ...pequenas] = fotos
+  const [ativa, setAtiva] = useState(0)
+  const painel = useId()
+  const atual = praticas[ativa]
+
   return (
-    <div className={cn("grid12 items-center gap-y-10", className)}>
-      <div className={cn("col-span-12 lg:col-span-6", invertido && "lg:order-last")}>
-        <a
-          href={site}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="logo-chip transition-transform duration-200 hover:scale-[1.03]"
-          aria-label={`Site do ${nome}`}
-          data-reveal
-        >
-          {logo}
-        </a>
-        <h3 className="mt-6 text-[clamp(26px,2.6vw,40px)] font-extrabold leading-[1.02] tracking-[-0.04em]" data-reveal>
-          {titulo}
-        </h3>
-        {texto && (
-          <p className="mt-4 max-w-[52ch]" data-reveal>
-            {texto}
-          </p>
-        )}
-        <Lista itens={itens} />
-        <a href={site} target="_blank" rel="noopener noreferrer" className="btn-action mt-8" data-reveal>
-          {verMais}
-          <ArrowUpRightIcon aria-hidden className="size-4" />
-        </a>
-      </div>
-      <div className="col-span-12 grid grid-cols-3 grid-rows-2 gap-4 md:gap-5 lg:col-span-6">
-        <figure className="media col-span-2 row-span-2" data-reveal>
-          <Image
-            src={grande.src}
-            alt={grande.alt}
-            width={1920}
-            height={1280}
-            sizes="(max-width: 1024px) 66vw, 32vw"
-            className={grande.className}
-          />
-        </figure>
-        {pequenas.map((f, i) => (
-          <figure
-            key={i}
-            className="media aspect-square"
-            data-reveal
-            style={{ "--d": `${90 + i * 70}ms` } as React.CSSProperties}
-          >
-            <Image src={f.src} alt={f.alt} width={1200} height={1200} sizes="(max-width: 1024px) 33vw, 16vw" className={f.className} />
+    <div className={cn("metodo-palco", className)}>
+      <div className="metodo-fotos">
+        {praticas.map((p, i) => (
+          <figure key={i} className="metodo-foto" data-ativa={i === ativa || undefined} aria-hidden={i !== ativa}>
+            <Image src={p.foto.src} alt={i === ativa ? p.foto.alt : ""} fill sizes={tamanhoFoto} />
           </figure>
         ))}
+      </div>
+
+      <div className="metodo-botoes">
+        {grupos.map((g) => (
+          <div key={g.parceiro.id} role="group" aria-label={g.parceiro.nome} className="metodo-grupo">
+            {praticas.slice(g.inicio, g.fim).map((p, k) => {
+              const i = g.inicio + k
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className="metodo-botao"
+                  aria-pressed={i === ativa}
+                  aria-controls={painel}
+                  onClick={() => setAtiva(i)}
+                >
+                  {p.titulo}
+                </button>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+
+      <div id={painel} className="metodo-painel" aria-live="polite">
+        {praticas.map((p, i) => (
+          <div key={i} className="metodo-pratica" data-ativa={i === ativa || undefined}>
+            <span className="logo-chip self-start px-3.5! py-2.5!">{p.parceiro.logo}</span>
+            <h4 className="text-[clamp(26px,2.6vw,40px)] font-extrabold leading-[1.02] tracking-[-0.04em]">{p.titulo}</h4>
+            <p className="opacity-90">{p.texto}</p>
+          </div>
+        ))}
+        <a
+          href={atual.parceiro.site}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link inline-flex items-center gap-1.5 self-start font-semibold"
+        >
+          {atual.parceiro.botao}
+          <ArrowUpRightIcon aria-hidden className="size-4" />
+        </a>
       </div>
     </div>
   )
 }
 
 export function Metodo({ c }: { c: ConteudoDe<"metodo"> }) {
-  const [sas1, sas2, sas3] = c.sasFotos
-  const [arv1, arv2, arv3] = c.arvoreFotos
+  const sas: Parceiro = { id: "sas", nome: "SAS Educação", logo: logoSas, site: c.sasLink, botao: c.sasBotao }
+  const arvore: Parceiro = { id: "arvore", nome: "Árvore", logo: logoArvore, site: c.arvoreLink, botao: c.arvoreBotao }
+  const doSas = praticasDe(c.sasItens, c.sasFotos, sas)
+  const daArvore = praticasDe(c.arvoreItens, c.arvoreFotos, arvore)
+  const todas = [...doSas, ...daArvore]
+
   return (
     <section
       data-encaixe
       id="metodo"
       aria-labelledby="metodo-title"
-      className="frame bg-field text-field-foreground"
+      className="frame"
       style={{ paddingBlock: "var(--section-gap)" }}
     >
-      <div className="flex flex-col gap-6">
-        <h2 id="metodo-title" className="head" data-reveal>
+      <div className="grid12 items-end gap-y-6">
+        <h2 id="metodo-title" className="head col-span-12 lg:col-span-7" data-reveal>
           {c.titulo}
         </h2>
         <p
-          className="lead max-w-[64ch]"
+          className="lead col-span-12 text-muted-foreground lg:col-span-5"
           data-reveal
           style={{ "--d": "80ms" } as React.CSSProperties}
         >
@@ -131,29 +132,36 @@ export function Metodo({ c }: { c: ConteudoDe<"metodo"> }) {
         </p>
       </div>
 
-      <Parceiro
-        nome="SAS Educação"
-        verMais={c.sasBotao}
-        site={c.sasLink}
-        logo={<Image src="/logos/sas.png" alt="SAS Educação" width={201} height={88} className="h-10 w-auto md:h-12" />}
-        titulo={c.sasTitulo}
-        itens={c.sasItens}
-        fotos={[sas1, sas2, sas3]}
-        className="mt-14 md:mt-20"
-      />
+      {/* computador: um palco com os 7 tópicos. O "hidden" fica num invólucro
+          porque .metodo-palco (globals.css, fora das camadas) define display */}
+      <div className="mt-10 hidden md:mt-14 lg:block">
+        <Palco
+          className="metodo-palco--unico"
+          praticas={todas}
+          grupos={[
+            { parceiro: sas, inicio: 0, fim: doSas.length },
+            { parceiro: arvore, inicio: doSas.length, fim: todas.length },
+          ]}
+          tamanhoFoto="(max-width: 1023px) 1px, 96vw"
+        />
+      </div>
 
-      <Parceiro
-        nome="Árvore"
-        verMais={c.arvoreBotao}
-        site={c.arvoreLink}
-        logo={<Image src="/logos/arvore.svg" alt="Árvore" width={130} height={29} className="h-8 w-auto md:h-9" />}
-        titulo={c.arvoreTitulo}
-        texto={c.arvoreTexto}
-        itens={c.arvoreItens}
-        fotos={[arv1, arv2, { ...arv3, className: arv3.src === "/fotos/arvore-leitura.jpg" ? "object-[70%_50%]" : undefined }]}
-        invertido
-        className="mt-16 md:mt-24 lg:mt-32"
-      />
+      {/* celular e tablet: um palco para cada parceiro */}
+      <div className="mt-10 flex flex-col gap-16 md:mt-14 lg:hidden">
+        <div className="flex flex-col gap-5" data-reveal>
+          <h3 className="text-[clamp(26px,5vw,36px)] font-extrabold leading-[1.05] tracking-[-0.04em]">{c.sasTitulo}</h3>
+          <Palco praticas={doSas} grupos={[{ parceiro: sas, inicio: 0, fim: doSas.length }]} tamanhoFoto="(min-width: 1024px) 1px, 100vw" />
+        </div>
+        <div className="flex flex-col gap-5" data-reveal>
+          <h3 className="text-[clamp(26px,5vw,36px)] font-extrabold leading-[1.05] tracking-[-0.04em]">{c.arvoreTitulo}</h3>
+          <p className="text-muted-foreground">{c.arvoreTexto}</p>
+          <Palco
+            praticas={daArvore}
+            grupos={[{ parceiro: arvore, inicio: 0, fim: daArvore.length }]}
+            tamanhoFoto="(min-width: 1024px) 1px, 100vw"
+          />
+        </div>
+      </div>
     </section>
   )
 }
