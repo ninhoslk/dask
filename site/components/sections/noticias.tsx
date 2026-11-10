@@ -26,7 +26,7 @@ export function Noticias({ c, noticias }: { c: ConteudoDe<"noticias">; noticias:
 
   return (
     <section
-      data-encaixe
+      data-sem-encaixe
       id="noticias"
       aria-labelledby="noticias-title"
       className="frame"
