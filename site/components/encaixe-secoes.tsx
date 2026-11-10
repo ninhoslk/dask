@@ -10,8 +10,10 @@ import { aoMudarRolagem } from "@/lib/rolagem"
 // (inércia incluída, e com o dedo fora da tela), mede a página e pergunta à
 // regra de lib/encaixe.ts para onde deslizar. A regra (o que é "perto",
 // zonas livres, fim das seções altas) está lá, com testes.
-// Vale no computador e no celular. Com movimento reduzido, não age.
+// Só vale no computador: no celular (tela estreita ou toque como entrada
+// principal) a rolagem é sempre livre. Com movimento reduzido, não age.
 const pausa = 140
+const consultaCelular = "(max-width: 767px), (pointer: coarse)"
 
 const faixas = (seletor: string): Faixa[] =>
   [...document.querySelectorAll<HTMLElement>(seletor)].map((el) => {
@@ -22,6 +24,7 @@ const faixas = (seletor: string): Faixa[] =>
 export function EncaixeSecoes() {
   useEffect(() => {
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const celular = window.matchMedia(consultaCelular)
     let lenis: Lenis | undefined
     let espera = 0
     let ultimaPosicao = window.scrollY
@@ -37,7 +40,7 @@ export function EncaixeSecoes() {
 
     const conferir = () => {
       espera = 0
-      if (reduzido.matches || tocando || encaixando || !direcao) return
+      if (reduzido.matches || celular.matches || tocando || encaixando || !direcao) return
       if (lenis && Math.abs(lenis.targetScroll - lenis.scroll) >= 1) return
       const tela = window.innerHeight
       if (zonaLivreNaTela(faixas("[data-sem-encaixe]"), tela)) return
