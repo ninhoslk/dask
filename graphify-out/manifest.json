@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "site/components/sections/contato.tsx": {
-    "mtime": 1794412351.6972318,
-    "seen": 1794413974.6665344,
-    "ast_hash": "40b4c2c0c94ac1d1882b8961051249eb",
+    "mtime": 1794415502.5187445,
+    "seen": 1794415582.3102634,
+    "ast_hash": "5bbbe1dfb7c2a96d58f062aaf8c8330e",
     "semantic_hash": ""
   },
   "site/components/sections/ensino.tsx": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/esquema.ts": {
-    "mtime": 1794412568.5241454,
-    "seen": 1794413974.6743217,
-    "ast_hash": "666d7527c222453f5c3cee315a8daeea",
+    "mtime": 1794415502.520785,
+    "seen": 1794415582.322749,
+    "ast_hash": "2b2e7a9d8d518283a46a01bc426dadd2",
     "semantic_hash": ""
   },
   "site/lib/conteudo/obter.ts": {

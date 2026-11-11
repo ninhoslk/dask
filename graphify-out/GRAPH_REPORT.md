@@ -1,17 +1,17 @@
 # Graph Report - Dask  (2026-11-11)
 
 ## Corpus Check
-- 149 files · ~110,363 words
+- 149 files · ~110,102 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .css 1)
 
 ## Summary
-- 922 nodes · 2549 edges · 36 communities (28 shown, 8 thin omitted)
+- 922 nodes · 2546 edges · 36 communities (28 shown, 8 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 48 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b8d632d5`
+- Built from commit: `4a8dd893`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -196,13 +196,13 @@ Nodes (4): vite-tsconfig-paths, vitest, vite-tsconfig-paths@^5.1.4, vitest@^3.2.
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `package.json`, `ensino.tsx`, `site-header.tsx`, `hero-cinematico.tsx`, `encaixe-secoes.tsx`, `documento.ts`, `next`, `editor.tsx`, `dependencies`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+  _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `next` to `package.json`, `ensino.tsx`, `site-header.tsx`, `react`, `encaixe-secoes.tsx`, `admin/acoes.ts`, `dependencies`?**
   _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Should `ensino.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05403447776329132 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.053599884108358684 - nodes in this community are weakly interconnected._
 - **Why does `CLAUDE.md — Colégio Dask` connect `CLAUDE.md — Colégio Dask` to `README.md`, `react`?**
   _High betweenness centrality (0.077) - this node is a cross-community bridge._
 - **Should `hero-cinematico.tsx` be split into smaller, more focused modules?**

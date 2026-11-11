@@ -420,14 +420,9 @@ const definicoes = [
   secao({
     id: "contato",
     nome: "Contato e localização",
-    descricao: "Convite para visita, contatos, fachada e mapa.",
+    descricao: "Fachada e mapa de localização.",
     unica: true,
     campos: [
-      { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Venha nos visitar" },
-      { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "Conheça as salas, o laboratório, a quadra e as pessoas que vão acompanhar seu filho." },
-      { chave: "botao", rotulo: "Botão do WhatsApp", tipo: "texto", padrao: "Agende a visita pelo WhatsApp", ajuda: "O número, o e-mail e o horário vêm de Informações do site → Contatos." },
-      { chave: "emailTexto", rotulo: "Texto antes do e-mail", tipo: "texto", padrao: "Ou escreva para" },
-      { chave: "foto", rotulo: "Foto pequena", tipo: "imagem", padrao: { src: "/fotos/campus.jpg", alt: "Alunos no gramado do campus do Colégio Dask" } },
       { chave: "tituloLocal", rotulo: "Título da localização", tipo: "texto", padrao: "Onde estamos" },
       { chave: "botaoMapa", rotulo: "Botão do mapa", tipo: "texto", padrao: "Como chegar" },
       { chave: "fachada", rotulo: "Foto da fachada", tipo: "imagem", padrao: { src: "/fotos/fachada.jpg", alt: "Vista aérea da fachada do Colégio Dask, com a praça das palmeiras na entrada" } },
