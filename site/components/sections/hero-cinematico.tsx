@@ -77,7 +77,12 @@ export function HeroCinematico({ c }: { c: ConteudoDe<"abertura"> }) {
   const [primeiroFrame, setPrimeiroFrame] = useState(false)
 
   useEffect(() => {
-    if (parada) return
+    // com o JavaScript no ar, o texto passa a ser o do ponto certo da rolagem
+    // (antes disso o CSS o esconde, para não piscar o primeiro texto)
+    if (parada) {
+      secaoRef.current?.setAttribute("data-pronto", "")
+      return
+    }
 
     const secao = secaoRef.current
     const canvas = canvasRef.current
@@ -175,6 +180,7 @@ export function HeroCinematico({ c }: { c: ConteudoDe<"abertura"> }) {
     iniciarSequencia(escolherSequencia())
     ajustarCanvas()
     atualizar()
+    secao.setAttribute("data-pronto", "")
 
     window.addEventListener("scroll", agendar, { passive: true })
     window.addEventListener("resize", aoRedimensionar)

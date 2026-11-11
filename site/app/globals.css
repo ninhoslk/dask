@@ -650,6 +650,19 @@ html.lenis {
     padding-right: 66px;
   }
 }
+/* Antes do JavaScript (recarregar a página no meio da abertura): nenhum texto
+   aparece, para o primeiro não piscar por cima do ponto certo. Quando o script
+   termina, ele marca data-pronto. Se o script não vier, o primeiro texto
+   aparece sozinho depois de 3 s. */
+.cine[data-modo="animado"]:not([data-pronto]) .cine-bloco:first-child {
+  opacity: 0;
+  animation: cine-revela 1ms 3s forwards;
+}
+@keyframes cine-revela {
+  to {
+    opacity: 1;
+  }
+}
 /* before the script runs only the opening text shows */
 .cine-bloco:not(:first-child) {
   opacity: 0;

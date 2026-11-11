@@ -64,6 +64,10 @@ Comandos ffmpeg exatos: `site/public/hero/README.md`.
 - Ao redimensionar, troca de sequência se cruzar 768 px e reajusta o canvas.
 - Ao desmontar: remove os listeners, cancela o rAF e restaura a altura.
 
+### Recarregar no meio da abertura
+
+Antes do JavaScript terminar, o CSS esconde o primeiro texto (`.cine:not([data-pronto]) .cine-bloco:first-child`); o script marca `data-pronto` depois de calcular o ponto certo da rolagem. Assim, quem recarrega a página em "A porta está aberta." não vê "Evoluir para transformar." piscar. Se o script não vier, o texto aparece sozinho depois de 3 s.
+
 ### Movimento reduzido
 
 Com `prefers-reduced-motion: reduce` (lido via `useSyncExternalStore`, então reage

@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "site/components/sections/hero-cinematico.tsx": {
-    "mtime": 1794412136.8783934,
-    "seen": 1794413974.6672168,
-    "ast_hash": "5bb87c8c9a2eddbe8a0cad504a16e7d1",
+    "mtime": 1794415938.2025118,
+    "seen": 1794416023.1665905,
+    "ast_hash": "6f00e68ec0981fb924ce7bfe5e08f5c8",
     "semantic_hash": ""
   },
   "site/components/sections/hero.tsx": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "docs/ANIMACOES.md": {
-    "mtime": 1794413947.8491447,
-    "seen": 1794413974.6810646,
-    "ast_hash": "7431e5a2a0e57a9227bb80c2501c3b88",
+    "mtime": 1794415977.4792018,
+    "seen": 1794416023.1898112,
+    "ast_hash": "a2c68f35c80407930fca20a12b5f715b",
     "semantic_hash": ""
   },
   "docs/ARQUITETURA.md": {
