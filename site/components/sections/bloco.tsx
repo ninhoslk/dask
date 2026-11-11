@@ -43,7 +43,7 @@ export function Bloco({ c }: { c: Conteudo }) {
           <h2 id={id} className="head">
             <Linhas texto={txt(c, "titulo")} />
           </h2>
-          {txt(c, "texto") && <p className="lead max-w-[42ch] whitespace-pre-line">{txt(c, "texto")}</p>}
+          {txt(c, "texto") && <p className="lead texto-corrido max-w-[42ch] whitespace-pre-line">{txt(c, "texto")}</p>}
           <BotaoDaSecao c={c} className="self-start" />
         </div>
         <figure

@@ -48,6 +48,7 @@ import {
   type Versao,
 } from "@/app/admin/acoes"
 import { EditorCampo } from "@/components/admin/campos"
+import { EditorDeElemento, Montagem, rotuloDoElemento } from "@/components/admin/montagem"
 import type { DaPrevia, ParaPrevia } from "@/components/admin/previa-ao-vivo"
 import { Button } from "@/components/ui/button"
 import {
@@ -79,6 +80,11 @@ import { tipoDaSecao, type Campo, type IdSecao, type Valor } from "@/lib/conteud
 import {
   acrescentarSecao,
   alternarSecao,
+  duplicarElemento,
+  elementosDa,
+  moverElementoNaSecao,
+  mudarElemento,
+  removerElemento,
   duplicarSecao,
   moverSecao,
   mudarCampo as mudarCampoDaSecao,
@@ -111,15 +117,20 @@ export function Editor({
   pagina,
   inicial,
   publicado,
+  modo = "secoes",
 }: {
   pagina: Pagina
   inicial: { doc: DocDaPagina; versao: string | null }
   publicado: DocDaPagina
+  /** "montagem": a aba Montagem visual (árvore de seções e elementos arrastáveis) */
+  modo?: "secoes" | "montagem"
 }) {
   const [doc, setDoc] = useState<DocDaPagina>(inicial.doc)
   const [passado, setPassado] = useState<DocDaPagina[]>([])
   const [futuro, setFuturo] = useState<DocDaPagina[]>([])
   const [selecionada, setSelecionada] = useState<string | null>(null)
+  // elemento escolhido numa Seção livre (aba Montagem visual)
+  const [elemento, setElemento] = useState<{ secao: string; id: string } | null>(null)
   const [tela, setTela] = useState<Tela>("desktop")
   const [estado, setEstado] = useState<Estado>("salvo")
   const [noAr, setNoAr] = useState(publicado)
@@ -197,8 +208,8 @@ export function Editor({
   }, [doc, pagina, paraPrevia, salvar])
 
   useEffect(() => {
-    paraPrevia({ tipo: "selecionar", id: pagina === "home" ? selecionada : null })
-  }, [selecionada, pagina, paraPrevia])
+    paraPrevia({ tipo: "selecionar", id: pagina === "home" ? selecionada : null, elemento: pagina === "home" ? elemento?.id ?? null : null })
+  }, [selecionada, elemento, pagina, paraPrevia])
 
   // somebody else saved or published: follow along, or warn if there is local work
   useEffect(() => {
@@ -273,6 +284,21 @@ export function Editor({
       const m = e.data as DaPrevia
       if (m?.tipo === "pronto") paraPrevia({ tipo: "documento", pagina, doc: docRef.current })
       if (pagina !== "home") return
+      if (m?.tipo === "elemento") {
+        const d = docRef.current as Documento
+        if (!elementosDa(d, m.secao).some((x) => x._id === m.id)) return
+        if (m.acao === "selecionar") {
+          setSelecionada(null)
+          setElemento({ secao: m.secao, id: m.id })
+        }
+        if (m.acao === "subir" || m.acao === "descer") naHome((x) => moverElementoNaSecao(x, m.secao, m.id, m.acao === "subir" ? -1 : 1))
+        if (m.acao === "duplicar") naHome((x) => duplicarElemento(x, m.secao, m.id).doc)
+        if (m.acao === "remover") {
+          setElemento(null)
+          naHome((x) => removerElemento(x, m.secao, m.id))
+        }
+        return
+      }
       const existe = typeof m?.id === "string" && (docRef.current as Documento).secoes.some((s) => s.id === m.id)
       if (!existe) return
       if (m.tipo === "selecionar") setSelecionada(m.id)
@@ -283,7 +309,7 @@ export function Editor({
     }
     window.addEventListener("message", aoReceber)
     return () => window.removeEventListener("message", aoReceber)
-  }, [pagina, paraPrevia, mover, alternar, duplicar, remover])
+  }, [pagina, paraPrevia, mover, alternar, duplicar, remover, naHome])
 
   const desfazer = useCallback(() => {
     if (!passado.length) return
@@ -358,19 +384,35 @@ export function Editor({
   if (pagina === "site" && selecionada && selecionada in grupoPorId) {
     const id = selecionada as IdGrupo
     const g = grupoPorId[id]
-    const alterados = (doc as ConfigDoc).grupos[id] ?? {}
-    painel = { titulo: g.nome, descricao: g.descricao, campos: g.campos, valores: resolverConfig(doc as ConfigDoc)[id], alterados }
-    mudarCampo = (chave, v) =>
+    const config = resolverConfig(doc as ConfigDoc)
+    const alteradosDe = (grupo: IdGrupo) => (doc as ConfigDoc).grupos[grupo] ?? {}
+    // campos de outro grupo mostrados aqui ganham a chave "grupo:campo"
+    const refs = (g.referencias ?? []).flatMap((r) => {
+      const campo = grupoPorId[r.grupo].campos.find((x) => x.chave === r.chave)
+      return campo ? [{ ...campo, chave: `${r.grupo}:${r.chave}`, rotulo: r.rotulo ?? campo.rotulo, ajuda: r.ajuda ?? campo.ajuda }] : []
+    })
+    const valores: Record<string, Valor> = { ...config[id] }
+    const alterados: Record<string, Valor> = { ...alteradosDe(id) }
+    for (const r of g.referencias ?? []) {
+      valores[`${r.grupo}:${r.chave}`] = config[r.grupo][r.chave]
+      if (r.chave in alteradosDe(r.grupo)) alterados[`${r.grupo}:${r.chave}`] = alteradosDe(r.grupo)[r.chave]
+    }
+    painel = { titulo: g.nome, descricao: g.descricao, campos: [...g.campos, ...refs], valores, alterados }
+    mudarCampo = (chaveCompleta, v) => {
+      const [grupo, chave] = chaveCompleta.includes(":") ? (chaveCompleta.split(":") as [IdGrupo, string]) : [id, chaveCompleta]
       mudar((d) => {
         const c = d as ConfigDoc
-        const campos = { ...(c.grupos[id] ?? {}) }
+        const campos = { ...(c.grupos[grupo] ?? {}) }
         if (v === undefined) delete campos[chave]
         else campos[chave] = v
-        return { grupos: { ...c.grupos, [id]: campos } }
+        return { grupos: { ...c.grupos, [grupo]: campos } }
       })
+    }
   }
 
   const sel = painel
+  const elementoAtual =
+    pagina === "home" && elemento ? elementosDa(doc as Documento, elemento.secao).find((e) => e._id === elemento.id) : undefined
   const pendenteDePublicar = !igual(normalizarDa(pagina, doc), normalizarDa(pagina, noAr))
 
   return (
@@ -438,7 +480,38 @@ export function Editor({
         )}
 
         <div className="min-h-0 flex-1 overflow-y-auto p-4">
-          {sel ? (
+          {pagina === "home" && elemento && elementoAtual ? (
+            <div className="flex flex-col gap-5">
+              <button
+                type="button"
+                onClick={() => setElemento(null)}
+                className="inline-flex items-center gap-1 self-start text-sm font-semibold text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeftIcon aria-hidden className="size-4" />
+                {modo === "montagem" ? "Montagem" : "Todas as seções"}
+              </button>
+              <div>
+                <h2 className="text-lg font-extrabold tracking-[-0.02em]">{rotuloDoElemento(elementoAtual)}</h2>
+                <p className="text-sm text-muted-foreground">Elemento de uma seção livre.</p>
+              </div>
+              <EditorDeElemento
+                key={elementoAtual._id}
+                el={elementoAtual}
+                aoMudar={(novo) => naHome((d) => mudarElemento(d, elemento.secao, elemento.id, novo))}
+                aoMover={(direcao) => naHome((d) => moverElementoNaSecao(d, elemento.secao, elemento.id, direcao))}
+                aoDuplicar={() => {
+                  const { id } = duplicarElemento(doc as Documento, elemento.secao, elemento.id)
+                  naHome((d) => duplicarElemento(d, elemento.secao, elemento.id).doc)
+                  if (id) setElemento({ secao: elemento.secao, id })
+                }}
+                aoRemover={() => {
+                  if (!window.confirm("Remover este elemento? Dá para desfazer com Ctrl+Z.")) return
+                  naHome((d) => removerElemento(d, elemento.secao, elemento.id))
+                  setElemento(null)
+                }}
+              />
+            </div>
+          ) : sel ? (
             <div className="flex flex-col gap-5">
               <button
                 type="button"
@@ -465,6 +538,23 @@ export function Editor({
                 ))}
               </FieldGroup>
             </div>
+          ) : pagina === "home" && modo === "montagem" ? (
+            <Montagem
+              doc={doc as Documento}
+              aoMudar={naHome}
+              aoSelecionarSecao={(id) => {
+                setElemento(null)
+                setSelecionada(id)
+              }}
+              aoSelecionarElemento={(secao, id) => {
+                setSelecionada(null)
+                setElemento({ secao, id })
+              }}
+              aoAlternar={alternar}
+              aoRemoverSecao={remover}
+              aoDuplicarSecao={duplicar}
+              elementoSelecionado={elemento}
+            />
           ) : pagina === "home" ? (
             <Estrutura
               doc={doc as Documento}

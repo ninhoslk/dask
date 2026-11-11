@@ -26,11 +26,15 @@ import { contatoDe } from "@/lib/conteudo/dados"
 // escreve direto no DOM, sem re-render do React.
 
 const consultaReduzido = "(prefers-reduced-motion: reduce)"
-const assinarReduzido = (aviso: () => void) => {
-  const mq = window.matchMedia(consultaReduzido)
+// no celular a abertura é uma foto parada com o primeiro texto (sem o voo pela rolagem)
+const consultaCelular = `(max-width: ${larguraMobile - 1}px)`
+const assinar = (consulta: string) => (aviso: () => void) => {
+  const mq = window.matchMedia(consulta)
   mq.addEventListener("change", aviso)
   return () => mq.removeEventListener("change", aviso)
 }
+const assinarReduzido = assinar(consultaReduzido)
+const assinarCelular = assinar(consultaCelular)
 
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v))
 
@@ -57,17 +61,23 @@ export function HeroCinematico({ c }: { c: ConteudoDe<"abertura"> }) {
   const barraRef = useRef<HTMLDivElement>(null)
   const dicaRef = useRef<HTMLDivElement>(null)
   const blocosRef = useRef<(HTMLDivElement | null)[]>([])
-  // "estatico": prefers-reduced-motion; fica só o poster e o primeiro texto
+  // "estatico": movimento reduzido ou celular; fica só o poster e o primeiro texto
   const reduzido = useSyncExternalStore(
     assinarReduzido,
     () => window.matchMedia(consultaReduzido).matches,
     () => false
   )
-  const modo = reduzido ? "estatico" : "animado"
+  const celular = useSyncExternalStore(
+    assinarCelular,
+    () => window.matchMedia(consultaCelular).matches,
+    () => false
+  )
+  const parada = reduzido || celular
+  const modo = parada ? "estatico" : "animado"
   const [primeiroFrame, setPrimeiroFrame] = useState(false)
 
   useEffect(() => {
-    if (reduzido) return
+    if (parada) return
 
     const secao = secaoRef.current
     const canvas = canvasRef.current
@@ -176,7 +186,7 @@ export function HeroCinematico({ c }: { c: ConteudoDe<"abertura"> }) {
       window.removeEventListener("resize", aoRedimensionar)
       secao.style.height = ""
     }
-  }, [reduzido])
+  }, [parada])
 
   const estatico = modo === "estatico"
 
@@ -218,7 +228,8 @@ export function HeroCinematico({ c }: { c: ConteudoDe<"abertura"> }) {
             <p className="lead mt-6 max-w-[36ch] text-white/90">
               {c.texto1}
             </p>
-            {estatico && (
+            {/* no celular só o título e o texto, como pedido; com movimento reduzido no computador, o botão também */}
+            {estatico && !celular && (
               <a
                 href={whatsappVisita}
                 target="_blank"

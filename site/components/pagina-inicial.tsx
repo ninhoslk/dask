@@ -11,6 +11,7 @@ import { Apresentacao } from "@/components/sections/hero"
 import { HeroCinematico } from "@/components/sections/hero-cinematico"
 import { Metodo } from "@/components/sections/metodo"
 import { Noticias } from "@/components/sections/noticias"
+import { SecaoLivre } from "@/components/sections/livre"
 import { Showcase } from "@/components/sections/showcase"
 import type { SecaoResolvida } from "@/lib/conteudo/documento"
 import type { IdSecao } from "@/lib/conteudo/esquema"
@@ -43,6 +44,7 @@ export function PaginaInicial({
     contato: (s) => <Contato c={s.c} />,
     bloco: (s) => <Bloco c={s.c} />,
     chamada: (s) => <Chamada c={s.c} />,
+    livre: (s) => <SecaoLivre c={s.c} editavel={editavel} />,
   }
 
   return (

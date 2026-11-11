@@ -9,7 +9,8 @@ fotos e o tour 360°, sem mexer em código.
 | Aba | Para quê |
 | --- | --- |
 | **Página inicial** (`/admin`) | Prévia ao vivo da home (computador, tablet, celular). Clique numa seção na prévia (ou na lista) para editar textos, títulos, fotos, botões, links e listas. Arraste para mudar a ordem; olho para ocultar/mostrar; **Adicionar seção** ("Texto e imagem", "Chamada com botão"), **Duplicar** e **Remover**, também pela barra que aparece sobre a seção na prévia. Desfazer/refazer (Ctrl+Z / Ctrl+Y), "Original" volta um campo ao texto de fábrica, rascunho salvo sozinho, botão **Publicar**, histórico de publicações. |
-| **Informações do site** (`/admin/site`) | O que vale para todas as páginas: identidade e endereço (nome, logos, CNPJ), contatos e horário de atendimento, redes sociais, **menu do topo** (abas, Área do aluno, botão de visita), **segmentos e coordenação** (séries, coordenador, telefone/WhatsApp, horário, documentos), Central do aluno (cartões e textos), rodapé, títulos das páginas e do Google, **cores** e cantos arredondados. Mesma prévia, rascunho e publicação da home. |
+| **Montagem visual** (`/admin/montagem`) | Montagem estilo Elementor: árvore com todas as seções e os elementos das **seções livres**. Arraste seções para reordenar e elementos (título, destaque, texto, imagem, botão, espaço) para reposicionar, inclusive de uma seção livre para outra. Clique num elemento (na árvore ou na prévia) para editar texto, imagem, link, largura (inteira, metade, um terço, dois terços) e alinhamento; a prévia mostra o contorno e uma barra (↑ ↓ Duplicar Remover Editar). Usa o mesmo rascunho, histórico, desfazer e publicação da página inicial. |
+| **Informações do site** (`/admin/site`) | O que vale para todas as páginas: identidade e endereço (nome, logos, CNPJ), contatos e horário de atendimento, redes sociais, **menu do topo** (abas, Área do aluno, botão de visita), **segmentos e coordenação** (séries, coordenador, telefone/WhatsApp, horário, documentos), Central do aluno (cartões, textos e, no mesmo grupo, **materiais e coordenação por segmento**: links de materiais do EF1, EF2 e EM, nomes, telefones e horários das coordenações), rodapé, títulos das páginas e do Google, **cores** e cantos arredondados. Mesma prévia, rascunho e publicação da home. |
 | **Notícias** | Criar, editar, despublicar e apagar notícias (as 265 do blog antigo já vêm importadas). A lista se atualiza sozinha quando outra pessoa mexe. |
 | **Mídia** | Enviar fotos (JPG/PNG/WebP/AVIF/GIF, até 8 MB), copiar o endereço, apagar. |
 | **Tour 360°** | Endereço do tour (ou o código `<iframe>`) e ativar. Hoje aponta para https://colegio-dask-tour.vercel.app (exportação do Panoee, ver [`tour/README.md`](../tour/README.md)). A página pública `/tour-360` só carrega o tour quando o visitante clica; se o site do tour proibir ser incorporado, mostra um botão para abrir em outra aba. |
@@ -45,6 +46,9 @@ WhatsApp são montados sozinhos.
   (Schibsted Grotesk) e uma escala própria; trocar pelo painel quebraria o
   título de duas linhas e o carregamento rápido. Cores e cantos, sim.
 - Páginas novas inteiras ainda não se criam pelo painel.
+- O reposicionamento livre de elementos vale para as **seções livres**; nas
+  seções originais o painel muda conteúdo e linhas (ex.: as linhas de cada
+  cartão do Ensino: séries, coordenador, atendimento, horário, cargo).
 
 ## Como funciona
 
@@ -118,6 +122,17 @@ A chave `service_role` **nunca** entra no site.
 - **Upload**: bucket aceita só imagens (sem SVG) até 8 MB, nome aleatório.
 - **Login**: mensagem genérica (não revela se o e-mail existe), freio de
   tentativas por IP além do limite do Supabase Auth, registro na auditoria.
+- **Cadastro público fechado no banco** (migração `20261111120000_bloqueia_cadastro_publico.sql`):
+  conta criada pela API pública sem confirmação é recusada; "Add user" com
+  Auto Confirm e convites continuam funcionando.
+- **Login**: toda tentativa errada demora 1,2 s; o IP vem do `x-real-ip` da
+  Vercel (não falsificável); conta que existe mas não é da equipe recebe a
+  mesma mensagem da senha errada.
+- **Tour 360° (SSRF)**: a checagem do endereço do tour só aceita https, sem
+  IP literal nem porta, resolve o DNS e recusa IP interno, e não segue
+  redirecionamento.
+- **Dependências**: `npm audit --omit=dev` sem vulnerabilidades (11/nov/2026).
+- **Pendente no painel do Supabase**: ligar "Leaked password protection".
 - **Cabeçalhos**: CSP, HSTS, `X-Frame-Options: SAMEORIGIN`, `nosniff`,
   `Referrer-Policy`, `Permissions-Policy`; `/admin` com `no-store` e `noindex`.
 

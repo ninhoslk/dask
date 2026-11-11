@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react"
 import Image from "next/image"
-import { ArrowUpRightIcon } from "lucide-react"
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import type { ConteudoDe, Imagem, Item } from "@/lib/conteudo/esquema"
@@ -74,7 +74,9 @@ function Palco({
                   aria-controls={painel}
                   onClick={() => setAtiva(i)}
                 >
-                  {p.titulo}
+                  <span>{p.titulo}</span>
+                  {/* seta: deixa claro que o tópico é clicável */}
+                  <ArrowRightIcon aria-hidden className="metodo-seta size-4 shrink-0" />
                 </button>
               )
             })}
@@ -87,7 +89,7 @@ function Palco({
           <div key={i} className="metodo-pratica" data-ativa={i === ativa || undefined}>
             <span className="logo-chip self-start px-3.5! py-2.5!">{p.parceiro.logo}</span>
             <h4 className="text-[clamp(26px,2.6vw,40px)] font-extrabold leading-[1.02] tracking-[-0.04em]">{p.titulo}</h4>
-            <p className="opacity-90">{p.texto}</p>
+            <p className="texto-corrido opacity-90">{p.texto}</p>
           </div>
         ))}
         <a
@@ -113,7 +115,6 @@ export function Metodo({ c }: { c: ConteudoDe<"metodo"> }) {
 
   return (
     <section
-      data-encaixe
       id="metodo"
       aria-labelledby="metodo-title"
       className="frame"

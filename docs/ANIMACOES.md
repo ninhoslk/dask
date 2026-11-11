@@ -17,6 +17,8 @@ Princípios (valem para qualquer animação nova):
 Arquivos: `components/sections/hero-cinematico.tsx`, `lib/hero-cinematico.ts`,
 bloco `.cine*` no `globals.css`, frames em `public/hero/`.
 
+> **Celular (até 767 px):** desde 11/nov/2026 a abertura é **parada**, como no movimento reduzido: um quadro do vídeo com "Evoluir para transformar." e a linha de Dracena, altura de uma tela, sem canvas nem frames. O vídeo por scroll vale a partir de 768 px.
+
 ### O que o visitante vê
 
 Tela cheia com o voo de drone até a porta do colégio. Ao rolar, o voo avança; ao
@@ -128,7 +130,7 @@ registra elementos adicionados depois. O estado escondido só existe sob
 | Faixa de fotos (Apresentação e Contato) | Corre sozinha 60 s por volta; no Contato corre ao contrário. Pausa com o mouse em cima, com o foco do teclado e com um toque ou Enter (que alterna), exigência da WCAG 2.2.2 | `.faixa*`, `faixa-fotos.tsx`, `faixa-pausavel.tsx` |
 | Cabeçalho que volta | Depois que o cabeçalho da página sai da tela, o mesmo cabeçalho reaparece preso no topo quando a pessoa rola para cima e some quando ela desce (só `transform`/`opacity`; escondido fica `visibility: hidden` + `inert`) | `.cabecalho-fixo`, `cabecalho-fixo.tsx` |
 | Toque | Links de texto, chips, itens do menu e cartões de notícia escurecem na hora em que são pressionados (`:active`); no toque, links ganham área clicável de ~44 px sem mudar o desenho (`.link::after`, `.alvo-toque`) | `globals.css` |
-| Encaixe automático das seções | Na home, **só no computador** (no celular, tela até 767 px ou toque como entrada principal, a rolagem é sempre livre). Quando a rolagem para de vez (inércia incluída, dedo fora da tela), a página desliza 0,55 s até o ponto de encaixe mais próximo: o começo de cada elemento `[data-encaixe]` (Apresentação, Escola, Método, Conquistas, Contato) e, nos mais altos que a tela, também o fim. Descendo, age a até 30% de uma tela antes do ponto ou 10% depois; subindo, o inverso; no meio de uma seção alta não há ponto. Não age enquanto um `[data-sem-encaixe]` ocupa 25% da tela ou mais (abertura em vídeo, "Nossa história", Ensino "Séries, horários e coordenação", robótica, Notícias). Um novo giro, toque ou tecla cancela. Com movimento reduzido, não age | `encaixe-secoes.tsx` |
+| Encaixe automático das seções | Na home, **só no computador** (no celular, tela até 767 px ou toque como entrada principal, a rolagem é sempre livre). Quando a rolagem para de vez (inércia incluída, dedo fora da tela), a página desliza 0,55 s até o ponto de encaixe mais próximo: o começo de cada elemento `[data-encaixe]` (Apresentação, Escola, Conquistas, Contato; o Método saiu em 11/nov/2026) e, nos mais altos que a tela, também o fim. Descendo, age a até 30% de uma tela antes do ponto ou 10% depois; subindo, o inverso; no meio de uma seção alta não há ponto. Não age enquanto um `[data-sem-encaixe]` ocupa 25% da tela ou mais (abertura em vídeo, "Nossa história", Ensino "Séries, horários e coordenação", robótica, Notícias). Um novo giro, toque ou tecla cancela. Com movimento reduzido, não age | `encaixe-secoes.tsx` |
 | Cartões do Ensino | Ao escolher a série (ou clicar num cartão apagado), a faixa desliza (`transform`, 700 ms) até o cartão daquele segmento ficar no centro; os outros ficam a 35% de opacidade e 94% do tamanho. Com movimento reduzido, a troca é instantânea | `.cartoes-ensino*`, `.cartao-ensino`, `ensino.tsx` |
 | Foto do Contato | Deriva lenta (zoom e deslocamento, 14 s, vai e volta) | `.drift` |
 | Botões de ação | Press (`scale(.97)`) e hover | `.btn-action` |

@@ -296,6 +296,10 @@
   gap: 8px;
 }
 .metodo-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   min-height: 44px;
   border-radius: 999px;
   padding: 10px 16px;
@@ -312,6 +316,13 @@
 }
 .metodo-botao:hover {
   color: var(--foreground);
+}
+.metodo-seta {
+  transition: transform 160ms var(--ease-out);
+}
+.metodo-botao:hover .metodo-seta,
+.metodo-botao[aria-pressed="true"] .metodo-seta {
+  transform: translateX(3px);
 }
 .metodo-botao:active {
   transform: scale(0.97);
@@ -383,12 +394,23 @@ html.js-motion .metodo-pratica[data-ativa] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .metodo-foto {
+  .metodo-foto,
+  .metodo-seta {
     transition: none;
   }
   html.js-motion .metodo-pratica[data-ativa] {
     animation: none;
   }
+}
+
+/* ---------- texto corrido: justificado, com hifenização (pt-BR) ----------
+   Só em parágrafos de leitura (notícia, Método, seções livres), nunca em títulos. */
+.texto-corrido,
+.noticia-texto p,
+.noticia-texto li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* ---------- about: portrait as drop cap ---------- */
@@ -528,6 +550,13 @@ html.lenis {
 }
 .cine[data-modo="estatico"] {
   height: 100svh;
+}
+/* no celular a abertura é sempre a foto parada: a altura já vem certa do
+   servidor, sem pular quando o JavaScript troca para o modo estático */
+@media (max-width: 767px) {
+  .cine {
+    height: 100svh;
+  }
 }
 .cine-palco {
   position: sticky;

@@ -1,5 +1,5 @@
 import { novaSecao, type Documento, type SecaoDoc } from "@/lib/conteudo/documento"
-import { tipoDaSecao, type IdSecao, type Valor } from "@/lib/conteudo/esquema"
+import { tipoDaSecao, type IdSecao, type Registro, type Valor } from "@/lib/conteudo/esquema"
 
 // O que o painel pode fazer com o documento da home, como funções puras:
 // recebem o documento e devolvem o próximo (ou o mesmo, quando a operação
@@ -104,4 +104,107 @@ export function acrescentarSecao(doc: Documento, tipo: IdSecao): { doc: Document
   if (!tiposDisponiveis(doc).includes(tipo)) return { doc, id: null }
   const nova = novaSecao(tipo, doc.secoes.map((s) => s.id))
   return { doc: com(doc, [...doc.secoes, nova]), id: nova.id }
+}
+
+// ---------------------------------------------------------------- elementos (Seção livre)
+// Os elementos ficam no campo "elementos" da seção. Enquanto ninguém mexeu,
+// valem os do padrão do esquema; a primeira mudança grava a lista inteira.
+
+const ehLivre = (s: SecaoDoc | undefined) => s?.tipo === "livre"
+
+/** Elementos de uma seção livre (os gravados ou os do padrão). */
+export function elementosDa(doc: Documento, secaoId: string): Registro[] {
+  const s = achar(doc, secaoId)
+  if (!ehLivre(s)) return []
+  const gravados = s!.campos.elementos
+  if (Array.isArray(gravados)) return gravados as Registro[]
+  const padrao = tipoDaSecao.livre.campos.find((c) => c.chave === "elementos")?.padrao
+  return structuredClone((padrao ?? []) as Registro[])
+}
+
+const comElementos = (doc: Documento, secaoId: string, lista: Registro[]) =>
+  mudarCampo(doc, secaoId, "elementos", lista)
+
+const idNovo = (existentes: string[]) => {
+  let n = existentes.length + 1
+  while (existentes.includes(`el-${n}`)) n++
+  return `el-${n}`
+}
+const todosOsIds = (doc: Documento) =>
+  doc.secoes.filter(ehLivre).flatMap((s) => elementosDa(doc, s.id).map((e) => e._id))
+
+/** Acrescenta um elemento do tipo pedido no fim da seção; devolve o documento e o id. */
+export function acrescentarElemento(doc: Documento, secaoId: string, tipo: string): { doc: Documento; id: string | null } {
+  if (!ehLivre(achar(doc, secaoId))) return { doc, id: null }
+  const id = idNovo(todosOsIds(doc))
+  const textoInicial: Record<string, string> = {
+    titulo: "Novo título",
+    texto: "Novo texto.",
+    botao: "Saiba mais",
+    destaque: "Uma frase em destaque.",
+  }
+  const novo: Registro = {
+    _id: id,
+    ativo: true,
+    tipo,
+    texto: textoInicial[tipo] ?? "",
+    link: "",
+    acao: "link",
+    largura: "inteira",
+    alinhamento: "esquerda",
+  }
+  return { doc: comElementos(doc, secaoId, [...elementosDa(doc, secaoId), novo]), id }
+}
+
+/** Muda partes de um elemento (texto, largura, imagem…). */
+export function mudarElemento(doc: Documento, secaoId: string, id: string, parte: Partial<Registro>): Documento {
+  const lista = elementosDa(doc, secaoId)
+  if (!lista.some((e) => e._id === id)) return doc
+  return comElementos(doc, secaoId, lista.map((e) => (e._id === id ? ({ ...e, ...parte, _id: e._id } as Registro) : e)))
+}
+
+/** Sobe (-1) ou desce (1) o elemento dentro da seção. */
+export function moverElementoNaSecao(doc: Documento, secaoId: string, id: string, direcao: -1 | 1): Documento {
+  const lista = [...elementosDa(doc, secaoId)]
+  const i = lista.findIndex((e) => e._id === id)
+  const j = i + direcao
+  if (i < 0 || j < 0 || j >= lista.length) return doc
+  ;[lista[i], lista[j]] = [lista[j], lista[i]]
+  return comElementos(doc, secaoId, lista)
+}
+
+/**
+ * Arrastar: leva o elemento para a seção `destino`, na posição `indice` (pode
+ * ser a mesma seção). Só entre seções livres.
+ */
+export function moverElemento(doc: Documento, origem: string, id: string, destino: string, indice: number): Documento {
+  if (!ehLivre(achar(doc, origem)) || !ehLivre(achar(doc, destino))) return doc
+  const de = elementosDa(doc, origem)
+  const el = de.find((e) => e._id === id)
+  if (!el) return doc
+  const semEle = de.filter((e) => e._id !== id)
+  if (origem === destino) {
+    const lista = [...semEle]
+    lista.splice(Math.max(0, Math.min(indice, lista.length)), 0, el)
+    return comElementos(doc, origem, lista)
+  }
+  const para = [...elementosDa(doc, destino)]
+  para.splice(Math.max(0, Math.min(indice, para.length)), 0, el)
+  return comElementos(comElementos(doc, origem, semEle), destino, para)
+}
+
+/** Cópia do elemento logo abaixo dele, com id novo. */
+export function duplicarElemento(doc: Documento, secaoId: string, id: string): { doc: Documento; id: string | null } {
+  const lista = elementosDa(doc, secaoId)
+  const i = lista.findIndex((e) => e._id === id)
+  if (i < 0) return { doc, id: null }
+  const novoId = idNovo(todosOsIds(doc))
+  const copia = { ...structuredClone(lista[i]), _id: novoId }
+  return { doc: comElementos(doc, secaoId, [...lista.slice(0, i + 1), copia, ...lista.slice(i + 1)]), id: novoId }
+}
+
+export function removerElemento(doc: Documento, secaoId: string, id: string): Documento {
+  const lista = elementosDa(doc, secaoId)
+  if (!lista.some((e) => e._id === id)) return doc
+  return comElementos(doc, secaoId, lista.filter((e) => e._id !== id))
 }

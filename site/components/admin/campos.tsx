@@ -527,7 +527,7 @@ function CartaoRegistro({
   )
 }
 
-function EditorSubcampo({ sub, registro, aoMudar }: { sub: Subcampo; registro: Registro; aoMudar: (r: Registro) => void }) {
+export function EditorSubcampo({ sub, registro, aoMudar }: { sub: Subcampo; registro: Registro; aoMudar: (r: Registro) => void }) {
   const id = `sub-${registro._id}-${sub.chave}`
   const v = registro[sub.chave]
   const por = (x: Registro[string]) => aoMudar({ ...registro, [sub.chave]: x })

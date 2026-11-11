@@ -21,6 +21,12 @@ export type Grupo = Omit<TipoSecao, "id"> & {
   id: IdGrupo
   /** página mostrada na prévia ao editar este grupo */
   previa: "home" | "central"
+  /**
+   * Campos de outro grupo que também aparecem aqui para editar (o dado continua
+   * num lugar só). Ex.: os materiais e a coordenação, que ficam em Segmentos,
+   * aparecem também na Central do aluno.
+   */
+  referencias?: { grupo: IdGrupo; chave: string; rotulo?: string; ajuda?: string }[]
 }
 
 export const icones: Opcao[] = [
@@ -173,7 +179,7 @@ export const grupos: Grupo[] = [
   },
   {
     id: "segmentos",
-    nome: "Segmentos e coordenação",
+    nome: "Segmentos, materiais e coordenação",
     descricao: "Séries, coordenadores, telefones, horários e documentos de cada segmento.",
     previa: "home",
     campos: [
@@ -230,8 +236,16 @@ export const grupos: Grupo[] = [
   {
     id: "central",
     nome: "Central do aluno",
-    descricao: "Página com os acessos, os documentos e a coordenação.",
+    descricao: "Acessos, materiais (EF1, EF2 e EM) e coordenação de cada segmento.",
     previa: "central",
+    referencias: [
+      {
+        grupo: "segmentos",
+        chave: "lista",
+        rotulo: "Materiais e coordenação por segmento",
+        ajuda: "Abra um segmento para mudar os links dos materiais (Documentos), acrescentar ou remover materiais e trocar nome, telefone e horário de quem coordena. É o mesmo dado de Segmentos e coordenação: muda aqui, muda lá e no Ensino da home.",
+      },
+    ],
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Central do aluno" },
       { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "Acessos do dia a dia, documentos de cada segmento e quem procurar na coordenação." },
@@ -267,7 +281,17 @@ export const grupos: Grupo[] = [
     descricao: "Links, rótulo do telefone e créditos no fim de todas as páginas.",
     previa: "home",
     campos: [
-      { chave: "rotuloTelefone", rotulo: "Rótulo do telefone grande", tipo: "texto", padrao: "Secretaria" },
+      {
+        chave: "numeroGrande",
+        rotulo: "Número grande do rodapé",
+        tipo: "escolha",
+        padrao: "whatsapp",
+        opcoes: [
+          { valor: "whatsapp", rotulo: "WhatsApp da secretaria (abre a conversa)" },
+          { valor: "telefone", rotulo: "Telefone fixo da secretaria (liga)" },
+        ],
+      },
+      { chave: "rotuloTelefone", rotulo: "Rótulo do número grande", tipo: "texto", padrao: "WhatsApp da secretaria" },
       { chave: "topo", rotulo: "Link “voltar ao topo”", tipo: "texto", padrao: "Voltar ao topo" },
       {
         chave: "links",
@@ -283,7 +307,7 @@ export const grupos: Grupo[] = [
           { rotulo: "Trabalhe conosco", link: contato.trabalheConosco, novaAba: true },
         ]),
       },
-      { chave: "creditos", rotulo: "Créditos das fotos", tipo: "texto", padrao: "Fotos: Colégio Dask e SAS Educação" },
+      { chave: "creditos", rotulo: "Créditos (vazio = não aparece)", tipo: "texto", padrao: "" },
     ],
   },
   {

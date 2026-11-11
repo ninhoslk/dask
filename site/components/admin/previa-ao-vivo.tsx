@@ -25,7 +25,8 @@ import type { NoticiaCartao } from "@/lib/noticias-tipos"
 // informações do site), e cada editor manda o seu.
 export type ParaPrevia =
   | { tipo: "documento"; pagina: "home" | "site"; doc: unknown }
-  | { tipo: "selecionar"; id: string | null; rolar?: boolean }
+  | { tipo: "selecionar"; id: string | null; elemento?: string | null; rolar?: boolean }
+export type AcaoDoElemento = "selecionar" | "subir" | "descer" | "duplicar" | "remover"
 export type DaPrevia =
   | { tipo: "pronto"; id?: undefined }
   | { tipo: "selecionar"; id: string }
@@ -33,8 +34,19 @@ export type DaPrevia =
   | { tipo: "alternar"; id: string }
   | { tipo: "duplicar"; id: string }
   | { tipo: "remover"; id: string }
+  | { tipo: "elemento"; acao: AcaoDoElemento; secao: string; id: string }
 
 type Caixa = { id: string; top: number; left: number; width: number; height: number }
+
+/** Elemento de Seção livre sob o ponteiro (ou o pedido), com a seção dele. */
+type CaixaElemento = Caixa & { secao: string }
+function caixaDoElemento(el: Element | null): CaixaElemento | null {
+  const alvo = el?.closest<HTMLElement>("[data-elemento]")
+  const secao = alvo?.closest<HTMLElement>("[data-secao]")?.dataset.secao
+  if (!alvo || !secao) return null
+  const r = alvo.getBoundingClientRect()
+  return { id: alvo.dataset.elemento!, secao, top: r.top, left: r.left, width: r.width, height: r.height }
+}
 
 function caixaDa(el: Element | null): Caixa | null {
   const invólucro = el?.closest<HTMLElement>("[data-secao]")
@@ -60,6 +72,9 @@ export function PreviaAoVivo({
   const [selecionada, setSelecionada] = useState<string | null>(null)
   const [hover, setHover] = useState<Caixa | null>(null)
   const [fixa, setFixa] = useState<Caixa | null>(null)
+  const [elementoSel, setElementoSel] = useState<string | null>(null)
+  const [hoverEl, setHoverEl] = useState<CaixaElemento | null>(null)
+  const [fixoEl, setFixoEl] = useState<CaixaElemento | null>(null)
   const ponteiro = useRef<{ x: number; y: number } | null>(null)
 
   const enviar = (m: DaPrevia) => window.parent.postMessage(m, window.location.origin)
@@ -75,6 +90,7 @@ export function PreviaAoVivo({
       }
       if (m?.tipo === "selecionar") {
         setSelecionada(m.id)
+        setElementoSel(m.elemento ?? null)
         if (m.id && m.rolar) {
           const el = document.querySelector(`[data-secao="${CSS.escape(m.id)}"]`)?.firstElementChild
           el?.scrollIntoView({ behavior: "instant", block: "start" })
@@ -94,6 +110,8 @@ export function PreviaAoVivo({
       const p = ponteiro.current
       setHover(p ? caixaDa(document.elementFromPoint(p.x, p.y)) : null)
       setFixa(selecionada ? caixaDa(document.querySelector(`[data-secao="${CSS.escape(selecionada)}"] > *`)) : null)
+      setHoverEl(p ? caixaDoElemento(document.elementFromPoint(p.x, p.y)) : null)
+      setFixoEl(elementoSel ? caixaDoElemento(document.querySelector(`[data-elemento="${CSS.escape(elementoSel)}"]`)) : null)
     }
     const agendar = () => {
       if (!frame) frame = requestAnimationFrame(medir)
@@ -111,6 +129,13 @@ export function PreviaAoVivo({
       const alvo = e.target as HTMLElement
       if (alvo.closest("[data-barra-previa]")) return
       if (alvo.closest("a")) e.preventDefault()
+      // um elemento de seção livre: escolhe o elemento, não a seção inteira
+      const el = caixaDoElemento(alvo)
+      if (el) {
+        setElementoSel(el.id)
+        enviar({ tipo: "elemento", acao: "selecionar", secao: el.secao, id: el.id })
+        return
+      }
       const c = caixaDa(alvo)
       if (c) {
         setSelecionada(c.id)
@@ -131,10 +156,12 @@ export function PreviaAoVivo({
       window.removeEventListener("resize", agendar)
       document.removeEventListener("click", clicar, true)
     }
-  }, [selecionada, home])
+  }, [selecionada, elementoSel, home])
 
   const config = resolverConfig(site)
   const caixa = hover ?? fixa
+  // sobre um elemento de seção livre, a barra é a do elemento
+  const caixaEl = hoverEl ?? fixoEl
   const secaoDa = (id: string) => home.secoes.find((s) => s.id === id)
   const tipoDa = (id: string) => {
     const s = secaoDa(id)
@@ -159,8 +186,41 @@ export function PreviaAoVivo({
       )}
       <SiteFooter />
 
-      {pagina === "home" && fixa && fixa.id !== caixa?.id && <Contorno caixa={fixa} forte />}
-      {pagina === "home" && caixa && tipoDa(caixa.id) && (
+      {pagina === "home" && fixoEl && fixoEl.id !== hoverEl?.id && <Contorno caixa={fixoEl} forte />}
+      {pagina === "home" && caixaEl && (
+        <>
+          <Contorno caixa={caixaEl} forte={caixaEl.id === elementoSel} />
+          <div
+            data-barra-previa
+            className="fixed z-[100] flex items-center gap-1 rounded-b-lg bg-field px-2 py-1 text-xs font-semibold text-field-foreground"
+            style={{ top: Math.max(0, caixaEl.top), left: Math.max(0, caixaEl.left + 8) }}
+          >
+            <span className="px-1">Elemento</span>
+            {(
+              [
+                ["subir", "↑", "Subir elemento"],
+                ["descer", "↓", "Descer elemento"],
+                ["duplicar", "Duplicar", "Duplicar elemento"],
+                ["remover", "Remover", "Remover elemento"],
+                ["selecionar", "Editar", "Editar elemento"],
+              ] as const
+            ).map(([acao, texto, rotulo]) => (
+              <BotaoBarra
+                key={acao}
+                rotulo={rotulo}
+                onClick={() => {
+                  if (acao === "selecionar") setElementoSel(caixaEl.id)
+                  enviar({ tipo: "elemento", acao, secao: caixaEl.secao, id: caixaEl.id })
+                }}
+              >
+                {texto}
+              </BotaoBarra>
+            ))}
+          </div>
+        </>
+      )}
+      {pagina === "home" && !caixaEl && fixa && fixa.id !== caixa?.id && <Contorno caixa={fixa} forte />}
+      {pagina === "home" && !caixaEl && caixa && tipoDa(caixa.id) && (
         <>
           <Contorno caixa={caixa} forte={caixa.id === selecionada} />
           <div

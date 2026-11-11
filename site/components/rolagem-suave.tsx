@@ -8,10 +8,12 @@ import { definirRolagem } from "@/lib/rolagem"
 
 // Rolagem com inércia, nos mesmos parâmetros da ONFORM (lerp 0,085). O toque
 // continua nativo (syncTouch desligado) e listas, diálogos e campos de texto
-// rolam sozinhos. O painel administrativo usa a rolagem do navegador. Com movimento reduzido, a rolagem fica a do navegador.
+// rolam sozinhos. O painel administrativo e as páginas de notícias usam a
+// rolagem do navegador (pedido da escola: notícias sem ajuste de rolagem). Com movimento reduzido, a rolagem fica a do navegador.
 export function RolagemSuave() {
   const caminho = usePathname()
-  const noPainel = caminho?.startsWith("/admin") ?? false
+  // painel e notícias usam a rolagem do navegador, sem inércia
+  const semInercia = Boolean(caminho?.startsWith("/admin") || caminho?.startsWith("/noticias"))
   const instancia = useRef<Lenis | undefined>(undefined)
 
   // Troca de página: o Next já pôs a rolagem no lugar certo (topo, âncora ou a
@@ -26,7 +28,7 @@ export function RolagemSuave() {
   }, [caminho])
 
   useEffect(() => {
-    if (noPainel) return
+    if (semInercia) return
     const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)")
     let lenis: Lenis | undefined
     let frame = 0
@@ -68,7 +70,7 @@ export function RolagemSuave() {
       instancia.current = undefined
       definirRolagem(undefined)
     }
-  }, [noPainel])
+  }, [semInercia])
 
   return null
 }

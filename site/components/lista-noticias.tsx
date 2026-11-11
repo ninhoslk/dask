@@ -1,6 +1,6 @@
 "use client"
 
-import { useDeferredValue, useMemo, useState } from "react"
+import { useDeferredValue, useMemo, useSyncExternalStore } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { SearchIcon } from "lucide-react"
@@ -14,12 +14,53 @@ const POR_VEZ = 12
 
 const semAcento = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
 
+// Filtros e "Carregar mais" ficam na sessão do navegador: ao abrir uma notícia
+// e voltar, a lista tem o mesmo tamanho de antes e a página volta ao mesmo
+// ponto (components/memoria-da-rolagem.tsx). No servidor vale o estado inicial.
+type Estado = { categoria: (typeof categorias)[number]; ano: string; busca: string; mostrar: number }
+const CHAVE = "lista-noticias"
+const INICIAL = JSON.stringify({ categoria: "Todas", ano: "Todos", busca: "", mostrar: POR_VEZ } satisfies Estado)
+const ouvintes = new Set<() => void>()
+const assinar = (f: () => void) => {
+  ouvintes.add(f)
+  return () => {
+    ouvintes.delete(f)
+  }
+}
+const lerEstado = () => {
+  try {
+    return sessionStorage.getItem(CHAVE) ?? INICIAL
+  } catch {
+    return INICIAL
+  }
+}
+function gravarEstado(e: Estado) {
+  try {
+    sessionStorage.setItem(CHAVE, JSON.stringify(e))
+  } catch {}
+  ouvintes.forEach((f) => f())
+}
+function validar(bruto: string): Estado {
+  const padrao = JSON.parse(INICIAL) as Estado
+  try {
+    const o = JSON.parse(bruto) as Partial<Estado>
+    return {
+      categoria: categorias.includes(o.categoria as Estado["categoria"]) ? (o.categoria as Estado["categoria"]) : padrao.categoria,
+      ano: typeof o.ano === "string" ? o.ano : padrao.ano,
+      busca: typeof o.busca === "string" ? o.busca.slice(0, 200) : "",
+      mostrar: typeof o.mostrar === "number" && o.mostrar >= POR_VEZ ? Math.min(o.mostrar, 2000) : POR_VEZ,
+    }
+  } catch {
+    return padrao
+  }
+}
+
 // Todas as notícias, com filtro por assunto, ano e busca, 12 por vez.
 export function ListaNoticias({ noticias }: { noticias: NoticiaCartao[] }) {
-  const [categoria, setCategoria] = useState<(typeof categorias)[number]>("Todas")
-  const [ano, setAno] = useState<string>("Todos")
-  const [busca, setBusca] = useState("")
-  const [mostrar, setMostrar] = useState(POR_VEZ)
+  const bruto = useSyncExternalStore(assinar, lerEstado, () => INICIAL)
+  const estado = useMemo(() => validar(bruto), [bruto])
+  const { categoria, ano, busca, mostrar } = estado
+  const mudar = (parte: Partial<Estado>) => gravarEstado({ ...estado, ...parte })
   const termo = useDeferredValue(busca)
 
   const anos = useMemo(
@@ -37,10 +78,8 @@ export function ListaNoticias({ noticias }: { noticias: NoticiaCartao[] }) {
     )
   }, [noticias, categoria, ano, termo])
 
-  const filtrar = (f: () => void) => {
-    f()
-    setMostrar(POR_VEZ)
-  }
+  // filtro novo começa de novo nas 12 primeiras
+  const filtrar = (parte: Partial<Estado>) => mudar({ ...parte, mostrar: POR_VEZ })
 
   return (
     <div className="mt-14">
@@ -51,7 +90,7 @@ export function ListaNoticias({ noticias }: { noticias: NoticiaCartao[] }) {
               key={c}
               type="button"
               aria-pressed={categoria === c}
-              onClick={() => filtrar(() => setCategoria(c))}
+              onClick={() => filtrar({ categoria: c })}
               className={cn("filtro", categoria === c && "filtro-ativo")}
             >
               {c}
@@ -65,7 +104,7 @@ export function ListaNoticias({ noticias }: { noticias: NoticiaCartao[] }) {
           <select
             id="ano"
             value={ano}
-            onChange={(e) => filtrar(() => setAno(e.target.value))}
+            onChange={(e) => filtrar({ ano: e.target.value })}
             className="h-11 rounded-full border border-input bg-background px-4 font-semibold"
           >
             {anos.map((a) => (
@@ -79,7 +118,7 @@ export function ListaNoticias({ noticias }: { noticias: NoticiaCartao[] }) {
             <Input
               type="search"
               value={busca}
-              onChange={(e) => filtrar(() => setBusca(e.target.value))}
+              onChange={(e) => filtrar({ busca: e.target.value })}
               placeholder="Buscar notícia…"
               aria-label="Buscar notícia"
               className="h-11 w-64 rounded-full pl-10 text-base"
@@ -123,7 +162,7 @@ export function ListaNoticias({ noticias }: { noticias: NoticiaCartao[] }) {
 
       {mostrar < filtradas.length && (
         <div className="mt-14 flex justify-center">
-          <button type="button" className="btn-action" onClick={() => setMostrar((m) => m + POR_VEZ)}>
+          <button type="button" className="btn-action" onClick={() => mudar({ mostrar: mostrar + POR_VEZ })}>
             Mostrar mais notícias
           </button>
         </div>

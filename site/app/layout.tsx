@@ -5,6 +5,7 @@ import "./globals.css"
 import { BotoesFlutuantes } from "@/components/botoes-flutuantes"
 import { CabecalhoFixo } from "@/components/cabecalho-fixo"
 import { ConfigSite } from "@/components/config-site"
+import { MemoriaDaRolagem } from "@/components/memoria-da-rolagem"
 import { Motion } from "@/components/motion"
 import { RolagemSuave } from "@/components/rolagem-suave"
 import { temaCss } from "@/lib/conteudo/dados"
@@ -40,7 +41,9 @@ export default async function RootLayout({
 }>) {
   const cfg = await configPublicada()
   return (
-    <html lang="pt-BR" className={schibsted.variable}>
+    // data-scroll-behavior: o Next desliga a rolagem suave do CSS durante a troca
+    // de página, para a página nova abrir no topo (e o "voltar" no ponto certo)
+    <html lang="pt-BR" className={schibsted.variable} data-scroll-behavior="smooth">
       <head>
         <style id="tema">{temaCss(cfg)}</style>
       </head>
@@ -58,6 +61,7 @@ export default async function RootLayout({
         </ConfigSite>
         <Motion />
         <RolagemSuave />
+        <MemoriaDaRolagem />
       </body>
     </html>
   )

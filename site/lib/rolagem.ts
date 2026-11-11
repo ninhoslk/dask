@@ -19,6 +19,12 @@ export function aoMudarRolagem(f: (l: Lenis | undefined) => void) {
   }
 }
 
+/** Vai direto para a posição, sem animação (e acerta a inércia, se houver). */
+export function rolarImediato(y: number) {
+  window.scrollTo({ top: y, behavior: "instant" })
+  instancia?.scrollTo(y, { immediate: true, force: true })
+}
+
 export function rolarPara(alvo: number | HTMLElement) {
   if (instancia) {
     instancia.scrollTo(alvo)

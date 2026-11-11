@@ -14,6 +14,10 @@ export function SiteFooter() {
   const c = contatoDe(cfg)
   const logo = img(cfg.identidade, "logoBranco")
   const r = cfg.rodape
+  // o número grande abre o WhatsApp (padrão) ou liga para o fixo, conforme o painel
+  const peloWhatsapp = txt(r, "numeroGrande") !== "telefone" && Boolean(c.whatsapp)
+  const numero = peloWhatsapp ? c.whatsapp : c.telefone
+  const destino = peloWhatsapp ? c.whatsappVisita : c.telefoneHref
   return (
     <footer
       aria-label="Rodapé"
@@ -48,14 +52,15 @@ export function SiteFooter() {
         </a>
       </div>
 
-      {c.telefone && (
+      {numero && (
         <div className="mt-auto pt-24">
           <p className="small mb-2 opacity-80">{txt(r, "rotuloTelefone")}</p>
           <a
-            href={c.telefoneHref}
+            href={destino}
+            {...(peloWhatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="display block text-[12vw] whitespace-nowrap text-brand hover:underline hover:decoration-4 hover:underline-offset-8 md:text-[9vw]"
           >
-            {c.telefone}
+            {numero}
           </a>
         </div>
       )}

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 
 const abas = [
   { href: "/admin", rotulo: "Página inicial" },
+  { href: "/admin/montagem", rotulo: "Montagem visual" },
   { href: "/admin/site", rotulo: "Informações do site" },
   { href: "/admin/noticias", rotulo: "Notícias" },
   { href: "/admin/midia", rotulo: "Mídia" },

@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest"
 
 import { documentoPadrao } from "@/lib/conteudo/documento"
 import {
+  acrescentarElemento,
   acrescentarSecao,
+  duplicarElemento,
+  elementosDa,
+  moverElemento,
+  moverElementoNaSecao,
+  mudarElemento,
+  removerElemento,
   alternarSecao,
   duplicarSecao,
   moverSecao,
@@ -92,7 +99,7 @@ describe("acrescentar, duplicar e remover", () => {
   it("não acrescenta uma seção única que já está na página, nem a abertura", () => {
     expect(acrescentarSecao(doc, "metodo")).toEqual({ doc, id: null })
     expect(acrescentarSecao(doc, "abertura")).toEqual({ doc, id: null })
-    expect(tiposDisponiveis(doc)).toEqual(["bloco", "chamada"])
+    expect([...tiposDisponiveis(doc)].sort()).toEqual(["bloco", "chamada", "livre"])
   })
 
   it("depois de removida, a seção única volta a poder ser acrescentada", () => {
@@ -121,5 +128,61 @@ describe("acrescentar, duplicar e remover", () => {
   it("seções únicas não se duplicam", () => {
     expect(podeDuplicar(doc, "metodo")).toBe(false)
     expect(duplicarSecao(doc, "metodo")).toBe(doc)
+  })
+})
+
+describe("elementos da seção livre (montagem visual)", () => {
+  const comDuas = () => {
+    const a = acrescentarSecao(doc, "livre")
+    const b = acrescentarSecao(a.doc, "livre")
+    return { d: b.doc, s1: a.id!, s2: b.id! }
+  }
+  const ids = (d: Parameters<typeof elementosDa>[0], s: string) => elementosDa(d, s).map((e) => e._id)
+
+  it("uma seção livre nova começa com os elementos do padrão", () => {
+    const { d, s1 } = comDuas()
+    expect(elementosDa(d, s1).map((e) => e.tipo)).toEqual(["titulo", "texto"])
+  })
+
+  it("acrescenta um elemento no fim, com id único entre todas as seções", () => {
+    const { d, s1, s2 } = comDuas()
+    const r = acrescentarElemento(d, s1, "imagem")
+    expect(ids(r.doc, s1).at(-1)).toBe(r.id)
+    expect(ids(r.doc, s2)).not.toContain(r.id)
+  })
+
+  it("arrasta um elemento para outra seção, na posição pedida", () => {
+    const { d, s1, s2 } = comDuas()
+    const r = acrescentarElemento(d, s1, "botao")
+    const movido = moverElemento(r.doc, s1, r.id!, s2, 0)
+    expect(ids(movido, s1)).not.toContain(r.id)
+    expect(ids(movido, s2)[0]).toBe(r.id)
+  })
+
+  it("reordena dentro da mesma seção", () => {
+    const { d, s1 } = comDuas()
+    const [a, b] = ids(d, s1)
+    expect(ids(moverElemento(d, s1, a, s1, 1), s1)).toEqual([b, a])
+    expect(ids(moverElementoNaSecao(d, s1, b, -1), s1)).toEqual([b, a])
+  })
+
+  it("não move elemento para uma seção que não é livre", () => {
+    const { d, s1 } = comDuas()
+    expect(moverElemento(d, s1, ids(d, s1)[0], "metodo", 0)).toBe(d)
+  })
+
+  it("duplica logo abaixo com id novo e remove", () => {
+    const { d, s1 } = comDuas()
+    const primeiro = ids(d, s1)[0]
+    const dup = duplicarElemento(d, s1, primeiro)
+    expect(ids(dup.doc, s1)[1]).toBe(dup.id)
+    expect(ids(removerElemento(dup.doc, s1, dup.id!), s1)).toEqual(ids(d, s1))
+  })
+
+  it("muda partes do elemento sem trocar o id", () => {
+    const { d, s1 } = comDuas()
+    const primeiro = ids(d, s1)[0]
+    const m = mudarElemento(d, s1, primeiro, { texto: "Outro", largura: "metade", _id: "trocado" })
+    expect(elementosDa(m, s1)[0]).toMatchObject({ _id: primeiro, texto: "Outro", largura: "metade" })
   })
 })

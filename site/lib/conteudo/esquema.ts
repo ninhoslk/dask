@@ -56,6 +56,7 @@ type CampoDecl =
   | { chave: string; rotulo: string; tipo: "imagens"; padrao: readonly Imagem[]; fixo?: boolean; ajuda?: string }
   | { chave: string; rotulo: string; tipo: "lista"; padrao: readonly string[]; ajuda?: string }
   | { chave: string; rotulo: string; tipo: "itens"; padrao: readonly Item[]; rotulos?: readonly [string, string]; ajuda?: string }
+  | { chave: string; rotulo: string; tipo: "registros"; padrao: Registro[]; subcampos: Subcampo[]; titulo: string; novo: string; ajuda?: string }
 
 type SecaoDecl = {
   id: IdSecao
@@ -97,6 +98,7 @@ export type IdSecao =
   | "contato"
   | "bloco"
   | "chamada"
+  | "livre"
 
 const quebra = "Use Enter para quebrar a linha do título."
 
@@ -105,6 +107,79 @@ export const fundos = [
   { valor: "tinta", rotulo: "Verde-claro" },
   { valor: "escuro", rotulo: "Azul-escuro" },
 ] as const
+
+// linhas dos cartões do Ensino: cada uma mostra uma informação do segmento
+const subcamposLinhaEnsino: Subcampo[] = [
+  { chave: "rotulo", rotulo: "Rótulo", tipo: "texto" },
+  {
+    chave: "dado",
+    rotulo: "O que mostra",
+    tipo: "escolha",
+    opcoes: [
+      { valor: "series", rotulo: "Séries" },
+      { valor: "coordenador", rotulo: "Quem coordena" },
+      { valor: "atendimento", rotulo: "Telefone / WhatsApp" },
+      { valor: "horario", rotulo: "Horário de atendimento" },
+      { valor: "cargo", rotulo: "Cargo da coordenação" },
+    ],
+  },
+]
+const linhasEnsinoPadrao = registros("linha", [
+  { rotulo: "Séries", dado: "series" },
+  { rotulo: "Coordenação", dado: "coordenador" },
+  { rotulo: "Atendimento", dado: "atendimento" },
+  { rotulo: "Horário", dado: "horario" },
+])
+
+// elementos da Seção livre (montagem visual): cada um é um registro com tipo,
+// conteúdo, largura (inteira, metade, um terço) e alinhamento
+export const tiposDeElemento = [
+  { valor: "titulo", rotulo: "Título" },
+  { valor: "texto", rotulo: "Texto" },
+  { valor: "imagem", rotulo: "Imagem" },
+  { valor: "botao", rotulo: "Botão" },
+  { valor: "destaque", rotulo: "Destaque (frase grande)" },
+  { valor: "espaco", rotulo: "Espaço" },
+]
+export const subcamposElemento: Subcampo[] = [
+  { chave: "tipo", rotulo: "Tipo", tipo: "escolha", opcoes: tiposDeElemento },
+  { chave: "texto", rotulo: "Texto", tipo: "textarea", ajuda: "No título, Enter quebra a linha. No botão, é o texto do botão." },
+  { chave: "imagem", rotulo: "Imagem", tipo: "imagem" },
+  { chave: "link", rotulo: "Endereço (botão)", tipo: "link" },
+  {
+    chave: "acao",
+    rotulo: "Ação do botão",
+    tipo: "escolha",
+    opcoes: [
+      { valor: "link", rotulo: "Abrir o endereço" },
+      { valor: "whatsapp", rotulo: "Abrir o WhatsApp da secretaria" },
+    ],
+  },
+  {
+    chave: "largura",
+    rotulo: "Largura",
+    tipo: "escolha",
+    opcoes: [
+      { valor: "inteira", rotulo: "Linha inteira" },
+      { valor: "metade", rotulo: "Metade" },
+      { valor: "terco", rotulo: "Um terço" },
+      { valor: "doisTercos", rotulo: "Dois terços" },
+    ],
+  },
+  {
+    chave: "alinhamento",
+    rotulo: "Alinhamento",
+    tipo: "escolha",
+    opcoes: [
+      { valor: "esquerda", rotulo: "À esquerda" },
+      { valor: "centro", rotulo: "Centralizado" },
+    ],
+  },
+]
+const elementosPadrao = registros("el", [
+  { tipo: "titulo", texto: "Título da seção", link: "", acao: "link", largura: "inteira", alinhamento: "esquerda" },
+  { tipo: "texto", texto: "Escreva aqui o texto da seção.", link: "", acao: "link", largura: "metade", alinhamento: "esquerda" },
+])
 
 const acoesDoBotao = [
   { valor: "link", rotulo: "Abrir um endereço" },
@@ -219,10 +294,16 @@ const definicoes = [
       { chave: "titulo", rotulo: "Título", tipo: "textarea", padrao: "Séries, horários\ne coordenação.", ajuda: quebra },
       { chave: "pergunta", rotulo: "Pergunta do seletor", tipo: "texto", padrao: "Em que série seu filho vai estudar?", ajuda: "Segmentos, séries, coordenadores e telefones ficam em Informações do site → Segmentos e coordenação." },
       { chave: "placeholder", rotulo: "Texto do seletor vazio", tipo: "texto", padrao: "Selecionar série" },
-      { chave: "rotuloSeries", rotulo: "Cartão · “Séries”", tipo: "texto", padrao: "Séries" },
-      { chave: "rotuloCoordenacao", rotulo: "Cartão · “Coordenação”", tipo: "texto", padrao: "Coordenação" },
-      { chave: "rotuloAtendimento", rotulo: "Cartão · “Atendimento”", tipo: "texto", padrao: "Atendimento" },
-      { chave: "rotuloHorario", rotulo: "Cartão · “Horário”", tipo: "texto", padrao: "Horário" },
+      {
+        chave: "linhas",
+        rotulo: "Linhas de cada cartão",
+        tipo: "registros",
+        titulo: "rotulo",
+        novo: "Adicionar linha",
+        subcampos: subcamposLinhaEnsino,
+        padrao: linhasEnsinoPadrao,
+        ajuda: "Arraste para mudar a ordem; desligue para esconder. O conteúdo de cada linha vem de Segmentos e coordenação.",
+      },
       { chave: "botao", rotulo: "Botão de visita", tipo: "texto", padrao: "Agendar visita" },
       { chave: "botaoSerie", rotulo: "Botão de visita com a série", tipo: "texto", padrao: "Agendar visita para {serie}", ajuda: "{serie} vira “o 1º ano”, “a 2ª série”…" },
       {
@@ -344,8 +425,8 @@ const definicoes = [
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Venha nos visitar" },
       { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "Conheça as salas, o laboratório, a quadra e as pessoas que vão acompanhar seu filho." },
-      { chave: "pergunta", rotulo: "Pergunta acima dos contatos", tipo: "texto", padrao: "Como prefere falar com a gente?", ajuda: "WhatsApp, e-mail, endereço e horário vêm de Informações do site → Contatos." },
-      { chave: "rotuloWhatsapp", rotulo: "Rótulo do WhatsApp", tipo: "texto", padrao: "WhatsApp" },
+      { chave: "botao", rotulo: "Botão do WhatsApp", tipo: "texto", padrao: "Agende a visita pelo WhatsApp", ajuda: "O número, o e-mail e o horário vêm de Informações do site → Contatos." },
+      { chave: "emailTexto", rotulo: "Texto antes do e-mail", tipo: "texto", padrao: "Ou escreva para" },
       { chave: "foto", rotulo: "Foto pequena", tipo: "imagem", padrao: { src: "/fotos/campus.jpg", alt: "Alunos no gramado do campus do Colégio Dask" } },
       { chave: "tituloLocal", rotulo: "Título da localização", tipo: "texto", padrao: "Onde estamos" },
       { chave: "botaoMapa", rotulo: "Botão do mapa", tipo: "texto", padrao: "Como chegar" },
@@ -353,6 +434,25 @@ const definicoes = [
     ],
   }),
   // ---- seções que a equipe acrescenta (podem se repetir) ----
+  secao({
+    id: "livre",
+    nome: "Seção livre",
+    descricao: "Monte com elementos (título, texto, imagem, botão…) na aba Montagem visual.",
+    extra: true,
+    campos: [
+      {
+        chave: "elementos",
+        rotulo: "Elementos",
+        tipo: "registros",
+        titulo: "texto",
+        novo: "Adicionar elemento",
+        subcampos: subcamposElemento,
+        padrao: elementosPadrao,
+        ajuda: "Na aba Montagem visual dá para arrastar os elementos e passá-los de uma seção para outra.",
+      },
+      { chave: "fundo", rotulo: "Fundo", tipo: "escolha", padrao: "claro", opcoes: fundos },
+    ],
+  }),
   secao({
     id: "bloco",
     nome: "Texto e imagem",
@@ -399,7 +499,9 @@ type ValorDoTipo<T> = T extends "texto" | "textarea" | "link" | "escolha"
         ? string[]
         : T extends "itens"
           ? Item[]
-          : never
+          : T extends "registros"
+            ? Registro[]
+            : never
 
 /**
  * O conteúdo já resolvido de uma seção, com cada campo pelo nome e tipo

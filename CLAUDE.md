@@ -128,7 +128,7 @@ Detalhes e valores em [docs/ANIMACOES.md](docs/ANIMACOES.md). Resumo:
 - **Todo movimento respeita `prefers-reduced-motion`** e nunca esconde conteúdo se o JavaScript falhar (o estado "escondido" só existe sob `html.js-motion`).
 - Trabalho por scroll acontece **em um `requestAnimationFrame`** e escreve direto no DOM; não use `setState` por evento de scroll.
 - Elementos invisíveis não podem bloquear clique nem foco (`visibility: hidden` + `inert`).
-- **Celular:** só remova ou simplifique uma animação se ela causar bug. Hoje as diferenças são: sequência de frames menor e recortada na vertical na abertura, robótica sem fixar na tela, textos da abertura e conquistas com alturas menores.
+- **Celular:** só remova ou simplifique uma animação se ela causar bug. Hoje as diferenças são: abertura parada (imagem com o título, sem vídeo por scroll, pedido do cliente em 11/nov/2026), sem encaixe automático de rolagem, robótica sem fixar na tela, textos da abertura e conquistas com alturas menores.
 
 ## Verificação visual
 

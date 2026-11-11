@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Link from "next/link"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import { Linhas } from "@/components/linhas"
 import { useConfig } from "@/components/config-site"
 import { contatoDe, psicologiaDe, segmentosDe, type Segmento } from "@/lib/conteudo/dados"
-import { preencher, txt } from "@/lib/conteudo/documento"
+import { campo, preencher, regs, txt } from "@/lib/conteudo/documento"
 import type { ConteudoDe } from "@/lib/conteudo/esquema"
 import { IconeWhatsApp } from "@/components/icones-redes"
 import { Button } from "@/components/ui/button"
@@ -31,6 +31,38 @@ const comArtigo = (serie: string, maiuscula = false) => {
 // "Ensino Fundamental I": o numeral não fica sozinho na linha
 const nomeInteiro = (nome: string) => nome.replace(/ (I+)$/, " $1")
 
+type DadoDaLinha = "series" | "coordenador" | "atendimento" | "horario" | "cargo"
+
+/** O conteúdo de uma linha do cartão para o segmento; nada quando o dado está vazio. */
+function valorDaLinha(dado: string, s: Segmento, ativo: boolean): React.ReactNode {
+  switch (dado as DadoDaLinha) {
+    case "series":
+      return s.series.length ? <span className="font-semibold">{s.series.join(", ")}</span> : null
+    case "coordenador":
+      return s.coordenador ? <span className="font-semibold">{s.coordenador}</span> : null
+    case "cargo":
+      return s.cargo || null
+    case "horario":
+      return s.horario || null
+    case "atendimento":
+      return s.whatsapp ? (
+        <a
+          href={s.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={ativo ? undefined : -1}
+          className="link inline-flex items-center gap-2 font-semibold"
+          aria-label={`WhatsApp da ${s.cargo.toLowerCase() || "coordenação"}: ${s.telefone}`}
+        >
+          <IconeWhatsApp className="size-5 shrink-0 text-whatsapp-ink" />
+          {s.telefone}
+        </a>
+      ) : null
+    default:
+      return null
+  }
+}
+
 function Linha({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-0.5 py-1.5 sm:grid-cols-[minmax(0,11ch)_1fr] sm:gap-4">
@@ -52,6 +84,7 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
   const psicologia = psicologiaDe(cfg)
   const contato = contatoDe(cfg)
   const normas = txt(cfg.central, "normas")
+  const linhas = regs({ linhas: c.linhas }, "linhas").map((r) => ({ id: r._id, rotulo: campo(r, "rotulo"), dado: campo(r, "dado") }))
   const segmentoDa = (serie: string | undefined): Segmento | undefined =>
     segmentos.find((s) => serie && s.series.includes(serie))
 
@@ -76,6 +109,26 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
   // setas embaixo dos cartões: passam para o segmento vizinho
   const anterior = segmentos[indice - 1]
   const proximo = segmentos[indice + 1]
+
+  // arrastar a faixa para o lado (dedo no celular, mouse no computador) também
+  // passa para o vizinho; um toque parado continua sendo clique
+  const arraste = useRef<{ x: number; y: number } | null>(null)
+  const comecarArraste = (e: React.PointerEvent) => {
+    arraste.current = { x: e.clientX, y: e.clientY }
+    // o gesto pode terminar fora da faixa: escuta a soltura na página toda
+    window.addEventListener("pointerup", terminarArraste, { once: true })
+  }
+  const terminarArraste = (e: { clientX: number; clientY: number }) => {
+    const inicio = arraste.current
+    arraste.current = null
+    if (!inicio) return
+    const dx = e.clientX - inicio.x
+    const dy = e.clientY - inicio.y
+    // só conta o gesto claramente horizontal (o vertical é rolar a página)
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    const vizinho = dx < 0 ? proximo : anterior
+    if (vizinho) focarCartao(vizinho.id)
+  }
 
   return (
     <section
@@ -119,7 +172,14 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
 
       {/* faixa dos cartões: sangra até as bordas da tela */}
       <div className="cartoes-ensino mt-14 overflow-hidden md:mt-20" data-reveal>
-        <ul className="cartoes-ensino-trilho flex" style={{ "--i": indice } as React.CSSProperties}>
+        <ul
+          className="cartoes-ensino-trilho flex touch-pan-y select-none"
+          style={{ "--i": indice } as React.CSSProperties}
+          onPointerDown={comecarArraste}
+          onPointerCancel={() => (arraste.current = null)}
+          // sem o arrastar nativo de links e fotos, que cancelaria o gesto
+          onDragStart={(e) => e.preventDefault()}
+        >
           {segmentos.map((s) => {
             const ativo = s.id === foco
             const daSerie = ativo && atual?.id === s.id && serie
@@ -148,30 +208,15 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
                 </h3>
                 {s.resumo && <p className="mt-3 text-muted-foreground">{s.resumo}</p>}
                 <dl className="mt-6">
-                  <Linha rotulo={c.rotuloSeries}>
-                    <span className="font-semibold">{s.series.join(", ")}</span>
-                  </Linha>
-                  {s.coordenador && (
-                    <Linha rotulo={c.rotuloCoordenacao}>
-                      <span className="font-semibold">{s.coordenador}</span>
-                    </Linha>
-                  )}
-                  {s.whatsapp && (
-                    <Linha rotulo={c.rotuloAtendimento}>
-                      <a
-                        href={s.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={ativo ? undefined : -1}
-                        className="link inline-flex items-center gap-2 font-semibold"
-                        aria-label={`WhatsApp da ${s.cargo.toLowerCase() || "coordenação"}: ${s.telefone}`}
-                      >
-                        <IconeWhatsApp className="size-5 shrink-0 text-whatsapp-ink" />
-                        {s.telefone}
-                      </a>
-                    </Linha>
-                  )}
-                  {s.horario && <Linha rotulo={c.rotuloHorario}>{s.horario}</Linha>}
+                  {/* as linhas, na ordem e com os rótulos do painel (campo "Linhas de cada cartão") */}
+                  {linhas.map((l) => {
+                    const valor = valorDaLinha(l.dado, s, ativo)
+                    return valor ? (
+                      <Linha key={l.id} rotulo={l.rotulo}>
+                        {valor}
+                      </Linha>
+                    ) : null
+                  })}
                 </dl>
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
                   {contato.whatsapp && (
