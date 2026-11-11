@@ -249,10 +249,46 @@
     opacity: 0.55;
   }
 }
+/* setas que avisam, no celular, que a faixa se arrasta para os lados */
+.dica-arraste {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border-radius: 9999px;
+  background: var(--brand);
+  color: var(--foreground);
+  pointer-events: none;
+}
+.dica-arraste--esq {
+  left: 0.5rem;
+  animation: dica-esq 1.8s ease-in-out infinite;
+}
+.dica-arraste--dir {
+  right: 0.5rem;
+  animation: dica-dir 1.8s ease-in-out infinite;
+}
+@keyframes dica-esq {
+  50% {
+    transform: translateX(-6px);
+  }
+}
+@keyframes dica-dir {
+  50% {
+    transform: translateX(6px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .cartoes-ensino-trilho,
   .cartao-ensino {
     transition: none;
+  }
+  .dica-arraste {
+    animation: none;
   }
 }
 

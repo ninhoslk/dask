@@ -171,7 +171,18 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
       </div>
 
       {/* faixa dos cartões: sangra até as bordas da tela */}
-      <div className="cartoes-ensino mt-14 overflow-hidden md:mt-20" data-reveal>
+      <div className="cartoes-ensino relative mt-14 overflow-hidden md:mt-20" data-reveal>
+        {/* dica de arrastar, só no celular: setas nas bordas, para os lados em que ainda há cartão */}
+        {anterior && (
+          <span aria-hidden className="dica-arraste dica-arraste--esq md:hidden">
+            <ChevronLeftIcon className="size-5" />
+          </span>
+        )}
+        {proximo && (
+          <span aria-hidden className="dica-arraste dica-arraste--dir md:hidden">
+            <ChevronRightIcon className="size-5" />
+          </span>
+        )}
         <ul
           className="cartoes-ensino-trilho flex touch-pan-y select-none"
           style={{ "--i": indice } as React.CSSProperties}
