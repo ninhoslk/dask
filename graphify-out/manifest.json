@@ -869,6 +869,12 @@
     "ast_hash": "f9bcfca67fa0430f352e9056411243cf",
     "semantic_hash": ""
   },
+  "site/app/not-found.tsx": {
+    "mtime": 1794513367.152211,
+    "seen": 1794513455.1322422,
+    "ast_hash": "3b14ac7a4a782f54ee349079d431675a",
+    "semantic_hash": ""
+  },
   "site/package-lock.json": {
     "mtime": 1794413049.1724665,
     "seen": 1794413974.6837263,
