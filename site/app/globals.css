@@ -464,9 +464,18 @@ html.js-motion .metodo-pratica[data-ativa] {
   object-fit: cover;
 }
 @media (max-width: 640px) {
+  /* celular: coluna ao lado do texto (o parágrafo vira flex), na altura dele */
   .dropcap-portrait {
-    width: 4.8em;
-    height: 4.8em;
+    float: none;
+    flex: 0 0 34%;
+    width: auto;
+    height: auto;
+    margin: 0.2em 0 0.2em 0;
+    position: relative;
+  }
+  .dropcap-portrait img {
+    position: absolute;
+    inset: 0;
   }
 }
 
