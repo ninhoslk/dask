@@ -24,7 +24,7 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
           não sobra vazio em nenhuma largura. */}
       <div className="frame" data-encaixe style={{ paddingBlock: "var(--section-gap)" }}>
         <div className="grid12 gap-y-[0.5em] text-[22px] md:gap-y-[1.2em] leading-[1.25] tracking-[-0.02em] md:text-[clamp(24px,2.5vw,36px)] md:leading-[1.2]">
-          <p data-reveal className="col-span-12 max-md:text-pretty lg:col-span-6">
+          <p data-reveal className="col-span-12 max-md:text-pretty max-sm:flex max-sm:gap-[0.5em] lg:col-span-6">
             <span className="dropcap-portrait">
               <Image
                 src={retrato.src}
@@ -34,7 +34,11 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
                 sizes="(max-width: 640px) 120px, 160px"
               />
             </span>
-            <strong className="font-semibold">{c.destaque}</strong> {juntarCurtas(c.paragrafo1)}
+            {/* celular: foto e frase lado a lado, a foto acompanha a altura do
+                texto; nenhuma linha escorre para baixo da foto */}
+            <span className="max-sm:flex-1">
+              <strong className="font-semibold">{c.destaque}</strong> {juntarCurtas(c.paragrafo1)}
+            </span>
           </p>
           <p
             data-reveal
