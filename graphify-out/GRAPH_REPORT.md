@@ -1,17 +1,17 @@
-# Graph Report - Dask  (2026-11-12)
+# Graph Report - Dask  (2026-11-21)
 
 ## Corpus Check
-- 150 files · ~110,475 words
+- 151 files · ~110,592 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .css 1)
 
 ## Summary
-- 927 nodes · 2558 edges · 39 communities (31 shown, 8 thin omitted)
+- 929 nodes · 2563 edges · 38 communities (30 shown, 8 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 48 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `49eea1e0`
+- Built from commit: `8251fee9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - components.json
 - react
 - compilerOptions
-- txt
+- package.json
 - next
 - cine-test.mjs
 - admin/acoes.ts
@@ -43,17 +43,16 @@
 - Colégio Dask — novo site
 - eslint
 - Conteúdo: de onde vem e onde editar
-- [slug]/page.tsx
+- ensino.tsx
 - @dnd-kit/sortable
 - site-header.tsx
-- redes-sociais.tsx
+- Arquitetura
 - app/layout.tsx
-- lista-noticias.tsx
 - vitest
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 50 edges
-2. `next` - 44 edges
+2. `next` - 45 edges
 3. `Button()` - 37 edges
 4. `Editor()` - 36 edges
 5. `SiteHeader()` - 36 edges
@@ -78,19 +77,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (39 total, 8 thin omitted)
+## Communities (38 total, 8 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.11
-Nodes (25): prettier, prettier-plugin-tailwindcss, shadcn, tailwindcss, @tailwindcss/postcss, @types/node, @types/react, @types/react-dom (+17 more)
+Cohesion: 0.12
+Nodes (17): prettier, prettier-plugin-tailwindcss, shadcn, @tailwindcss/postcss, @types/node, @types/react, @types/react-dom, typescript (+9 more)
 
 ### Community 1 - "ensino.tsx"
-Cohesion: 0.06
-Nodes (81): Como a home é montada (`app/page.tsx`), next, CampoEscolha(), BotoesFlutuantes(), Acesso(), CentralDoAluno(), Contexto, useConfig() (+73 more)
+Cohesion: 0.05
+Nodes (98): Como a home é montada (`app/page.tsx`), Tipos e dados, Como funciona, next, generateMetadata(), PaginaCentralDoAluno(), Home(), AcaoDoElemento (+90 more)
 
 ### Community 2 - "conteudo/config.ts"
 Cohesion: 0.06
-Nodes (38): metadata, padrao, TourAoClicar(), docsPadrao, Grupo, grupoPorId, grupos, icones (+30 more)
+Nodes (37): docsPadrao, Grupo, grupoPorId, grupos, icones, IdGrupo, link, acoesDoBotao (+29 more)
 
 ### Community 3 - "hero-cinematico.tsx"
 Cohesion: 0.07
@@ -102,31 +101,31 @@ Nodes (21): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent 
 
 ### Community 5 - "react"
 Cohesion: 0.06
-Nodes (67): class-variance-authority, cn, radix-ui, react, NoticiaForm, TourForm, ErroPainel(), FormularioLogin() (+59 more)
+Nodes (79): Regras de design, class-variance-authority, cn, radix-ui, react, sonner, ErroPainel(), FormularioLogin() (+71 more)
 
 ### Community 6 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 7 - "txt"
-Cohesion: 0.23
-Nodes (17): generateMetadata(), PaginaCentralDoAluno(), generateMetadata(), generateViewport(), generateMetadata(), PaginaNoticias(), generateStaticParams(), Home() (+9 more)
+### Community 7 - "package.json"
+Cohesion: 0.15
+Nodes (12): next-themes, @supabase/supabase-js, tailwindcss, @types/sanitize-html, next-themes@^0.4.6, @supabase/supabase-js@^2.118.0, tailwindcss@^4, @types/sanitize-html@^2.16.2 (+4 more)
 
 ### Community 8 - "next"
-Cohesion: 0.07
-Nodes (46): server-only, sonner, @supabase/ssr, entrar(), esperar(), EstadoLogin, ipDe(), sair() (+38 more)
+Cohesion: 0.09
+Nodes (32): server-only, @supabase/ssr, entrar(), esperar(), EstadoLogin, ipDe(), sair(), tentativas (+24 more)
 
 ### Community 9 - "cine-test.mjs"
-Cohesion: 0.08
-Nodes (21): sanitize-html, chrome, errors, evalJs(), pending, report, send(), categorias (+13 more)
+Cohesion: 0.09
+Nodes (19): chrome, errors, evalJs(), pending, report, send(), categorias, entidades (+11 more)
 
 ### Community 10 - "admin/acoes.ts"
-Cohesion: 0.07
-Nodes (54): apagarMidia(), apagarNoticia(), DocDaPagina, enderecoDoTour(), EstadoDoc, lerRascunho(), lerVersao(), listarVersoes() (+46 more)
+Cohesion: 0.06
+Nodes (61): apagarMidia(), apagarNoticia(), DocDaPagina, enderecoDoTour(), EstadoDoc, lerRascunho(), lerVersao(), listarVersoes() (+53 more)
 
 ### Community 17 - "CLAUDE.md — Colégio Dask"
 Cohesion: 0.12
-Nodes (17): 1. Consulte o grafo antes de ler arquivos (economiza tokens), 2. Toda mudança vira commit e push (a Vercel publica a partir do GitHub), Armadilhas conhecidas, CLAUDE.md — Colégio Dask, Colaboradores, Comandos (rodar dentro de `site/`), Duas regras que valem sempre, Fluxo de trabalho com Git (+9 more)
+Nodes (16): 1. Consulte o grafo antes de ler arquivos (economiza tokens), 2. Toda mudança vira commit e push (a Vercel publica a partir do GitHub), Armadilhas conhecidas, CLAUDE.md — Colégio Dask, Colaboradores, Comandos (rodar dentro de `site/`), Duas regras que valem sempre, Fluxo de trabalho com Git (+8 more)
 
 ### Community 18 - "Histórico, decisões e pendências"
 Cohesion: 0.17
@@ -141,16 +140,16 @@ Cohesion: 0.25
 Nodes (8): Cores (tokens em `site/app/globals.css`), Design, Espaço, Ideia, Imagens, O que é proibido (e por quê), Responsivo, Tipografia
 
 ### Community 23 - "editor.tsx"
-Cohesion: 0.06
-Nodes (91): Como funciona, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, EditorPaginaInicial(), Editor(), Estado, Estrutura() (+83 more)
+Cohesion: 0.10
+Nodes (59): @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, EditorPaginaInicial(), Editor(), Estado, Estrutura(), igual() (+51 more)
 
 ### Community 24 - "Publicação (Vercel)"
 Cohesion: 0.25
 Nodes (8): Cuidados, Domínio, Estado atual, Fluxo normal: commit + push = deploy, Publicar manualmente (CLI, sem Git), Publicação (Vercel), Quem colabora e quer ver a própria versão, Se o deploy por Git falhar
 
 ### Community 25 - "dependencies"
-Cohesion: 0.10
-Nodes (20): next-themes, react-dom, @supabase/supabase-js, tw-animate-css, dependencies, class-variance-authority@^0.7.1, cn@^0.5.0, @dnd-kit/core@^6.3.1 (+12 more)
+Cohesion: 0.11
+Nodes (19): react-dom, sanitize-html, tw-animate-css, dependencies, class-variance-authority@^0.7.1, cn@^0.5.0, @dnd-kit/core@^6.3.1, @dnd-kit/sortable@^10.0.0 (+11 more)
 
 ### Community 26 - "Ferramentas, skills e servidores MCP"
 Cohesion: 0.29
@@ -176,29 +175,25 @@ Nodes (5): eslint, eslint-config-next, eslintConfig, eslint@^9, eslint-config-ne
 Cohesion: 0.40
 Nodes (5): Contatos usados (do site da escola), Conteúdo: de onde vem e onde editar, Fotos, Notícias: como atualizar, Onde editar cada coisa
 
-### Community 32 - "[slug]/page.tsx"
-Cohesion: 0.18
-Nodes (15): generateMetadata(), PaginaNoticia(), Props, outraFoto, preencher(), doArquivo, doBanco(), Linha (+7 more)
+### Community 32 - "ensino.tsx"
+Cohesion: 0.06
+Nodes (59): lucide-react, generateMetadata(), PaginaNoticias(), generateMetadata(), generateStaticParams(), PaginaNoticia(), Props, CampoEscolha() (+51 more)
 
 ### Community 33 - "@dnd-kit/sortable"
 Cohesion: 0.22
 Nodes (9): Acessos (quem convida é o dono do projeto), Achar as coisas sem ler tudo, Ajudando no projeto, Como enviar uma mudança, O que está em aberto, O que nunca vai para o Git, Regras que valem sempre, Rodar no seu computador (+1 more)
 
 ### Community 34 - "site-header.tsx"
-Cohesion: 0.11
-Nodes (21): Acessibilidade, lucide-react, caminhos, metadata, PaginaNaoEncontrada(), atual(), SiteHeader(), DropdownMenu() (+13 more)
+Cohesion: 0.08
+Nodes (28): Acessibilidade, caminhos, metadata, PaginaNaoEncontrada(), metadata, padrao, Tour360(), LinkDoSite() (+20 more)
 
-### Community 35 - "redes-sociais.tsx"
-Cohesion: 0.28
-Nodes (13): Compartilhar(), icones, Icone(), IconeFacebook(), IconeInstagram(), IconeLinkedIn(), IconePinterest(), IconeWhatsApp() (+5 more)
+### Community 35 - "Arquitetura"
+Cohesion: 0.29
+Nodes (7): Arquitetura, Cabeçalho (`site-header.tsx`), Central do aluno (`app/central-do-aluno/page.tsx`), Fonte, tema e acessibilidade global, Mapa de arquivos de `site/`, Seletor de série (`ensino.tsx`), Testes
 
 ### Community 38 - "app/layout.tsx"
-Cohesion: 0.07
-Nodes (37): Arquitetura, Cabeçalho (`site-header.tsx`), Central do aluno (`app/central-do-aluno/page.tsx`), Fonte, tema e acessibilidade global, Mapa de arquivos de `site/`, Seletor de série (`ensino.tsx`), Testes, Tipos e dados (+29 more)
-
-### Community 39 - "lista-noticias.tsx"
-Cohesion: 0.27
-Nodes (10): assinar(), categorias, Estado, gravarEstado(), INICIAL, lerEstado(), ListaNoticias(), ouvintes (+2 more)
+Cohesion: 0.09
+Nodes (31): lenis, generateMetadata(), generateViewport(), RootLayout(), schibsted, CabecalhoFixo(), Clarity(), EncaixeSecoes() (+23 more)
 
 ### Community 42 - "vitest"
 Cohesion: 0.33
@@ -210,17 +205,17 @@ Nodes (4): vite-tsconfig-paths, vitest, vite-tsconfig-paths@^5.1.4, vitest@^3.2.
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `package.json`, `ensino.tsx`, `conteudo/config.ts`, `redes-sociais.tsx`, `hero-cinematico.tsx`, `site-header.tsx`, `app/layout.tsx`, `lista-noticias.tsx`, `next`, `txt`, `editor.tsx`, `dependencies`?**
+- **Why does `react` connect `react` to `ensino.tsx`, `ensino.tsx`, `site-header.tsx`, `hero-cinematico.tsx`, `app/layout.tsx`, `package.json`, `next`, `admin/acoes.ts`, `editor.tsx`, `dependencies`?**
   _High betweenness centrality (0.133) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `ensino.tsx` to `[slug]/page.tsx`, `package.json`, `site-header.tsx`, `conteudo/config.ts`, `react`, `app/layout.tsx`, `txt`, `next`, `lista-noticias.tsx`, `admin/acoes.ts`, `dependencies`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
+  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `ensino.tsx` to `ensino.tsx`, `site-header.tsx`, `react`, `app/layout.tsx`, `package.json`, `next`, `admin/acoes.ts`, `dependencies`?**
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Should `ensino.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05840071877807727 - nodes in this community are weakly interconnected._
-- **Why does `CLAUDE.md — Colégio Dask` connect `CLAUDE.md — Colégio Dask` to `README.md`?**
+  _Cohesion score 0.05316129032258064 - nodes in this community are weakly interconnected._
+- **Why does `CLAUDE.md — Colégio Dask` connect `CLAUDE.md — Colégio Dask` to `README.md`, `react`?**
   _High betweenness centrality (0.076) - this node is a cross-community bridge._
 - **Should `conteudo/config.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0613107822410148 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06423034330011074 - nodes in this community are weakly interconnected._
 - **Should `hero-cinematico.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06620209059233449 - nodes in this community are weakly interconnected._

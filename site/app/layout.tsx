@@ -3,6 +3,7 @@ import { Schibsted_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { BotoesFlutuantes } from "@/components/botoes-flutuantes"
+import { Clarity } from "@/components/clarity"
 import { CabecalhoFixo } from "@/components/cabecalho-fixo"
 import { ConfigSite } from "@/components/config-site"
 import { MemoriaDaRolagem } from "@/components/memoria-da-rolagem"
@@ -62,6 +63,7 @@ export default async function RootLayout({
         <Motion />
         <RolagemSuave />
         <MemoriaDaRolagem />
+        <Clarity />
       </body>
     </html>
   )

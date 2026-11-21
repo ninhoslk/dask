@@ -133,7 +133,7 @@ A chave `service_role` **nunca** entra no site.
   redirecionamento.
 - **Dependências**: `npm audit --omit=dev` sem vulnerabilidades (11/nov/2026).
 - **Pendente no painel do Supabase**: ligar "Leaked password protection".
-- **Cabeçalhos**: CSP, HSTS, `X-Frame-Options: SAMEORIGIN`, `nosniff`,
+- **Cabeçalhos**: CSP (libera só o Microsoft Clarity como terceiro), HSTS, `X-Frame-Options: SAMEORIGIN`, `nosniff`,
   `Referrer-Policy`, `Permissions-Policy`; `/admin` com `no-store` e `noindex`.
 
 ## Criar uma pessoa da equipe

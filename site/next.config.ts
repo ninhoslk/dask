@@ -5,14 +5,15 @@ const supabaseHost = supabase ? new URL(supabase).host : ""
 const dev = process.env.NODE_ENV !== "production"
 
 // Content Security Policy: só carrega o que o site usa. Scripts inline são
-// os do próprio Next (hidratação); não há script de terceiros.
+// os do próprio Next (hidratação). Único terceiro: o Microsoft Clarity
+// (medição de uso), liberado só para os endereços dele.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://colegiodask.com.br${supabaseHost ? ` https://${supabaseHost}` : ""}`,
+  `img-src 'self' data: blob: https://colegiodask.com.br https://*.clarity.ms https://c.bing.com${supabaseHost ? ` https://${supabaseHost}` : ""}`,
   "font-src 'self'",
-  `connect-src 'self'${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}`,
+  `connect-src 'self' https://*.clarity.ms https://c.bing.com${supabaseHost ? ` https://${supabaseHost} wss://${supabaseHost}` : ""}`,
   // mapa do Google e o futuro tour 360 (qualquer endereço https cadastrado no painel)
   "frame-src 'self' https:",
   "frame-ancestors 'self'",

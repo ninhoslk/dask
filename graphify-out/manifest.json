@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "site/app/layout.tsx": {
-    "mtime": 1794413440.5245032,
-    "seen": 1794413974.6617255,
-    "ast_hash": "b0240236547f73163dc25915220c99b8",
+    "mtime": 1795299760.2789657,
+    "seen": 1795299897.481744,
+    "ast_hash": "624740c32c94b4415effc897ebbd8c7c",
     "semantic_hash": ""
   },
   "site/app/page.tsx": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "site/next.config.ts": {
-    "mtime": 1794003494.2534485,
-    "seen": 1794004818.577963,
-    "ast_hash": "82ee4d7748257d4a47a775698a538677",
+    "mtime": 1795299760.279978,
+    "seen": 1795299897.5116863,
+    "ast_hash": "896019b436da09a9137cff81a4d31be7",
     "semantic_hash": ""
   },
   "site/package.json": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "docs/PAINEL.md": {
-    "mtime": 1794413926.4916947,
-    "seen": 1794413974.6820705,
-    "ast_hash": "d241785a9997858a7e27866b1d244a99",
+    "mtime": 1795299873.9295826,
+    "seen": 1795299897.5160205,
+    "ast_hash": "e9ce2ef2984f1903f58f24a21ce44199",
     "semantic_hash": ""
   },
   "scripts/semear-noticias.mjs": {
@@ -873,6 +873,12 @@
     "mtime": 1794513367.152211,
     "seen": 1794513455.1322422,
     "ast_hash": "3b14ac7a4a782f54ee349079d431675a",
+    "semantic_hash": ""
+  },
+  "site/components/clarity.tsx": {
+    "mtime": 1795299760.0835483,
+    "seen": 1795299897.4877553,
+    "ast_hash": "42505aca63835a39fbebc6e2309437bc",
     "semantic_hash": ""
   },
   "site/package-lock.json": {
