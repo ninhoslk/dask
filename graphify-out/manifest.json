@@ -36,8 +36,8 @@
     "semantic_hash": ""
   },
   "site/app/layout.tsx": {
-    "mtime": 1795299760.2789657,
-    "seen": 1795299897.481744,
+    "mtime": 1795299909.979623,
+    "seen": 1795299962.696673,
     "ast_hash": "624740c32c94b4415effc897ebbd8c7c",
     "semantic_hash": ""
   },
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "site/components/sections/escola.tsx": {
-    "mtime": 1794413381.7494316,
-    "seen": 1794413974.666539,
-    "ast_hash": "706266668885f3f6038df359986050ad",
+    "mtime": 1795299909.8761773,
+    "seen": 1795299962.7076092,
+    "ast_hash": "18942d2c976752afe7d7cfe1a5e368d7",
     "semantic_hash": ""
   },
   "site/components/sections/faixa-fotos.tsx": {
@@ -198,8 +198,8 @@
     "semantic_hash": ""
   },
   "site/next.config.ts": {
-    "mtime": 1795299760.279978,
-    "seen": 1795299897.5116863,
+    "mtime": 1795299909.9827025,
+    "seen": 1795299962.7262523,
     "ast_hash": "896019b436da09a9137cff81a4d31be7",
     "semantic_hash": ""
   },
@@ -636,8 +636,8 @@
     "semantic_hash": ""
   },
   "docs/PAINEL.md": {
-    "mtime": 1795299873.9295826,
-    "seen": 1795299897.5160205,
+    "mtime": 1795299909.9663477,
+    "seen": 1795299962.7305932,
     "ast_hash": "e9ce2ef2984f1903f58f24a21ce44199",
     "semantic_hash": ""
   },
@@ -876,8 +876,8 @@
     "semantic_hash": ""
   },
   "site/components/clarity.tsx": {
-    "mtime": 1795299760.0835483,
-    "seen": 1795299897.4877553,
+    "mtime": 1795299909.980634,
+    "seen": 1795299962.702591,
     "ast_hash": "42505aca63835a39fbebc6e2309437bc",
     "semantic_hash": ""
   },
