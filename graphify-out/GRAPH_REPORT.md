@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a4386be7`
+- Built from commit: `21626a25`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -169,7 +169,7 @@ Nodes (6): Antes de publicar de verdade, Colégio Dask — novo site, Começando
 
 ### Community 30 - "eslint"
 Cohesion: 0.33
-Nodes (5): eslint, eslint-config-next, eslintConfig, eslint@^9, eslint-config-next@16.4.2
+Nodes (5): eslint, eslint-config-next, eslintConfig, eslint@^9, eslint-config-next@^16.4.6
 
 ### Community 31 - "Conteúdo: de onde vem e onde editar"
 Cohesion: 0.40
