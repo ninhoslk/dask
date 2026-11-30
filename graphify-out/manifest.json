@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "site/components/sections/escola.tsx": {
-    "mtime": 1796074268.8673482,
-    "seen": 1796074504.363881,
-    "ast_hash": "98261de2a9d5508defdea69237cfd27a",
+    "mtime": 1796074717.704594,
+    "seen": 1796074861.6146395,
+    "ast_hash": "539a0430b879d1bc91cab1f4c322bd98",
     "semantic_hash": ""
   },
   "site/components/sections/faixa-fotos.tsx": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "docs/HISTORICO.md": {
-    "mtime": 1796074404.56603,
-    "seen": 1796074504.3857794,
-    "ast_hash": "387929c12f181f162b3681bdb44b1791",
+    "mtime": 1796074718.7230225,
+    "seen": 1796074861.6382458,
+    "ast_hash": "84b1032a25e0496219c563633438e75b",
     "semantic_hash": ""
   },
   "docs/PUBLICACAO.md": {
@@ -570,9 +570,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/esquema.ts": {
-    "mtime": 1796074250.6214585,
-    "seen": 1796074504.3728008,
-    "ast_hash": "c66e09a65c2063b7687bb4b6ad1024fb",
+    "mtime": 1796074716.285479,
+    "seen": 1796074861.625764,
+    "ast_hash": "6477c0b277d6919a7e00d95297887534",
     "semantic_hash": ""
   },
   "site/lib/conteudo/obter.ts": {

@@ -15,30 +15,33 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
   const historia = c.historia
   return (
     <section id="escola" aria-labelledby="escola-title">
-      {/* título em toda a largura, em duas linhas (Enter no painel) e, embaixo,
+      {/* título em toda a largura (assim cabe em até duas linhas) e, embaixo,
           o texto numa coluna e as três fotos num mosaico ao lado, as duas
-          partes com a mesma altura. No computador a seção ocupa a tela
-          inteira: o mosaico cresce com a altura da janela e a seção seguinte
-          não aparece. */}
-      <div
-        className="frame escola-tela lg:flex lg:min-h-svh lg:flex-col lg:justify-center"
-        data-encaixe
-      >
+          partes com a mesma altura: começam e terminam na mesma linha. */}
+      <div className="frame" data-encaixe style={{ paddingBlock: "var(--section-gap)" }}>
         <h2 id="escola-title" className="head titulo-escola" data-reveal>
           <Linhas texto={c.titulo} />
         </h2>
 
         <div className="grid12 mt-8 gap-y-10 md:mt-12">
           <div className="col-span-12 flex flex-col justify-between gap-10 lg:col-span-5">
-            <p data-reveal style={{ "--d": "60ms" } as React.CSSProperties} className="lead text-pretty">
-              {juntarCurtas(c.texto)}
-            </p>
+            <div className="lead flex flex-col gap-5 text-pretty">
+              <p data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>
+                <strong className="font-semibold">{c.destaque}</strong> {juntarCurtas(c.paragrafo1)}
+              </p>
+              <p data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="text-muted-foreground">
+                {juntarCurtas(c.paragrafo2)}
+              </p>
+            </div>
 
-            <div className="flex flex-col gap-8" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+            <div className="flex flex-col gap-8" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
               <dl className="grid grid-cols-2 gap-4">
                 <div>
                   <dt className="small text-muted-foreground">{c.rotuloOnde}</dt>
-                  <dd className="font-semibold">{contato.bairro || contato.cidade}</dd>
+                  <dd className="font-semibold">
+                    {contato.bairro && `${contato.bairro}, `}
+                    <span className="whitespace-nowrap">{contato.cidade}</span>
+                  </dd>
                 </div>
                 <div>
                   <dt className="small text-muted-foreground">{c.rotuloSecretaria}</dt>
@@ -65,7 +68,7 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
           </div>
 
           {/* mosaico: a foto alta à esquerda, as duas menores empilhadas */}
-          <div className="col-span-12 grid grid-cols-2 gap-4 lg:col-span-7 lg:h-[clamp(360px,calc(100svh-22rem),640px)] lg:grid-cols-[3fr_2fr] lg:grid-rows-2 lg:gap-5">
+          <div className="col-span-12 grid grid-cols-2 gap-4 lg:col-span-7 lg:h-[clamp(400px,32vw,520px)] lg:grid-cols-[3fr_2fr] lg:grid-rows-2 lg:gap-5">
             <figure className="media col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto" data-reveal>
               <Image
                 src={grande.src}
