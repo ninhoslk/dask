@@ -5,119 +5,98 @@ import Link from "next/link"
 
 import type { ConteudoDe } from "@/lib/conteudo/esquema"
 import { useConfig } from "@/components/config-site"
+import { Linhas } from "@/components/linhas"
 import { contatoDe } from "@/lib/conteudo/dados"
 import { juntarCurtas } from "@/lib/utils"
 
 export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
   const contato = contatoDe(useConfig())
-  const retrato = c.retrato
   const [grande, foto2, foto3] = c.fotos
   const historia = c.historia
   return (
     <section id="escola" aria-labelledby="escola-title">
-      <h2 id="escola-title" className="sr-only">
-        A escola
-      </h2>
-
-      {/* revista aberta: os dois parágrafos lado a lado e, embaixo, as três
-          fotos numa faixa de mesma altura. Sem colunas de alturas diferentes,
-          não sobra vazio em nenhuma largura. */}
+      {/* título em toda a largura (assim cabe em até duas linhas) e, embaixo,
+          o texto numa coluna e as três fotos num mosaico ao lado, as duas
+          partes com a mesma altura: começam e terminam na mesma linha. */}
       <div className="frame" data-encaixe style={{ paddingBlock: "var(--section-gap)" }}>
-        <div className="grid12 gap-y-[0.5em] text-[22px] md:gap-y-[1.2em] leading-[1.25] tracking-[-0.02em] md:text-[clamp(24px,2.5vw,36px)] md:leading-[1.2]">
-          <p data-reveal className="col-span-12 max-md:text-pretty max-sm:flex max-sm:gap-[0.5em] lg:col-span-6">
-            <span className="dropcap-portrait">
+        <h2 id="escola-title" className="head titulo-escola" data-reveal>
+          <Linhas texto={c.titulo} />
+        </h2>
+
+        <div className="grid12 mt-8 gap-y-10 md:mt-12">
+          <div className="col-span-12 flex flex-col justify-between gap-10 lg:col-span-5">
+            <div className="lead flex flex-col gap-5 text-pretty">
+              <p data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>
+                <strong className="font-semibold">{c.destaque}</strong> {juntarCurtas(c.paragrafo1)}
+              </p>
+              <p data-reveal style={{ "--d": "120ms" } as React.CSSProperties} className="text-muted-foreground">
+                {juntarCurtas(c.paragrafo2)}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-8" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
+              <dl className="grid grid-cols-2 gap-4">
+                <div>
+                  <dt className="small text-muted-foreground">{c.rotuloOnde}</dt>
+                  <dd className="font-semibold">
+                    {contato.bairro && `${contato.bairro}, `}
+                    <span className="whitespace-nowrap">{contato.cidade}</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="small text-muted-foreground">{c.rotuloSecretaria}</dt>
+                  <dd className="font-semibold">
+                    <a href={contato.telefoneHref} className="link whitespace-nowrap">
+                      {contato.telefone}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {c.botao && contato.whatsappVisita && (
+                  <a href={contato.whatsappVisita} target="_blank" rel="noopener noreferrer" className="btn-action">
+                    {c.botao}
+                  </a>
+                )}
+                {c.linkTour && (
+                  <Link href="/tour-360" className="link font-semibold">
+                    {c.linkTour}
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* mosaico: a foto alta à esquerda, as duas menores empilhadas */}
+          <div className="col-span-12 grid grid-cols-2 gap-4 lg:col-span-7 lg:h-[clamp(400px,32vw,520px)] lg:grid-cols-[3fr_2fr] lg:grid-rows-2 lg:gap-5">
+            <figure className="media col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto" data-reveal>
               <Image
-                src={retrato.src}
-                alt={retrato.alt}
+                src={grande.src}
+                alt={grande.alt}
                 width={1920}
                 height={1440}
-                sizes="(max-width: 640px) 120px, 160px"
+                sizes="(max-width: 1024px) 100vw, 35vw"
               />
-            </span>
-            {/* celular: foto e frase lado a lado, a foto acompanha a altura do
-                texto; nenhuma linha escorre para baixo da foto */}
-            <span className="max-sm:flex-1">
-              <strong className="font-semibold">{c.destaque}</strong> {juntarCurtas(c.paragrafo1)}
-            </span>
-          </p>
-          <p
-            data-reveal
-            style={{ "--d": "90ms" } as React.CSSProperties}
-            className="col-span-12 text-muted-foreground max-md:text-pretty lg:col-span-6"
-          >
-            {juntarCurtas(c.paragrafo2)}
-          </p>
-        </div>
-
-        <div className="grid12 mt-10 items-end gap-y-8 md:mt-14">
-          <dl className="col-span-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-6">
-            <div data-reveal className="col-span-2 sm:col-span-1">
-              <dt className="small text-muted-foreground">{c.rotuloOnde}</dt>
-              <dd className="font-semibold">
-                {contato.bairro && `${contato.bairro}, `}
-                <span className="whitespace-nowrap">{contato.cidade}</span>
-              </dd>
-            </div>
-            <div data-reveal style={{ "--d": "80ms" } as React.CSSProperties}>
-              <dt className="small text-muted-foreground">{c.rotuloDesde}</dt>
-              <dd className="font-semibold">{c.desde}</dd>
-            </div>
-            <div data-reveal style={{ "--d": "160ms" } as React.CSSProperties}>
-              <dt className="small text-muted-foreground">{c.rotuloSecretaria}</dt>
-              <dd className="font-semibold">
-                <a href={contato.telefoneHref} className="link">
-                  {contato.telefone}
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <div
-            className="col-span-12 flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-6"
-            data-reveal
-            style={{ "--d": "240ms" } as React.CSSProperties}
-          >
-            {c.botao && contato.whatsappVisita && (
-              <a href={contato.whatsappVisita} target="_blank" rel="noopener noreferrer" className="btn-action">
-                {c.botao}
-              </a>
-            )}
-            {c.linkTour && (
-              <Link href="/tour-360" className="link font-semibold">
-                {c.linkTour}
-              </Link>
-            )}
+            </figure>
+            <figure className="media aspect-square lg:aspect-auto" data-reveal style={{ "--d": "90ms" } as React.CSSProperties}>
+              <Image
+                src={foto2.src}
+                alt={foto2.alt}
+                width={1920}
+                height={1440}
+                sizes="(max-width: 1024px) 50vw, 25vw"
+              />
+            </figure>
+            <figure className="media aspect-square lg:aspect-auto" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
+              <Image
+                src={foto3.src}
+                alt={foto3.alt}
+                width={1920}
+                height={1440}
+                sizes="(max-width: 1024px) 50vw, 25vw"
+              />
+            </figure>
           </div>
-        </div>
-
-        {/* faixa de fotos: a grande ocupa metade, as outras duas um quarto cada */}
-        <div className="mt-12 grid grid-cols-2 gap-4 md:mt-16 lg:grid-cols-4 lg:gap-5">
-          <figure className="media col-span-2 aspect-[16/10] lg:aspect-auto lg:h-[clamp(320px,26vw,520px)]" data-reveal>
-            <Image
-              src={grande.src}
-              alt={grande.alt}
-              width={1920}
-              height={1440}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
-          </figure>
-          <figure className="media aspect-square lg:aspect-auto lg:h-[clamp(320px,26vw,520px)]" data-reveal style={{ "--d": "90ms" } as React.CSSProperties}>
-            <Image
-              src={foto2.src}
-              alt={foto2.alt}
-              width={1920}
-              height={1440}
-              sizes="(max-width: 1024px) 50vw, 25vw"
-            />
-          </figure>
-          <figure className="media aspect-square lg:aspect-auto lg:h-[clamp(320px,26vw,520px)]" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
-            <Image
-              src={foto3.src}
-              alt={foto3.alt}
-              width={1920}
-              height={1440}
-              sizes="(max-width: 1024px) 50vw, 25vw"
-            />
-          </figure>
         </div>
       </div>
 
