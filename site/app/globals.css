@@ -99,6 +99,8 @@
     font-size: var(--step-body);
     line-height: 1.5;
     letter-spacing: -0.01em;
+    -webkit-hyphens: none;
+    hyphens: none;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
@@ -444,14 +446,11 @@ html.js-motion .metodo-pratica[data-ativa] {
   }
 }
 
-/* ---------- texto corrido: justificado, com hifenização (pt-BR) ----------
-   Só em parágrafos de leitura (notícia, Método, seções livres), nunca em títulos. */
+/* O texto corrido quebra entre palavras, com espaçamento natural. */
 .texto-corrido,
 .noticia-texto p,
 .noticia-texto li {
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  text-wrap: pretty;
 }
 
 /* ---------- showcase: one frame, three distances ---------- */
