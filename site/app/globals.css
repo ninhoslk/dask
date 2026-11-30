@@ -144,11 +144,21 @@
   line-height: 0.98;
   text-wrap: balance;
 }
-/* título da seção A escola: no celular, o mesmo tamanho menor da
-   Apresentação, para "Feita por professores" caber numa linha */
+/* seção A escola: no celular o título fica menor para "professores para
+   alunos." caber numa linha (duas linhas no total, de 320 px para cima) */
 @media (max-width: 639px) {
   .head.titulo-escola {
-    font-size: clamp(26px, 8.6vw, 36px);
+    font-size: clamp(22px, 7vw, 36px);
+  }
+}
+.escola-tela {
+  padding-block: var(--section-gap);
+}
+/* no computador a seção ocupa uma tela: respiro menor, que acompanha a
+   altura da janela, para título + mosaico caberem sem sobrar nem faltar */
+@media (min-width: 1024px) {
+  .escola-tela {
+    padding-block: clamp(40px, 7svh, 96px);
   }
 }
 /* título da Apresentação: "Do 1º ano ao vestibular," é uma linha longa;

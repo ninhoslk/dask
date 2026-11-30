@@ -254,14 +254,12 @@ const definicoes = [
     descricao: "Quem somos, fotos e a linha do tempo.",
     unica: true,
     campos: [
-      { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Feita por professores de Dracena.", ajuda: "Curto: no máximo duas linhas no celular." },
-      { chave: "destaque", rotulo: "Início em negrito", tipo: "texto", padrao: "O Colégio Dask" },
-      { chave: "paragrafo1", rotulo: "Primeiro parágrafo", tipo: "textarea", padrao: "nasceu da ideia de um grupo de professores da cidade. Ensinar, para nós, é revelar o talento de cada aluno." },
-      { chave: "paragrafo2", rotulo: "Segundo parágrafo", tipo: "textarea", padrao: "Hoje são mais de 700 alunos, do Fundamental I ao Médio. O nome mudou em 2022; a ideia continua: evoluir para transformar." },
-      { chave: "rotuloOnde", rotulo: "Rótulo “Onde”", tipo: "texto", padrao: "Onde", ajuda: "O bairro e a cidade vêm de Informações do site → Identidade." },
+      { chave: "titulo", rotulo: "Título", tipo: "textarea", padrao: "Uma escola feita de\nprofessores para alunos.", ajuda: quebra },
+      { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "O Colégio Dask nasceu da ideia de um grupo de professores de Dracena. Hoje são mais de 700 alunos, do Fundamental I ao Médio." },
+      { chave: "rotuloOnde", rotulo: "Rótulo “Onde”", tipo: "texto", padrao: "Onde", ajuda: "O bairro vem de Informações do site → Identidade (sem bairro, aparece a cidade)." },
       { chave: "rotuloSecretaria", rotulo: "Rótulo do telefone", tipo: "texto", padrao: "Secretaria", ajuda: "O número vem de Informações do site → Contatos." },
       { chave: "botao", rotulo: "Botão de visita (abre o WhatsApp)", tipo: "texto", padrao: "Agendar visita" },
-      { chave: "linkTour", rotulo: "Link do tour · texto (vazio = sem link)", tipo: "texto", padrao: "Conheça a escola no Tour 360°" },
+      { chave: "linkTour", rotulo: "Link do tour · texto (vazio = sem link)", tipo: "texto", padrao: "Tour 360°" },
       {
         chave: "fotos",
         rotulo: "Fotos (1 alta à esquerda e 2 menores à direita)",
