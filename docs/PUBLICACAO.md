@@ -23,6 +23,7 @@ Depois do push, confira o deploy no painel da Vercel (aba Deployments) ou, com a
 
 - **URL de demonstração:** <https://colegio-dask.vercel.app>
 - Conta Vercel do Breno: **brenobaalves-7852** (plano Hobby). O projeto antigo `colegio-dask` foi publicado antes pela CLI, a partir de `site/`.
+- **O repositório `ninhoslk/dask` precisa continuar público.** No plano Hobby, a Vercel bloqueia o deploy por Git quando o autor do commit não é membro do time `Brenoba_Projects` ("Git author … must have access to the project on Vercel"), e adicionar membros exige o plano Pro. Em repositório público essa colaboração é liberada. Foi o que bloqueou o PR #14 e o deploy da `main` em 30/11/2026, até o repositório virar público no mesmo dia. Se ele voltar a ser privado, só os commits do dono serão publicados. Por ser público, **nunca** commite chaves, senhas ou o login de teste do painel.
 - Última conferência manual no endereço público (deploy pela CLI): home e `/central-do-aluno` respondem 200, 37 imagens carregam, sem erro de console, abertura em vídeo funciona em desktop e celular.
 - Em 30/10/2026 o repositório foi **apagado e recriado** no GitHub (mesmo endereço), e a Vercel foi reconectada pelo Breno (projeto `colegio-dask` → `ninhoslk/dask`, branch de produção `main`).
 - O primeiro deploy por Git falhou porque o **Root Directory** do projeto estava vazio (raiz). Foi corrigido para `site` por API (`vercel api /v9/projects/<id> -X PATCH -f rootDirectory=site`).
