@@ -1,7 +1,7 @@
 # Graph Report - dask  (2026-11-30)
 
 ## Corpus Check
-- 151 files · ~110,783 words
+- 151 files · ~110,786 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .css 1)
 
@@ -11,14 +11,14 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3189c142`
+- Built from commit: `c0e45dc7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - devDependencies
-- next
 - documento.ts
+- esquema.ts
 - hero-cinematico.tsx
 - components.json
 - campos.tsx
@@ -43,12 +43,12 @@
 - Colégio Dask — novo site
 - eslint
 - Conteúdo: de onde vem e onde editar
-- ensino.tsx
+- [slug]/page.tsx
 - Ajudando no projeto
 - site-header.tsx
 - Arquitetura
 - ensino.tsx
-- encaixe-secoes.tsx
+- app/layout.tsx
 - vitest
 
 ## God Nodes (most connected - your core abstractions)
@@ -84,11 +84,11 @@
 Cohesion: 0.13
 Nodes (15): prettier, prettier-plugin-tailwindcss, shadcn, tailwindcss, @types/node, @types/react, typescript, devDependencies (+7 more)
 
-### Community 1 - "next"
+### Community 1 - "documento.ts"
 Cohesion: 0.06
 Nodes (91): Tipos e dados, Como funciona, next, generateMetadata(), PaginaCentralDoAluno(), Home(), AcaoDoElemento, BotaoBarra() (+83 more)
 
-### Community 2 - "documento.ts"
+### Community 2 - "esquema.ts"
 Cohesion: 0.06
 Nodes (37): docsPadrao, Grupo, grupoPorId, grupos, icones, IdGrupo, link, acoesDoBotao (+29 more)
 
@@ -176,7 +176,7 @@ Nodes (5): eslint, eslint-config-next, eslintConfig, eslint@^9, eslint-config-ne
 Cohesion: 0.40
 Nodes (5): Contatos usados (do site da escola), Conteúdo: de onde vem e onde editar, Fotos, Notícias: como atualizar, Onde editar cada coisa
 
-### Community 32 - "ensino.tsx"
+### Community 32 - "[slug]/page.tsx"
 Cohesion: 0.10
 Nodes (31): generateMetadata(), PaginaNoticias(), generateMetadata(), generateStaticParams(), PaginaNoticia(), Props, assinar(), categorias (+23 more)
 
@@ -196,7 +196,7 @@ Nodes (8): Arquitetura, Cabeçalho (`site-header.tsx`), Central do aluno (`app/c
 Cohesion: 0.13
 Nodes (32): lucide-react, CampoEscolha(), BotoesFlutuantes(), Compartilhar(), icones, Icone(), IconeFacebook(), IconeInstagram() (+24 more)
 
-### Community 38 - "encaixe-secoes.tsx"
+### Community 38 - "app/layout.tsx"
 Cohesion: 0.09
 Nodes (32): lenis, generateMetadata(), generateViewport(), RootLayout(), schibsted, CabecalhoFixo(), Clarity(), EncaixeSecoes() (+24 more)
 
@@ -210,17 +210,17 @@ Nodes (4): vite-tsconfig-paths, vitest, vite-tsconfig-paths@^5.1.4, vitest@^5.1.
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `campos.tsx` to `ensino.tsx`, `next`, `site-header.tsx`, `hero-cinematico.tsx`, `ensino.tsx`, `encaixe-secoes.tsx`, `package.json`, `sessao.ts`, `admin/acoes.ts`, `editor.tsx`, `dependencies`?**
+- **Why does `react` connect `campos.tsx` to `[slug]/page.tsx`, `documento.ts`, `site-header.tsx`, `hero-cinematico.tsx`, `ensino.tsx`, `app/layout.tsx`, `package.json`, `sessao.ts`, `admin/acoes.ts`, `editor.tsx`, `dependencies`?**
   _High betweenness centrality (0.139) - this node is a cross-community bridge._
 - **Should `devDependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `useConfig()` connect `next` to `Ajudando no projeto`, `site-header.tsx`, `hero-cinematico.tsx`, `ensino.tsx`, `CLAUDE.md — Colégio Dask`?**
+- **Why does `useConfig()` connect `documento.ts` to `Ajudando no projeto`, `site-header.tsx`, `hero-cinematico.tsx`, `ensino.tsx`, `CLAUDE.md — Colégio Dask`?**
   _High betweenness centrality (0.124) - this node is a cross-community bridge._
-- **Should `next` be split into smaller, more focused modules?**
-  _Cohesion score 0.05585027998821102 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `next` to `ensino.tsx`, `site-header.tsx`, `ensino.tsx`, `campos.tsx`, `encaixe-secoes.tsx`, `package.json`, `sessao.ts`, `admin/acoes.ts`, `dependencies`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
 - **Should `documento.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.05585027998821102 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `documento.ts` to `[slug]/page.tsx`, `site-header.tsx`, `ensino.tsx`, `campos.tsx`, `app/layout.tsx`, `package.json`, `sessao.ts`, `admin/acoes.ts`, `dependencies`?**
+  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+- **Should `esquema.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.06423034330011074 - nodes in this community are weakly interconnected._
 - **Should `hero-cinematico.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06620209059233449 - nodes in this community are weakly interconnected._

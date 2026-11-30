@@ -106,7 +106,7 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
     if (atual && atual.id !== id) setSerie(undefined)
   }
 
-  // setas embaixo dos cartões: passam para o segmento vizinho
+  // as setas passam para o segmento vizinho
   const anterior = segmentos[indice - 1]
   const proximo = segmentos[indice + 1]
 
@@ -172,16 +172,26 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
 
       {/* faixa dos cartões: sangra até as bordas da tela */}
       <div className="cartoes-ensino relative mt-14 overflow-hidden md:mt-20" data-reveal>
-        {/* dica de arrastar, só no celular: setas nas bordas, para os lados em que ainda há cartão */}
+        {/* no celular, as setas ficam nas bordas da faixa */}
         {anterior && (
-          <span aria-hidden className="dica-arraste dica-arraste--esq md:hidden">
-            <ChevronLeftIcon className="size-5" />
-          </span>
+          <button
+            type="button"
+            className="dica-arraste dica-arraste--esq grid cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+            aria-label={`Ver ${anterior.nome}`}
+            onClick={() => focarCartao(anterior.id)}
+          >
+            <ChevronLeftIcon aria-hidden className="size-5" />
+          </button>
         )}
         {proximo && (
-          <span aria-hidden className="dica-arraste dica-arraste--dir md:hidden">
-            <ChevronRightIcon className="size-5" />
-          </span>
+          <button
+            type="button"
+            className="dica-arraste dica-arraste--dir grid cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+            aria-label={`Ver ${proximo.nome}`}
+            onClick={() => focarCartao(proximo.id)}
+          >
+            <ChevronRightIcon aria-hidden className="size-5" />
+          </button>
         )}
         <ul
           className="cartoes-ensino-trilho flex touch-pan-y select-none"
@@ -254,27 +264,26 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
         </ul>
       </div>
 
-      {/* no celular as duas setas ficam juntas à esquerda e o nome depois delas,
-          longe dos botões flutuantes do canto direito */}
+      {/* no computador, as setas ficam abaixo dos cartões */}
       {segmentos.length > 1 && (
         <div className="frame mt-8 flex items-center justify-start gap-3 md:mt-10 md:justify-center md:gap-4">
           <Button
             type="button"
             variant="outline"
-            className="size-12 rounded-full"
+            className="hidden size-12 rounded-full md:inline-flex"
             disabled={!anterior}
             aria-label={anterior ? `Ver ${anterior.nome}` : `${segmentos[0].nome} é o primeiro`}
             onClick={() => anterior && focarCartao(anterior.id)}
           >
             <ChevronLeftIcon aria-hidden className="size-6" />
           </Button>
-          <p aria-live="polite" className="font-semibold max-md:order-last max-md:ml-1 md:min-w-[13ch] md:text-center">
+          <p aria-live="polite" className="font-semibold md:min-w-[13ch] md:text-center">
             {segmentos[indice]?.nome}
           </p>
           <Button
             type="button"
             variant="outline"
-            className="size-12 rounded-full"
+            className="hidden size-12 rounded-full md:inline-flex"
             disabled={!proximo}
             aria-label={proximo ? `Ver ${proximo.nome}` : `${segmentos[segmentos.length - 1].nome} é o último`}
             onClick={() => proximo && focarCartao(proximo.id)}

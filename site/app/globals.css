@@ -256,12 +256,11 @@
     opacity: 0.55;
   }
 }
-/* setas que avisam, no celular, que a faixa se arrasta para os lados */
+/* setas laterais dos cartões no celular */
 .dica-arraste {
   position: absolute;
   top: 50%;
   z-index: 2;
-  display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
@@ -269,7 +268,6 @@
   border-radius: 9999px;
   background: var(--brand);
   color: var(--foreground);
-  pointer-events: none;
 }
 .dica-arraste--esq {
   left: 0.5rem;
