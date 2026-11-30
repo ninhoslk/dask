@@ -12,7 +12,6 @@ import { HeroCinematico } from "@/components/sections/hero-cinematico"
 import { Metodo } from "@/components/sections/metodo"
 import { Noticias } from "@/components/sections/noticias"
 import { SecaoLivre } from "@/components/sections/livre"
-import { Showcase } from "@/components/sections/showcase"
 import type { SecaoResolvida } from "@/lib/conteudo/documento"
 import type { IdSecao } from "@/lib/conteudo/esquema"
 import type { NoticiaCartao } from "@/lib/noticias-tipos"
@@ -38,7 +37,6 @@ export function PaginaInicial({
     escola: (s) => <Escola c={s.c} />,
     ensino: (s) => <Ensino c={s.c} />,
     metodo: (s) => <Metodo c={s.c} />,
-    robotica: (s) => <Showcase c={s.c} />,
     conquistas: (s) => <Conquistas c={s.c} />,
     noticias: (s) => <Noticias c={s.c} noticias={noticias} />,
     contato: (s) => <Contato c={s.c} />,

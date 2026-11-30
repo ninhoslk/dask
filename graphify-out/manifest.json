@@ -113,12 +113,6 @@
     "ast_hash": "67ddd7c6caff69d8e2c8d491ec4036f3",
     "semantic_hash": ""
   },
-  "site/components/sections/showcase.tsx": {
-    "mtime": 1796076251.6624622,
-    "seen": 1796076867.0104194,
-    "ast_hash": "74a6954237b286c7ee67511db05255dd",
-    "semantic_hash": ""
-  },
   "site/components/site-footer.tsx": {
     "mtime": 1796076251.6634724,
     "seen": 1796076867.010421,
@@ -480,9 +474,9 @@
     "semantic_hash": ""
   },
   "site/components/pagina-inicial.tsx": {
-    "mtime": 1796076251.6457412,
-    "seen": 1796076867.010396,
-    "ast_hash": "826466ada4d09b0bb8edca08bf150495",
+    "mtime": 1796080464.8945103,
+    "seen": 1796080556.2846336,
+    "ast_hash": "22ff68d27b5dd1ede10fd5c401369d8d",
     "semantic_hash": ""
   },
   "site/components/redes-sociais.tsx": {
@@ -570,9 +564,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/esquema.ts": {
-    "mtime": 1796079032.728545,
-    "seen": 1796079157.4396555,
-    "ast_hash": "9d789aee3f80e6bb53d583a56f19719b",
+    "mtime": 1796080464.9102592,
+    "seen": 1796080556.2907205,
+    "ast_hash": "a45cea87c925b921ccf18939356ca22a",
     "semantic_hash": ""
   },
   "site/lib/conteudo/obter.ts": {
@@ -750,9 +744,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/documento.test.ts": {
-    "mtime": 1796076251.687225,
-    "seen": 1796076867.010466,
-    "ast_hash": "3289f993ff80c6247d89cd741c3a1231",
+    "mtime": 1796080464.920774,
+    "seen": 1796080556.2905912,
+    "ast_hash": "2c546584113854327f43ce93b8f6012f",
     "semantic_hash": ""
   },
   "site/lib/conteudo/loja-memoria.ts": {

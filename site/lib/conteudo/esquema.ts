@@ -92,7 +92,6 @@ export type IdSecao =
   | "escola"
   | "ensino"
   | "metodo"
-  | "robotica"
   | "conquistas"
   | "noticias"
   | "contato"
@@ -384,17 +383,6 @@ const definicoes = [
           { src: "/fotos/arvore-leitura.jpg", alt: "Estudante lendo um livro com metas de leitura da Árvore" },
         ],
       },
-    ],
-  }),
-  secao({
-    id: "robotica",
-    nome: "Robótica",
-    descricao: "A foto dos Makerníficos que se aproxima com a rolagem.",
-    unica: true,
-    campos: [
-      { chave: "titulo1", rotulo: "Primeira linha", tipo: "texto", padrao: "Robótica com" },
-      { chave: "titulo2", rotulo: "Segunda linha", tipo: "texto", padrao: "os Makerníficos." },
-      { chave: "foto", rotulo: "Foto", tipo: "imagem", padrao: { src: "/fotos/robotica-bandeira.jpg", alt: "Equipe Makerníficos do Colégio Dask com a bandeira e as medalhas" } },
     ],
   }),
   secao({
