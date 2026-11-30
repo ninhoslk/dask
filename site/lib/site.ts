@@ -5,18 +5,20 @@
 // Mudar um texto aqui muda o padrão; quem já editou o campo no painel continua
 // vendo a versão do painel.
 
+const enderecoVisita = "R. Venezuela, 220"
+const referenciaMapa = encodeURIComponent("Colégio Dask, R. Venezuela, 220 - Jardim América, Dracena - SP, 17911-262")
+
 export const contato = {
   telefone: "(18) 3822-3018",
   telefoneHref: "tel:+551838223018",
   whatsapp: "(18) 99781-5960",
   whatsappNumero: "5518997815960",
   email: "secretaria@colegiodask.com.br",
-  endereco: "R. Aristides Zanoni, s/n – Jardim América",
+  endereco: `${enderecoVisita} – Jardim América`,
   cidade: "Dracena-SP",
   cep: "17911-262",
-  mapa: "https://www.google.com/maps/search/?api=1&query=Col%C3%A9gio+Dask+Dracena+SP",
-  mapaEmbed:
-    "https://www.google.com/maps?q=Col%C3%A9gio+Dask,+R.+Aristides+Zanoni,+Dracena+-+SP&z=16&output=embed",
+  mapa: `https://www.google.com/maps/search/?api=1&query=${referenciaMapa}`,
+  mapaEmbed: `https://www.google.com/maps?q=${referenciaMapa}&z=16&output=embed`,
   instagram: "https://www.instagram.com/colegiodask/",
   facebook: "https://www.facebook.com/colegiodask",
   // eduxego é o app de alunos e famílias; eduxe (Eduxe Class) é o diário de classe do professor.
@@ -80,7 +82,7 @@ export const segmentos: Segmento[] = [
     nome: "Ensino Fundamental I",
     series: ["1º ano", "2º ano", "3º ano", "4º ano", "5º ano"],
     resumo:
-      "Aprender fazendo, com conhecimento e prática juntos desde a alfabetização.",
+      "Da alfabetização ao 5º ano, as crianças desenvolvem a leitura e a escrita e põem em prática o que aprendem.",
     coordenacao: {
       cargo: "Coordenação do Fundamental I",
       nome: "Simone Tolardo",
@@ -94,7 +96,7 @@ export const segmentos: Segmento[] = [
     nome: "Ensino Fundamental II",
     series: ["6º ano", "7º ano", "8º ano", "9º ano"],
     resumo:
-      "Senso crítico, iniciativa e perseverança, com tecnologia como base do projeto.",
+      "Do 6º ao 9º ano, os alunos aprendem a investigar, trabalhar em equipe e usar a tecnologia em projetos.",
     coordenacao: {
       cargo: "Coordenação do Fundamental II",
       nome: "Marcia Fonte",
@@ -108,7 +110,7 @@ export const segmentos: Segmento[] = [
     nome: "Ensino Médio",
     series: ["1ª série", "2ª série", "3ª série"],
     resumo:
-      "Conteúdo estudado na 1ª e 2ª séries e aprofundado na 3ª, rumo ao Enem e aos vestibulares.",
+      "A 1ª e a 2ª séries trabalham a maior parte do conteúdo. Na 3ª, os alunos aprofundam os estudos e se preparam para o Enem e os vestibulares.",
     coordenacao: {
       cargo: "Coordenação do Ensino Médio",
       nome: "Fábio Neves",

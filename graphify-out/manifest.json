@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "site/components/sections/ensino.tsx": {
-    "mtime": 1796076824.6895177,
-    "seen": 1796076867.0104065,
-    "ast_hash": "b8a0038f87931daae7051284e0a77275",
+    "mtime": 1796079032.6797817,
+    "seen": 1796079157.4343216,
+    "ast_hash": "1a7bda443b1c053ce88dc196f188376b",
     "semantic_hash": ""
   },
   "site/components/sections/escola.tsx": {
@@ -111,12 +111,6 @@
     "mtime": 1796076251.6624622,
     "seen": 1796076867.010418,
     "ast_hash": "67ddd7c6caff69d8e2c8d491ec4036f3",
-    "semantic_hash": ""
-  },
-  "site/components/sections/showcase.tsx": {
-    "mtime": 1796076251.6624622,
-    "seen": 1796076867.0104194,
-    "ast_hash": "74a6954237b286c7ee67511db05255dd",
     "semantic_hash": ""
   },
   "site/components/site-footer.tsx": {
@@ -186,9 +180,9 @@
     "semantic_hash": ""
   },
   "site/lib/site.ts": {
-    "mtime": 1796076251.7096045,
-    "seen": 1796076867.0104978,
-    "ast_hash": "664938105696df2e1423be04e7b8fbc1",
+    "mtime": 1796078999.527623,
+    "seen": 1796079157.442474,
+    "ast_hash": "66a15cb47af740d3e828cd2e5894e626",
     "semantic_hash": ""
   },
   "site/lib/utils.ts": {
@@ -378,21 +372,21 @@
     "semantic_hash": ""
   },
   "site/app/noticias/[slug]/page.tsx": {
-    "mtime": 1796076251.6187913,
-    "seen": 1796076867.0103528,
-    "ast_hash": "b85c197af09bd77bef3db144e2cf864c",
+    "mtime": 1796078999.5316184,
+    "seen": 1796079157.4283752,
+    "ast_hash": "b2694cd898f40d40fee1c0343a9e4234",
     "semantic_hash": ""
   },
   "site/app/noticias/page.tsx": {
-    "mtime": 1796076251.6197965,
-    "seen": 1796076867.0103543,
-    "ast_hash": "8a5afa38018f78b96aa27f1aa5772b96",
+    "mtime": 1796078999.5306208,
+    "seen": 1796079157.4283795,
+    "ast_hash": "b6084db469bf014e51bc52081cc14eeb",
     "semantic_hash": ""
   },
   "site/app/tour-360/page.tsx": {
-    "mtime": 1796076251.6251304,
-    "seen": 1796076867.0103571,
-    "ast_hash": "52ebc52c6c48d6f9902dfdfd3289417b",
+    "mtime": 1796078999.533618,
+    "seen": 1796079157.4285786,
+    "ast_hash": "90682b69e08fc884f7c0f3a6c5a15ac0",
     "semantic_hash": ""
   },
   "site/components/admin/biblioteca-midia.tsx": {
@@ -480,9 +474,9 @@
     "semantic_hash": ""
   },
   "site/components/pagina-inicial.tsx": {
-    "mtime": 1796076251.6457412,
-    "seen": 1796076867.010396,
-    "ast_hash": "826466ada4d09b0bb8edca08bf150495",
+    "mtime": 1796080464.8945103,
+    "seen": 1796080556.2846336,
+    "ast_hash": "22ff68d27b5dd1ede10fd5c401369d8d",
     "semantic_hash": ""
   },
   "site/components/redes-sociais.tsx": {
@@ -570,9 +564,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/esquema.ts": {
-    "mtime": 1796076251.6892118,
-    "seen": 1796076867.0104694,
-    "ast_hash": "6477c0b277d6919a7e00d95297887534",
+    "mtime": 1796080464.9102592,
+    "seen": 1796080556.2907205,
+    "ast_hash": "a45cea87c925b921ccf18939356ca22a",
     "semantic_hash": ""
   },
   "site/lib/conteudo/obter.ts": {
@@ -738,9 +732,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/config.ts": {
-    "mtime": 1796076251.6851995,
-    "seen": 1796076867.010462,
-    "ast_hash": "9f3f59095100b35ed8939da048647c58",
+    "mtime": 1796078999.529621,
+    "seen": 1796079157.4392147,
+    "ast_hash": "e7849ac1afeb60ac826d84c9882b4078",
     "semantic_hash": ""
   },
   "site/lib/conteudo/dados.ts": {
@@ -750,9 +744,9 @@
     "semantic_hash": ""
   },
   "site/lib/conteudo/documento.test.ts": {
-    "mtime": 1796076251.687225,
-    "seen": 1796076867.010466,
-    "ast_hash": "3289f993ff80c6247d89cd741c3a1231",
+    "mtime": 1796080464.920774,
+    "seen": 1796080556.2905912,
+    "ast_hash": "2c546584113854327f43ce93b8f6012f",
     "semantic_hash": ""
   },
   "site/lib/conteudo/loja-memoria.ts": {

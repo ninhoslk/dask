@@ -6,15 +6,17 @@ import { TourAoClicar } from "@/components/tour-ao-clicar"
 import { clientePublico } from "@/lib/supabase/publico"
 import { permiteIncorporar } from "@/lib/tour"
 import { contato } from "@/lib/site"
+import { configPublicada } from "@/lib/conteudo/obter"
+import { contatoDe, menuDe } from "@/lib/conteudo/dados"
 
 export const metadata: Metadata = {
   title: "Tour 360° · Colégio Dask",
-  description: "Conheça os espaços do Colégio Dask em um tour virtual 360°.",
+  description: "Explore os espaços do Colégio Dask em uma visita virtual e saiba como agendar uma visita presencial.",
 }
 
 const padrao = {
   titulo: "Tour 360° pelo Colégio Dask",
-  descricao: "Em breve você vai poder conhecer cada espaço da escola sem sair de casa.",
+  descricao: "Explore os espaços do Colégio Dask em uma visita virtual.",
 }
 
 export default async function Tour360() {
@@ -30,7 +32,12 @@ export default async function Tour360() {
     : contato.tour360
   // Se o site do tour proíbe ser incorporado, um quadro em branco seria pior
   // que um botão: o visitante abre o tour direto, em outra aba.
-  const incorporavel = url ? await permiteIncorporar(url, { revalidate: 3600 }) : false
+  const [incorporavel, cfg] = await Promise.all([
+    url ? permiteIncorporar(url, { revalidate: 3600 }) : false,
+    configPublicada(),
+  ])
+  const { whatsappVisita } = contatoDe(cfg)
+  const { botao } = menuDe(cfg)
 
   return (
     <>
@@ -39,17 +46,23 @@ export default async function Tour360() {
       </div>
       <main id="conteudo" className="frame pb-32">
         <h1 className="head mt-20 md:mt-28">{data?.titulo || padrao.titulo}</h1>
-        <p className="lead mt-6 max-w-[46ch] text-muted-foreground">{data?.descricao || padrao.descricao}</p>
+        <p className="lead mt-6 max-w-[46ch] text-muted-foreground">{data?.descricao || (url ? padrao.descricao : "A visita virtual está indisponível no momento.")}</p>
         {url ? (
           incorporavel ? (
             <TourAoClicar url={url} titulo={data?.titulo || padrao.titulo} />
           ) : (
             <a href={url} target="_blank" rel="noopener noreferrer" className="btn-action mt-12 inline-flex">
-              Abrir o tour
+              Abrir tour em outra aba
             </a>
           )
-        ) : (
-          <p className="mt-12 inline-block rounded-full bg-tint px-5 py-3 font-semibold">Tour em preparação</p>
+        ) : null}
+        {whatsappVisita && botao && (
+          <div className="mt-12">
+            <p className="mb-4 text-muted-foreground">Quer conhecer a escola pessoalmente?</p>
+            <a href={whatsappVisita} target="_blank" rel="noopener noreferrer" className="btn-action inline-flex">
+              {botao}
+            </a>
+          </div>
         )}
       </main>
       <SiteFooter />

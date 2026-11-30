@@ -99,6 +99,8 @@
     font-size: var(--step-body);
     line-height: 1.5;
     letter-spacing: -0.01em;
+    -webkit-hyphens: none;
+    hyphens: none;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
@@ -444,63 +446,11 @@ html.js-motion .metodo-pratica[data-ativa] {
   }
 }
 
-/* ---------- texto corrido: justificado, com hifenização (pt-BR) ----------
-   Só em parágrafos de leitura (notícia, Método, seções livres), nunca em títulos. */
+/* O texto corrido quebra entre palavras, com espaçamento natural. */
 .texto-corrido,
 .noticia-texto p,
 .noticia-texto li {
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-}
-
-/* ---------- showcase: one frame, three distances ---------- */
-.showcase {
-  height: 210vh;
-  position: relative;
-}
-.showcase-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.showcase-frame {
-  width: min(48vw, 760px);
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
-  overflow: hidden;
-  position: relative;
-}
-.showcase-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 900ms var(--ease-out);
-}
-.showcase-second {
-  transition:
-    opacity 600ms ease,
-    transform 600ms var(--ease-out);
-}
-@media (max-width: 768px) {
-  /* on a phone the run is not pinned: the frame and both halves read in order */
-  .showcase {
-    height: auto;
-  }
-  .showcase-stage {
-    position: static;
-    height: auto;
-  }
-  .showcase-frame {
-    width: 100%;
-  }
-  .showcase-second {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+  text-wrap: pretty;
 }
 
 /* ---------- proof: the sentence is read line by line (after onform.studio) ---------- */

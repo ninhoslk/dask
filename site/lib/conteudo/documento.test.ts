@@ -117,6 +117,18 @@ describe("seções acrescentadas pelo painel", () => {
     expect(doc.secoes.map((s) => s.tipo)).toEqual(["abertura", "contato"])
   })
 
+  it("ignora o bloco de robótica em documentos salvos antes da sua remoção", () => {
+    const doc = normalizar({
+      v: 2,
+      secoes: [
+        { id: "metodo", tipo: "metodo" },
+        { id: "robotica", tipo: "robotica" },
+        { id: "conquistas", tipo: "conquistas" },
+      ],
+    })
+    expect(resolver(doc).map((s) => s.tipo)).toEqual(["abertura", "metodo", "conquistas"])
+  })
+
   it("ids inválidos viram o id do tipo", () => {
     const doc = normalizar({ v: 2, secoes: [{ id: "<script>", tipo: "chamada" }] })
     expect(doc.secoes.find((s) => s.tipo === "chamada")?.id).toBe("chamada")

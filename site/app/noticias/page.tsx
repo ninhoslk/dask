@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const nome = txt((await configPublicada()).identidade, "nome")
   return {
     title: `Notícias · ${nome}`,
-    description: `Tudo o que acontece no ${nome}: ensino, eventos, olimpíadas, robótica e a vida na escola.`,
+    description: `Projetos dos alunos, atividades em sala, eventos e conquistas do ${nome}.`,
   }
 }
 
