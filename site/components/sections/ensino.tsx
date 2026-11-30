@@ -252,6 +252,17 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
                       {daSerie ? preencher(c.botaoSerie, { serie: comArtigo(serie) }) : c.botao}
                     </a>
                   )}
+                  {contato.whatsapp && c.vagasBotao && c.vagasMensagem && (
+                    <a
+                      className="link small font-semibold"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={ativo ? undefined : -1}
+                      href={contato.whatsappCom(preencher(c.vagasMensagem, { etapa: daSerie || s.nome }))}
+                    >
+                      {c.vagasBotao}
+                    </a>
+                  )}
                   {s.atalhoTexto && s.atalhoLink && (
                     <Link href={s.atalhoLink} tabIndex={ativo ? undefined : -1} className="link small font-semibold">
                       {s.atalhoTexto}

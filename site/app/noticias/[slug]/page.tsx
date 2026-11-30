@@ -48,7 +48,7 @@ export default async function PaginaNoticia({ params }: Props) {
       <main id="conteudo" className="frame pb-32">
         <Link href="/noticias" className="link mt-14 inline-flex items-center gap-2 font-semibold md:mt-20">
           <ArrowLeftIcon aria-hidden className="size-4" />
-          Todas as notícias
+          Voltar para Notícias
         </Link>
 
         <article className="mt-8">

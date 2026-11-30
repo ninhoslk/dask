@@ -128,7 +128,7 @@ const linhasEnsinoPadrao = registros("linha", [
   { rotulo: "Séries", dado: "series" },
   { rotulo: "Coordenação", dado: "coordenador" },
   { rotulo: "Atendimento", dado: "atendimento" },
-  { rotulo: "Horário", dado: "horario" },
+  { rotulo: "Horário de atendimento", dado: "horario" },
 ])
 
 // elementos da Seção livre (montagem visual): cada um é um registro com tipo,
@@ -199,12 +199,12 @@ const definicoes = [
     fixa: true,
     campos: [
       { chave: "titulo1", rotulo: "Título de abertura", tipo: "textarea", padrao: "Evoluir\npara transformar.", ajuda: quebra },
-      { chave: "texto1", rotulo: "Texto de abertura", tipo: "textarea", padrao: "Colégio Dask, em Dracena-SP: do Fundamental I ao Ensino Médio." },
+      { chave: "texto1", rotulo: "Texto de abertura", tipo: "textarea", padrao: "Do Ensino Fundamental I ao Ensino Médio, em Dracena (SP)." },
       { chave: "titulo2", rotulo: "Título do meio", tipo: "textarea", padrao: "Uma escola feita de\nprofessores para alunos.", ajuda: quebra },
-      { chave: "texto2", rotulo: "Texto do meio", tipo: "textarea", padrao: "Desde 1996, com mais de 700 alunos e o sistema de ensino SAS." },
-      { chave: "titulo3", rotulo: "Título de chegada", tipo: "textarea", padrao: "A porta está\naberta.", ajuda: quebra },
-      { chave: "texto3", rotulo: "Texto de chegada", tipo: "textarea", padrao: "Agende uma visita e conheça a escola por dentro." },
-      { chave: "botao", rotulo: "Botão", tipo: "texto", padrao: "Agende uma visita" },
+      { chave: "texto2", rotulo: "Texto do meio", tipo: "textarea", padrao: "Criado por professores, o Dask abriu em 1996 e hoje reúne mais de 700 alunos." },
+      { chave: "titulo3", rotulo: "Título de chegada", tipo: "textarea", padrao: "Conheça o\nColégio Dask.", ajuda: quebra },
+      { chave: "texto3", rotulo: "Texto de chegada", tipo: "textarea", padrao: "Visite a escola, conheça os espaços e tire suas dúvidas com a equipe." },
+      { chave: "botao", rotulo: "Botão", tipo: "texto", padrao: "Agendar visita" },
     ],
   }),
   secao({
@@ -213,10 +213,10 @@ const definicoes = [
     descricao: "Frase, números e faixa de fotos logo após a abertura.",
     unica: true,
     campos: [
-      { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Do 1º ano ao vestibular, em Dracena." },
-      { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "Fundamental I, Fundamental II e Ensino Médio, com o sistema de ensino SAS e a plataforma de leitura Árvore." },
-      { chave: "botao", rotulo: "Botão (abre o WhatsApp)", tipo: "texto", padrao: "Agende uma visita" },
-      { chave: "link2Texto", rotulo: "Segundo link · texto", tipo: "texto", padrao: "Ver séries e turnos" },
+      { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Do 1º ano ao Ensino Médio." },
+      { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "Em Dracena, os alunos do Dask usam o sistema de ensino SAS e leem com a Árvore nas aulas de Língua Portuguesa." },
+      { chave: "botao", rotulo: "Botão (abre o WhatsApp)", tipo: "texto", padrao: "Agendar visita" },
+      { chave: "link2Texto", rotulo: "Segundo link · texto", tipo: "texto", padrao: "Conhecer as etapas de ensino" },
       { chave: "link2", rotulo: "Segundo link · destino", tipo: "link", padrao: "#ensino" },
       {
         chave: "destaques",
@@ -256,8 +256,8 @@ const definicoes = [
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "textarea", padrao: "Uma escola feita de\nprofessores para alunos.", ajuda: quebra },
       { chave: "destaque", rotulo: "Início em negrito", tipo: "texto", padrao: "O Colégio Dask" },
-      { chave: "paragrafo1", rotulo: "Primeiro parágrafo", tipo: "textarea", padrao: "nasceu da ideia de um grupo de professores da cidade. Ensinar, para nós, é revelar o talento de cada aluno." },
-      { chave: "paragrafo2", rotulo: "Segundo parágrafo", tipo: "textarea", padrao: "Hoje são mais de 700 alunos, do Fundamental I ao Médio. O nome mudou em 2022; a ideia continua: evoluir para transformar." },
+      { chave: "paragrafo1", rotulo: "Primeiro parágrafo", tipo: "textarea", padrao: "foi criado por professores de Dracena. A escola começou com três turmas de Ensino Médio e ampliou o ensino a pedido das famílias." },
+      { chave: "paragrafo2", rotulo: "Segundo parágrafo", tipo: "textarea", padrao: "Em 2022, a escola passou a se chamar Colégio Dask. A proposta dos fundadores segue presente: reconhecer e desenvolver os talentos de cada aluno." },
       { chave: "rotuloOnde", rotulo: "Rótulo “Onde”", tipo: "texto", padrao: "Onde", ajuda: "O bairro e a cidade vêm de Informações do site → Identidade." },
       { chave: "rotuloSecretaria", rotulo: "Rótulo do telefone", tipo: "texto", padrao: "Secretaria", ajuda: "O número vem de Informações do site → Contatos." },
       { chave: "botao", rotulo: "Botão de visita (abre o WhatsApp)", tipo: "texto", padrao: "Agendar visita" },
@@ -289,8 +289,8 @@ const definicoes = [
     descricao: "Seletor de série e cartões dos segmentos com as coordenações.",
     unica: true,
     campos: [
-      { chave: "titulo", rotulo: "Título", tipo: "textarea", padrao: "Séries, horários\ne coordenação.", ajuda: quebra },
-      { chave: "pergunta", rotulo: "Pergunta do seletor", tipo: "texto", padrao: "Em que série seu filho vai estudar?", ajuda: "Segmentos, séries, coordenadores e telefones ficam em Informações do site → Segmentos e coordenação." },
+      { chave: "titulo", rotulo: "Título", tipo: "textarea", padrao: "Ensino e\ncoordenação.", ajuda: quebra },
+      { chave: "pergunta", rotulo: "Pergunta do seletor", tipo: "texto", padrao: "Qual série você procura?", ajuda: "Segmentos, séries, coordenadores e telefones ficam em Informações do site → Segmentos e coordenação." },
       { chave: "placeholder", rotulo: "Texto do seletor vazio", tipo: "texto", padrao: "Selecionar série" },
       {
         chave: "linhas",
@@ -303,7 +303,7 @@ const definicoes = [
         ajuda: "Arraste para mudar a ordem; desligue para esconder. O conteúdo de cada linha vem de Segmentos e coordenação.",
       },
       { chave: "botao", rotulo: "Botão de visita", tipo: "texto", padrao: "Agendar visita" },
-      { chave: "botaoSerie", rotulo: "Botão de visita com a série", tipo: "texto", padrao: "Agendar visita para {serie}", ajuda: "{serie} vira “o 1º ano”, “a 2ª série”…" },
+      { chave: "botaoSerie", rotulo: "Botão de visita com a série", tipo: "texto", padrao: "Agendar visita", ajuda: "{serie} vira “o 1º ano”, “a 2ª série”…" },
       {
         chave: "mensagemSegmento",
         rotulo: "Mensagem do WhatsApp (sem série escolhida)",
@@ -314,9 +314,11 @@ const definicoes = [
         chave: "mensagemSerie",
         rotulo: "Mensagem do WhatsApp (com a série)",
         tipo: "textarea",
-        padrao: "Olá! Gostaria de agendar uma visita ao Colégio Dask. Meu filho(a) vai cursar {serie}.",
+        padrao: "Olá! Gostaria de agendar uma visita ao Colégio Dask. Tenho interesse em {serie}.",
       },
-      { chave: "nota", rotulo: "Nota no fim", tipo: "textarea", padrao: "Normas, listas de material e documentos de cada segmento ficam na" },
+      { chave: "vagasBotao", rotulo: "Link para consultar vagas", tipo: "texto", padrao: "Consultar vagas" },
+      { chave: "vagasMensagem", rotulo: "Mensagem para consultar vagas", tipo: "textarea", padrao: "Olá! Gostaria de saber se há vagas para {etapa} no Colégio Dask.", ajuda: "{etapa} vira a série selecionada ou o nome do segmento." },
+      { chave: "nota", rotulo: "Nota no fim", tipo: "textarea", padrao: "Encontre listas de materiais, documentos e acessos na" },
       { chave: "notaLink", rotulo: "Nota · texto do link", tipo: "texto", padrao: "Central do aluno" },
       { chave: "normasTexto", rotulo: "Link das normas · texto", tipo: "texto", padrao: "Normas disciplinares", ajuda: "O endereço das normas fica em Informações do site → Central do aluno." },
     ],
@@ -328,21 +330,21 @@ const definicoes = [
     unica: true,
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Aprender fazendo, com método." },
-      { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "O professor orienta, o aluno põe a mão na massa. Por trás disso estão dois parceiros presentes no dia a dia do Dask." },
+      { chave: "texto", rotulo: "Texto", tipo: "textarea", padrao: "Com o SAS, os alunos estudam com livros, exercícios digitais e simulados. Nas aulas de Língua Portuguesa, usam a Árvore para ler." },
       { chave: "sasLink", rotulo: "SAS · site", tipo: "link", padrao: parceiros.sas },
-      { chave: "sasBotao", rotulo: "SAS · botão", tipo: "texto", padrao: "Ver mais sobre o SAS" },
+      { chave: "sasBotao", rotulo: "SAS · botão", tipo: "texto", padrao: "Conhecer o SAS" },
       { chave: "arvoreLink", rotulo: "Árvore · site", tipo: "link", padrao: parceiros.arvore },
-      { chave: "arvoreBotao", rotulo: "Árvore · botão", tipo: "texto", padrao: "Ver mais sobre a Árvore" },
+      { chave: "arvoreBotao", rotulo: "Árvore · botão", tipo: "texto", padrao: "Conhecer a Árvore" },
       { chave: "sasTitulo", rotulo: "SAS · título", tipo: "texto", padrao: "Sistema de ensino SAS em todas as séries" },
       {
         chave: "sasItens",
         rotulo: "SAS · tópicos",
         tipo: "itens",
         padrao: [
-          { titulo: "Livros revistos todo ano", texto: "Material didático alinhado à BNCC e atualizado anualmente por especialistas." },
-          { titulo: "Trilhas digitais", texto: "Exercícios e gamificação que continuam a aula do livro no ritmo de cada aluno." },
-          { titulo: "Avaliações que mostram o caminho", texto: "Relatórios de desempenho apontam o que revisar, para o professor e para a família." },
-          { titulo: "Simulados e olimpíadas", texto: "Provas no formato do Enem e dos vestibulares e preparação para olimpíadas científicas." },
+          { titulo: "Livros didáticos", texto: "O material acompanha o currículo e organiza o estudo em cada etapa." },
+          { titulo: "Trilhas digitais", texto: "Os exercícios digitais ajudam a praticar e revisar o que foi estudado em sala." },
+          { titulo: "Acompanhar a aprendizagem", texto: "Os relatórios das avaliações mostram o que o aluno já aprendeu e quais conteúdos merecem revisão." },
+          { titulo: "Simulados e olimpíadas", texto: "Os simulados ajudam a praticar o formato do Enem e dos vestibulares. O SAS também oferece preparação para olimpíadas científicas." },
         ],
       },
       {
@@ -358,16 +360,16 @@ const definicoes = [
           { src: "/fotos/ciencia-colecao.jpg", alt: "Alunas do Dask observando a coleção de insetos no laboratório de ciências" },
         ],
       },
-      { chave: "arvoreTitulo", rotulo: "Árvore · título", tipo: "texto", padrao: "Leitura todo dia, com a Árvore" },
-      { chave: "arvoreTexto", rotulo: "Árvore · texto", tipo: "textarea", padrao: "Nas aulas de Língua Portuguesa, os alunos usam a Árvore, programa de formação leitora com o maior acervo do mercado." },
+      { chave: "arvoreTitulo", rotulo: "Árvore · título", tipo: "texto", padrao: "Leitura com a Árvore" },
+      { chave: "arvoreTexto", rotulo: "Árvore · texto", tipo: "textarea", padrao: "Os alunos leem na plataforma Árvore durante as aulas de Língua Portuguesa, com acompanhamento dos professores." },
       {
         chave: "arvoreItens",
         rotulo: "Árvore · tópicos",
         tipo: "itens",
         padrao: [
-          { titulo: "Um livro para cada leitor", texto: "A plataforma recomenda livros no nível e no interesse de cada aluno, no digital e no papel." },
-          { titulo: "Leitura acompanhada", texto: "O professor vê o retrato de cada aluno e turma e sabe quando indicar e intervir." },
-          { titulo: "Hábito que cresce", texto: "A cada leitura a Floresta cresce; missões e conquistas mantêm o ritmo ao longo do ano." },
+          { titulo: "Um livro para cada leitor", texto: "A plataforma sugere livros de acordo com os interesses e o nível de leitura do aluno." },
+          { titulo: "Leitura acompanhada", texto: "O professor acompanha as leituras da turma e usa essas informações para orientar novas escolhas." },
+          { titulo: "Hábito que cresce", texto: "Na plataforma, missões de leitura incentivam os alunos a descobrir novos livros." },
         ],
       },
       {
@@ -390,8 +392,8 @@ const definicoes = [
     descricao: "A foto dos Makerníficos que se aproxima com a rolagem.",
     unica: true,
     campos: [
-      { chave: "titulo1", rotulo: "Primeira linha", tipo: "texto", padrao: "Robótica é aula" },
-      { chave: "titulo2", rotulo: "Segunda linha", tipo: "texto", padrao: "com pódio." },
+      { chave: "titulo1", rotulo: "Primeira linha", tipo: "texto", padrao: "Robótica com" },
+      { chave: "titulo2", rotulo: "Segunda linha", tipo: "texto", padrao: "os Makerníficos." },
       { chave: "foto", rotulo: "Foto", tipo: "imagem", padrao: { src: "/fotos/robotica-bandeira.jpg", alt: "Equipe Makerníficos do Colégio Dask com a bandeira e as medalhas" } },
     ],
   }),
@@ -401,7 +403,7 @@ const definicoes = [
     descricao: "A frase lida palavra por palavra com a rolagem.",
     unica: true,
     campos: [
-      { chave: "inicio", rotulo: "Início da frase", tipo: "texto", padrao: "Nossos alunos estiveram" },
+      { chave: "inicio", rotulo: "Início da frase", tipo: "texto", padrao: "Os alunos do Dask participaram" },
       { chave: "lista", rotulo: "Onde estiveram", tipo: "lista", padrao: conquistas, ajuda: "Cada linha com a preposição: “na UNESP”, “no Simulado FUVEST”." },
     ],
   }),
@@ -412,7 +414,7 @@ const definicoes = [
     unica: true,
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Acontece no Dask" },
-      { chave: "link", rotulo: "Link para todas", tipo: "texto", padrao: "Todas as notícias" },
+      { chave: "link", rotulo: "Link para todas", tipo: "texto", padrao: "Ver todas as notícias" },
     ],
   }),
   secao({
