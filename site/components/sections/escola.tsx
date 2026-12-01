@@ -15,17 +15,14 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
   const historia = c.historia
   return (
     <section id="escola" aria-labelledby="escola-title">
-      {/* título em toda a largura (assim cabe em até duas linhas) e, embaixo,
-          o texto numa coluna e as três fotos num mosaico ao lado, as duas
-          partes com a mesma altura: começam e terminam na mesma linha. */}
-      <div className="frame" data-encaixe style={{ paddingBlock: "var(--section-gap)" }}>
-        <h2 id="escola-title" className="head titulo-escola" data-reveal>
-          <Linhas texto={c.titulo} />
-        </h2>
+      <div className="frame py-[clamp(36px,4.2vw,72px)] min-[960px]:flex min-[960px]:min-h-svh min-[960px]:flex-col min-[960px]:justify-center" data-encaixe>
+        <div className="grid gap-4 min-[960px]:min-h-[min(78svh,54vw)] min-[960px]:grid-cols-2 min-[960px]:gap-[clamp(15px,2vw,28px)]">
+          <div className="flex min-w-0 flex-col gap-4 rounded-[var(--radius)] bg-tint p-[18px] sm:p-7 min-[960px]:col-start-2 min-[960px]:row-start-1 min-[960px]:justify-center min-[960px]:p-[clamp(20px,3vw,42px)]">
+            <h2 id="escola-title" className="head titulo-escola" data-reveal>
+              <Linhas texto={c.titulo} />
+            </h2>
 
-        <div className="grid12 mt-8 gap-y-10 md:mt-12">
-          <div className="col-span-12 flex flex-col justify-between gap-10 lg:col-span-5">
-            <div className="lead flex flex-col gap-5 text-pretty">
+            <div className="intro-secao-home flex flex-col gap-3.5">
               <p data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>
                 <strong className="font-semibold">{c.destaque}</strong> {juntarCurtas(c.paragrafo1)}
               </p>
@@ -34,8 +31,8 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
               </p>
             </div>
 
-            <div className="flex flex-col gap-8" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
-              <dl className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col gap-4" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
+              <dl className="grid grid-cols-2 gap-2.5 sm:gap-4">
                 <div>
                   <dt className="small text-muted-foreground">{c.rotuloOnde}</dt>
                   <dd className="font-semibold">
@@ -68,32 +65,32 @@ export function Escola({ c }: { c: ConteudoDe<"escola"> }) {
           </div>
 
           {/* mosaico: a foto alta à esquerda, as duas menores empilhadas */}
-          <div className="col-span-12 grid grid-cols-2 gap-4 lg:col-span-7 lg:h-[clamp(400px,32vw,520px)] lg:grid-cols-[3fr_2fr] lg:grid-rows-2 lg:gap-5">
-            <figure className="media col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto" data-reveal>
+          <div className="grid min-w-0 grid-cols-2 gap-3 min-[960px]:col-start-1 min-[960px]:row-start-1 min-[960px]:min-h-[400px] min-[960px]:grid-cols-[1.45fr_1fr] min-[960px]:grid-rows-[repeat(2,minmax(0,1fr))]">
+            <figure className="media col-span-2 min-h-0 aspect-[4/3] min-[960px]:col-span-1 min-[960px]:row-span-2 min-[960px]:aspect-auto [&_img]:object-[50%_52%]" data-reveal>
               <Image
                 src={grande.src}
                 alt={grande.alt}
                 width={1920}
                 height={1440}
-                sizes="(max-width: 1024px) 100vw, 35vw"
+                sizes="(max-width: 959px) 100vw, 28vw"
               />
             </figure>
-            <figure className="media aspect-square lg:aspect-auto" data-reveal style={{ "--d": "90ms" } as React.CSSProperties}>
+            <figure className="media min-h-0 aspect-square min-[960px]:aspect-auto" data-reveal style={{ "--d": "90ms" } as React.CSSProperties}>
               <Image
                 src={foto2.src}
                 alt={foto2.alt}
                 width={1920}
                 height={1440}
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 959px) 50vw, 20vw"
               />
             </figure>
-            <figure className="media aspect-square lg:aspect-auto" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
+            <figure className="media min-h-0 aspect-square min-[960px]:aspect-auto" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
               <Image
                 src={foto3.src}
                 alt={foto3.alt}
                 width={1920}
                 height={1440}
-                sizes="(max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 959px) 50vw, 20vw"
               />
             </figure>
           </div>
