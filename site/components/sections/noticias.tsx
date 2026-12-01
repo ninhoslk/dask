@@ -4,8 +4,7 @@ import Link from "next/link"
 import type { ConteudoDe } from "@/lib/conteudo/esquema"
 import { formatoData, resumoInteiro, type NoticiaCartao } from "@/lib/noticias-tipos"
 
-// The robotics section already shows this post's cover, so the news list
-// uses another photo from the same post.
+// Foto alternativa da mesma notícia para a manchete da página inicial.
 const outraFoto: Record<string, string> = {
   "dia-de-celebrar-conquistas-que-vao-muito-alem-dos-conteudos-didaticos":
     "/fotos/robotica-bandeira-2.jpg",
@@ -26,14 +25,13 @@ export function Noticias({ c, noticias }: { c: ConteudoDe<"noticias">; noticias:
 
   return (
     <section
-      data-sem-encaixe
+      data-encaixe
       id="noticias"
       aria-labelledby="noticias-title"
-      className="frame"
-      style={{ paddingBlock: "var(--section-gap)" }}
+      className="frame py-[clamp(36px,4.2vw,72px)] min-[960px]:flex min-[960px]:min-h-svh min-[960px]:flex-col min-[960px]:justify-center"
     >
-      <div className="grid12 items-end gap-y-6">
-        <h2 id="noticias-title" className="head col-span-12 md:col-span-8" data-reveal>
+      <div className="grid12 items-baseline gap-y-3.5">
+        <h2 id="noticias-title" className="head titulo-secao-home col-span-12 md:col-span-8" data-reveal>
           {c.titulo}
         </h2>
         <Link href="/noticias" className="link col-span-12 font-semibold md:col-span-4 md:justify-self-end">
@@ -41,50 +39,51 @@ export function Noticias({ c, noticias }: { c: ConteudoDe<"noticias">; noticias:
         </Link>
       </div>
 
-      <div className="grid12 mt-14 gap-y-14">
-        <article className="col-span-12 lg:col-span-6" data-reveal>
-          <Link href={`/noticias/${destaque.slug}`} className="group block">
+      <div className="mt-[clamp(24px,3vw,42px)] grid gap-4 min-[960px]:has-[li]:grid-cols-2">
+        <article className="min-w-0" data-reveal>
+          <Link href={`/noticias/${destaque.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius)] bg-tint">
             {capa && (
-              <div className="media aspect-[4/3]">
+              <div className="media aspect-video rounded-none!">
                 <Image
                   src={capa}
                   alt=""
                   width={1024}
                   height={768}
-                  sizes="(max-width: 768px) 100vw, 48vw"
+                  sizes="(max-width: 959px) 100vw, 48vw"
                   unoptimized={capa.startsWith("http")}
-                  className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="object-[50%_39%] transition-transform duration-700 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-[1.03]"
                 />
               </div>
             )}
-            <div className="mt-5">
-              <h3 className="text-[19px] md:text-[26px] font-extrabold leading-[1.05] tracking-[-0.04em] text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+            <div className="px-4 pt-3.5 pb-[18px]">
+              <h3 className="text-[clamp(21px,2.2vw,32px)] font-extrabold leading-[1.14] tracking-[-0.04em] text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                 {destaque.titulo}
               </h3>
               <Data n={destaque} />
-              <p className="mt-3 max-w-[60ch]">{resumoInteiro(destaque.resumo)}</p>
+              <p className="mt-3 max-w-[60ch] text-[clamp(16px,1.25vw,18px)]">{resumoInteiro(destaque.resumo)}</p>
             </div>
           </Link>
         </article>
 
-        <ul className="col-span-12 grid gap-7 md:grid-cols-2 lg:col-span-5 lg:col-start-8 lg:grid-cols-1">
+        <ul className="grid min-w-0 gap-4 sm:grid-cols-2">
           {resto.slice(0, 4).map((n, i) => (
             <li
               key={n.slug}
+              className="min-w-0"
               data-reveal
               style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
             >
               <Link
                 href={`/noticias/${n.slug}`}
-                className="group grid grid-cols-[88px_1fr] items-start gap-4 sm:grid-cols-[112px_1fr]"
+                className="group flex h-full flex-col overflow-hidden rounded-[var(--radius)] bg-tint"
               >
-                <div className="media aspect-square">
+                <div className="media aspect-video rounded-none!">
                   {n.miniatura && (
-                    <Image src={n.miniatura} alt="" width={240} height={240} sizes="112px" unoptimized={n.miniatura.startsWith("http")} />
+                    <Image src={n.miniatura} alt="" width={240} height={240} sizes="(max-width: 639px) 100vw, (max-width: 959px) 50vw, 24vw" unoptimized={n.miniatura.startsWith("http")} />
                   )}
                 </div>
-                <div>
-                  <h3 className="text-lg font-semibold leading-snug text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                <div className="px-4 pt-3.5 pb-[18px]">
+                  <h3 className="text-[clamp(16px,1.36vw,20px)] font-semibold leading-tight text-pretty group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                     {n.titulo}
                   </h3>
                   <Data n={n} />
