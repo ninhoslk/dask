@@ -21,6 +21,7 @@ import {
   ArrowLeftIcon,
   ChevronRightIcon,
   CopyIcon,
+  ExternalLinkIcon,
   EyeIcon,
   EyeOffIcon,
   GripVerticalIcon,
@@ -49,7 +50,7 @@ import {
 } from "@/app/admin/acoes"
 import { EditorCampo } from "@/components/admin/campos"
 import { EditorDeElemento, Montagem, rotuloDoElemento } from "@/components/admin/montagem"
-import type { DaPrevia, ParaPrevia } from "@/components/admin/previa-ao-vivo"
+import type { DaPrevia, ModoPrevia, ParaPrevia } from "@/components/admin/previa-ao-vivo"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -132,6 +133,7 @@ export function Editor({
   // elemento escolhido numa Seção livre (aba Montagem visual)
   const [elemento, setElemento] = useState<{ secao: string; id: string } | null>(null)
   const [tela, setTela] = useState<Tela>("desktop")
+  const [modoPrevia, setModoPrevia] = useState<ModoPrevia>("editar")
   const [estado, setEstado] = useState<Estado>("salvo")
   const [noAr, setNoAr] = useState(publicado)
   const [conflito, setConflito] = useState<EstadoBanco | null>(null)
@@ -151,6 +153,9 @@ export function Editor({
   }, [estado])
 
   const previa = pagina === "site" && selecionada && grupoPorId[selecionada as IdGrupo]?.previa === "central" ? "central" : "home"
+
+  const urlPrevia = previa === "central" ? "/admin/previa?pagina=central" : "/admin/previa"
+  const urlTelaCheia = `${urlPrevia}${previa === "central" ? "&" : "?"}modo=visualizar`
 
   const paraPrevia = useCallback((m: ParaPrevia) => {
     iframe.current?.contentWindow?.postMessage(m, window.location.origin)
@@ -210,6 +215,10 @@ export function Editor({
   useEffect(() => {
     paraPrevia({ tipo: "selecionar", id: pagina === "home" ? selecionada : null, elemento: pagina === "home" ? elemento?.id ?? null : null })
   }, [selecionada, elemento, pagina, paraPrevia])
+
+  useEffect(() => {
+    paraPrevia({ tipo: "modo", modo: modoPrevia })
+  }, [modoPrevia, paraPrevia])
 
   // somebody else saved or published: follow along, or warn if there is local work
   useEffect(() => {
@@ -282,7 +291,10 @@ export function Editor({
     const aoReceber = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.source !== iframe.current?.contentWindow) return
       const m = e.data as DaPrevia
-      if (m?.tipo === "pronto") paraPrevia({ tipo: "documento", pagina, doc: docRef.current })
+      if (m?.tipo === "pronto") {
+        paraPrevia({ tipo: "documento", pagina, doc: docRef.current })
+        paraPrevia({ tipo: "modo", modo: modoPrevia })
+      }
       if (pagina !== "home") return
       if (m?.tipo === "elemento") {
         const d = docRef.current as Documento
@@ -309,7 +321,7 @@ export function Editor({
     }
     window.addEventListener("message", aoReceber)
     return () => window.removeEventListener("message", aoReceber)
-  }, [pagina, paraPrevia, mover, alternar, duplicar, remover, naHome])
+  }, [pagina, paraPrevia, mover, alternar, duplicar, remover, naHome, modoPrevia])
 
   const desfazer = useCallback(() => {
     if (!passado.length) return
@@ -583,28 +595,47 @@ export function Editor({
 
       {/* preview */}
       <section className={cn("min-h-0 min-w-0 flex-1 flex-col bg-muted", vista === "previa" ? "flex" : "hidden lg:flex")} aria-label="Prévia">
-        <div className="flex items-center justify-center gap-1 border-b bg-background p-1.5">
-          {(Object.keys(larguras) as Tela[]).map((t) => {
-            const { rotulo, icone: Icone } = larguras[t]
-            return (
-              <Button
-                key={t}
-                variant={tela === t ? "secondary" : "ghost"}
-                size="sm"
-                aria-pressed={tela === t}
-                onClick={() => setTela(t)}
-              >
-                <Icone data-icon="inline-start" />
-                {rotulo}
-              </Button>
-            )
-          })}
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b bg-background p-1.5">
+          <div role="group" aria-label="Tamanho da tela" className="flex gap-1">
+            {(Object.keys(larguras) as Tela[]).map((t) => {
+              const { rotulo, icone: Icone } = larguras[t]
+              return (
+                <Button
+                  key={t}
+                  variant={tela === t ? "secondary" : "ghost"}
+                  size="sm"
+                  aria-pressed={tela === t}
+                  onClick={() => setTela(t)}
+                >
+                  <Icone data-icon="inline-start" />
+                  {rotulo}
+                </Button>
+              )
+            })}
+          </div>
+          <div role="group" aria-label="Modo de prévia" className="flex gap-1">
+            <Button
+              variant={modoPrevia === "visualizar" ? "secondary" : "ghost"}
+              size="sm"
+              aria-pressed={modoPrevia === "visualizar"}
+              onClick={() => setModoPrevia((atual) => (atual === "editar" ? "visualizar" : "editar"))}
+            >
+              <EyeIcon data-icon="inline-start" />
+              Visualizar
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <a href={urlTelaCheia} target="_blank" rel="noopener noreferrer" title="Abrir rascunho salvo em nova aba">
+                <ExternalLinkIcon data-icon="inline-start" />
+                Tela cheia
+              </a>
+            </Button>
+          </div>
         </div>
         <div className="min-h-0 flex-1 overflow-auto p-3">
           <iframe
             ref={iframe}
             key={previa}
-            src={previa === "central" ? "/admin/previa?pagina=central" : "/admin/previa"}
+            src={urlPrevia}
             title="Prévia do site com o rascunho"
             className="mx-auto block h-full rounded-md border-0 bg-background"
             style={{ width: larguras[tela].px ?? "100%" }}

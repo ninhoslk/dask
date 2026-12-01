@@ -398,7 +398,7 @@ const definicoes = [
   secao({
     id: "noticias",
     nome: "Notícias",
-    descricao: "Destaque e últimas notícias. As notícias em si ficam na aba Notícias.",
+    descricao: "Grade “Acontece no Dask”, com uma notícia em destaque e as mais recentes. Edite as publicações na aba Notícias.",
     unica: true,
     campos: [
       { chave: "titulo", rotulo: "Título", tipo: "texto", padrao: "Acontece no Dask" },

@@ -139,7 +139,7 @@ export const grupos: Grupo[] = [
   {
     id: "menu",
     nome: "Menu do topo",
-    descricao: "Abas do cabeçalho, Área do aluno e botão de visita.",
+    descricao: "Abas do cabeçalho, Central do aluno e botão de visita.",
     previa: "home",
     campos: [
       {
@@ -161,7 +161,7 @@ export const grupos: Grupo[] = [
       { chave: "areaTitulo", rotulo: "Título da lista de acessos", tipo: "texto", padrao: "Central do aluno" },
       {
         chave: "area",
-        rotulo: "Acessos (lista “Área do aluno”)",
+        rotulo: "Acessos da Central do aluno",
         tipo: "registros",
         titulo: "rotulo",
         novo: "Adicionar acesso",

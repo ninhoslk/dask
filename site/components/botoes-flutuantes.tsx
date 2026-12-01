@@ -12,7 +12,7 @@ import { rolarPara } from "@/lib/rolagem"
 // Canto inferior direito: WhatsApp sempre visível; Instagram logo acima; o
 // "voltar ao topo" só aparece depois de uma tela e meia de rolagem, para não
 // poluir a abertura. Fora do ar no painel administrativo.
-export function BotoesFlutuantes() {
+export function BotoesFlutuantes({ naPrevia = false }: { naPrevia?: boolean } = {}) {
   const pathname = usePathname()
   const topo = useRef<HTMLButtonElement>(null)
   const cfg = useConfig()
@@ -43,7 +43,7 @@ export function BotoesFlutuantes() {
     }
   }, [pathname])
 
-  if (pathname?.startsWith("/admin")) return null
+  if (!naPrevia && pathname?.startsWith("/admin")) return null
 
   return (
     <div className="flutuantes" aria-label="Atalhos" role="group">

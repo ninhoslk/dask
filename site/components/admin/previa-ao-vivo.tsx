@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { BotoesFlutuantes } from "@/components/botoes-flutuantes"
+import { CabecalhoFixo } from "@/components/cabecalho-fixo"
 import { CentralDoAluno } from "@/components/central-do-aluno"
 import { ConfigSite } from "@/components/config-site"
 import { PaginaInicial } from "@/components/pagina-inicial"
+import { RolagemSuave } from "@/components/rolagem-suave"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { temaCss } from "@/lib/conteudo/dados"
@@ -19,11 +22,15 @@ import {
 import { tipoDaSecao } from "@/lib/conteudo/esquema"
 import { podeDuplicar, podeMover } from "@/lib/conteudo/operacoes"
 import type { NoticiaCartao } from "@/lib/noticias-tipos"
+import { rolarPara } from "@/lib/rolagem"
 
 // Mensagens entre o editor (janela de cima) e a prévia (iframe). Só aceitas
 // da mesma origem e da janela-mãe. A prévia guarda os dois rascunhos (home e
 // informações do site), e cada editor manda o seu.
+export type ModoPrevia = "editar" | "visualizar"
+
 export type ParaPrevia =
+  | { tipo: "modo"; modo: ModoPrevia }
   | { tipo: "documento"; pagina: "home" | "site"; doc: unknown }
   | { tipo: "selecionar"; id: string | null; elemento?: string | null; rolar?: boolean }
 export type AcaoDoElemento = "selecionar" | "subir" | "descer" | "duplicar" | "remover"
@@ -61,14 +68,18 @@ export function PreviaAoVivo({
   site: siteInicial,
   pagina,
   noticias,
+  modoInicial,
 }: {
   home: Documento
   site: ConfigDoc
   pagina: "home" | "central"
   noticias: NoticiaCartao[]
+  modoInicial: ModoPrevia
 }) {
   const [home, setHome] = useState(homeInicial)
   const [site, setSite] = useState(siteInicial)
+  const [modo, setModo] = useState(modoInicial)
+  const editando = modo === "editar" && pagina === "home"
   const [selecionada, setSelecionada] = useState<string | null>(null)
   const [hover, setHover] = useState<Caixa | null>(null)
   const [fixa, setFixa] = useState<Caixa | null>(null)
@@ -84,6 +95,7 @@ export function PreviaAoVivo({
     const aoReceber = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.source !== window.parent) return
       const m = e.data as ParaPrevia
+      if (m?.tipo === "modo") setModo(m.modo)
       if (m?.tipo === "documento") {
         if (m.pagina === "home") setHome(normalizar(m.doc))
         if (m.pagina === "site") setSite(normalizarConfig(m.doc))
@@ -102,8 +114,36 @@ export function PreviaAoVivo({
     return () => window.removeEventListener("message", aoReceber)
   }, [])
 
+  // Links para outras páginas preservam o rascunho aberto. As âncoras da
+  // própria página funcionam no modo de visualização.
+  useEffect(() => {
+    const clicar = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null
+      if (!link) return
+      e.preventDefault()
+      if (modo !== "visualizar" || e.type !== "click") return
+      const { origin, pathname, hash } = link
+      if (origin !== window.location.origin) return
+      const homeDaPrevia = pagina === "home" && pathname === "/"
+      if (pathname !== window.location.pathname && !homeDaPrevia) return
+      if (hash) {
+        const alvo = document.getElementById(hash.slice(1))
+        if (alvo) rolarPara(alvo)
+      } else if (homeDaPrevia) {
+        rolarPara(0)
+      }
+    }
+    document.addEventListener("click", clicar, true)
+    document.addEventListener("auxclick", clicar, true)
+    return () => {
+      document.removeEventListener("click", clicar, true)
+      document.removeEventListener("auxclick", clicar, true)
+    }
+  }, [modo, pagina])
+
   // outline under the pointer and around the selected section, kept in place while scrolling
   useEffect(() => {
+    if (!editando) return
     let frame = 0
     const medir = () => {
       frame = 0
@@ -124,11 +164,9 @@ export function PreviaAoVivo({
       ponteiro.current = null
       agendar()
     }
-    // the preview never navigates: links and buttons only select the section
     const clicar = (e: MouseEvent) => {
       const alvo = e.target as HTMLElement
       if (alvo.closest("[data-barra-previa]")) return
-      if (alvo.closest("a")) e.preventDefault()
       // um elemento de seção livre: escolhe o elemento, não a seção inteira
       const el = caixaDoElemento(alvo)
       if (el) {
@@ -156,7 +194,7 @@ export function PreviaAoVivo({
       window.removeEventListener("resize", agendar)
       document.removeEventListener("click", clicar, true)
     }
-  }, [selecionada, elementoSel, home])
+  }, [editando, selecionada, elementoSel, home])
 
   const config = resolverConfig(site)
   const caixa = hover ?? fixa
@@ -172,6 +210,7 @@ export function PreviaAoVivo({
     <ConfigSite config={config}>
       {/* draft colors over the published ones */}
       <style>{temaCss(config)}</style>
+      {modo === "visualizar" && <CabecalhoFixo naPrevia />}
       {pagina === "central" ? (
         <>
           <div className="frame pt-5">
@@ -181,13 +220,19 @@ export function PreviaAoVivo({
         </>
       ) : (
         <main id="conteudo">
-          <PaginaInicial secoes={resolver(home)} noticias={noticias} editavel />
+          <PaginaInicial secoes={resolver(home)} noticias={noticias} editavel={editando} />
         </main>
       )}
       <SiteFooter />
+      {modo === "visualizar" && (
+        <>
+          <BotoesFlutuantes naPrevia />
+          <RolagemSuave naPrevia />
+        </>
+      )}
 
-      {pagina === "home" && fixoEl && fixoEl.id !== hoverEl?.id && <Contorno caixa={fixoEl} forte />}
-      {pagina === "home" && caixaEl && (
+      {editando && fixoEl && fixoEl.id !== hoverEl?.id && <Contorno caixa={fixoEl} forte />}
+      {editando && caixaEl && (
         <>
           <Contorno caixa={caixaEl} forte={caixaEl.id === elementoSel} />
           <div
@@ -219,8 +264,8 @@ export function PreviaAoVivo({
           </div>
         </>
       )}
-      {pagina === "home" && !caixaEl && fixa && fixa.id !== caixa?.id && <Contorno caixa={fixa} forte />}
-      {pagina === "home" && !caixaEl && caixa && tipoDa(caixa.id) && (
+      {editando && !caixaEl && fixa && fixa.id !== caixa?.id && <Contorno caixa={fixa} forte />}
+      {editando && !caixaEl && caixa && tipoDa(caixa.id) && (
         <>
           <Contorno caixa={caixa} forte={caixa.id === selecionada} />
           <div
