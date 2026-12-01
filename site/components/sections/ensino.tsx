@@ -138,12 +138,12 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
       className="bg-tint"
       style={{ paddingBlock: "var(--section-gap)" }}
     >
-      <div className="frame flex flex-col gap-6">
-        <h2 id="ensino-title" className="head titulo-secao-home self-start" data-reveal>
+      <div className="frame grid12 items-start gap-y-6">
+        <h2 id="ensino-title" className="head titulo-secao-home col-span-12 lg:col-span-6" data-reveal>
           <Linhas texto={c.titulo} />
         </h2>
 
-        <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-3 text-center" data-reveal>
+        <div className="col-span-12 mx-auto flex w-full max-w-sm flex-col items-center gap-3 text-center lg:col-span-6" data-reveal>
           <label htmlFor="serie" className="font-semibold">
             {c.pergunta}
           </label>
