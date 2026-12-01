@@ -10,7 +10,7 @@ import { SiteHeader } from "@/components/site-header"
 // cima e some quando ela volta a descer, para o menu estar sempre a um gesto.
 // Fica escondido enquanto o cabeçalho original ainda está na tela.
 // Trabalho por scroll em um requestAnimationFrame, escrevendo no DOM.
-export function CabecalhoFixo() {
+export function CabecalhoFixo({ naPrevia = false }: { naPrevia?: boolean } = {}) {
   const pathname = usePathname()
   const ref = useRef<HTMLDivElement>(null)
 
@@ -54,7 +54,7 @@ export function CabecalhoFixo() {
     }
   }, [pathname])
 
-  if (pathname?.startsWith("/admin")) return null
+  if (!naPrevia && pathname?.startsWith("/admin")) return null
 
   return (
     <div ref={ref} className="cabecalho-fixo frame">

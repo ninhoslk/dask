@@ -10,10 +10,10 @@ import { definirRolagem } from "@/lib/rolagem"
 // continua nativo (syncTouch desligado) e listas, diálogos e campos de texto
 // rolam sozinhos. O painel administrativo e as páginas de notícias usam a
 // rolagem do navegador (pedido da escola: notícias sem ajuste de rolagem). Com movimento reduzido, a rolagem fica a do navegador.
-export function RolagemSuave() {
+export function RolagemSuave({ naPrevia = false }: { naPrevia?: boolean } = {}) {
   const caminho = usePathname()
   // painel e notícias usam a rolagem do navegador, sem inércia
-  const semInercia = Boolean(caminho?.startsWith("/admin") || caminho?.startsWith("/noticias"))
+  const semInercia = !naPrevia && Boolean(caminho?.startsWith("/admin") || caminho?.startsWith("/noticias"))
   const instancia = useRef<Lenis | undefined>(undefined)
 
   // Troca de página: o Next já pôs a rolagem no lugar certo (topo, âncora ou a
