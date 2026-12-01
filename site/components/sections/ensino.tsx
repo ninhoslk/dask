@@ -138,17 +138,17 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
       className="bg-tint"
       style={{ paddingBlock: "var(--section-gap)" }}
     >
-      <div className="frame grid12 items-end gap-y-6">
-        <h2 id="ensino-title" className="head titulo-secao-home col-span-12 lg:col-span-6" data-reveal>
+      <div className="frame flex flex-col gap-6">
+        <h2 id="ensino-title" className="head titulo-secao-home self-start" data-reveal>
           <Linhas texto={c.titulo} />
         </h2>
 
-        <div className="col-span-12 flex flex-col gap-3 lg:col-span-6" data-reveal>
+        <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-3 text-center" data-reveal>
           <label htmlFor="serie" className="font-semibold">
             {c.pergunta}
           </label>
           <Select value={serie} onValueChange={escolherSerie}>
-            <SelectTrigger id="serie" className="w-full bg-background pl-4! text-base! data-[size=default]:h-12 sm:max-w-sm">
+            <SelectTrigger id="serie" className="w-full bg-background pl-4! text-base! data-[size=default]:h-12">
               <SelectValue placeholder={c.placeholder} />
             </SelectTrigger>
             <SelectContent>
