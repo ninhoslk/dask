@@ -16,11 +16,11 @@ export function Apresentacao({ c }: { c: ConteudoDe<"apresentacao"> }) {
   return (
     <section id="apresentacao" data-encaixe className="bg-tint lg:flex lg:min-h-svh lg:flex-col" aria-labelledby="apresentacao-title">
       <div className="frame grid12 items-end gap-y-8 lg:flex-1 lg:content-center" style={{ paddingTop: "clamp(56px, 7vw, 104px)" }}>
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-7">
-          <h2 id="apresentacao-title" className="head titulo-apresentacao">
+        <div className="col-span-12 flex flex-col gap-4 md:gap-5 lg:col-span-7">
+          <h2 id="apresentacao-title" className="head titulo-secao-home">
             {c.titulo}
           </h2>
-          <p className="lead max-w-[38ch]">{c.texto}</p>
+          <p className="intro-secao-home">{c.texto}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a
               href={whatsappVisita}

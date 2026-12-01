@@ -138,13 +138,13 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
       className="bg-tint"
       style={{ paddingBlock: "var(--section-gap)" }}
     >
-      <div className="frame grid12 items-end gap-y-10">
-        <h2 id="ensino-title" className="head col-span-12 lg:col-span-6" data-reveal>
+      <div className="frame grid12 items-end gap-y-6">
+        <h2 id="ensino-title" className="head titulo-secao-home col-span-12 lg:col-span-6" data-reveal>
           <Linhas texto={c.titulo} />
         </h2>
 
-        <div className="col-span-12 flex flex-col gap-4 lg:col-span-6" data-reveal>
-          <label htmlFor="serie" className="lead font-semibold">
+        <div className="col-span-12 flex flex-col gap-3 lg:col-span-6" data-reveal>
+          <label htmlFor="serie" className="font-semibold">
             {c.pergunta}
           </label>
           <Select value={serie} onValueChange={escolherSerie}>
@@ -171,7 +171,7 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
       </div>
 
       {/* faixa dos cartões: sangra até as bordas da tela */}
-      <div className="cartoes-ensino relative mt-14 overflow-hidden md:mt-20" data-reveal>
+      <div className="cartoes-ensino relative mt-10 overflow-hidden md:mt-14" data-reveal>
         {/* no celular, as setas ficam nas bordas da faixa */}
         {anterior && (
           <button
@@ -214,11 +214,11 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
                 data-apagado={!ativo || undefined}
                 onClick={ativo ? undefined : () => focarCartao(s.id)}
                 className={cn(
-                  "cartao-ensino flex shrink-0 flex-col rounded-[var(--radius)] bg-background p-7 md:p-9",
+                  "cartao-ensino flex shrink-0 flex-col rounded-[var(--radius)] bg-background px-5 py-6 sm:p-7 md:p-9",
                   !ativo && "cursor-pointer"
                 )}
               >
-                <h3 className="text-[clamp(26px,2.4vw,36px)] font-extrabold leading-[1.05] tracking-[-0.04em]">
+                <h3 className="titulo-cartao-home">
                   {ativo ? (
                     nomeInteiro(s.nome)
                   ) : (
@@ -227,7 +227,7 @@ export function Ensino({ c }: { c: ConteudoDe<"ensino"> }) {
                     </button>
                   )}
                 </h3>
-                {s.resumo && <p className="mt-3 text-muted-foreground">{s.resumo}</p>}
+                {s.resumo && <p className="mt-3 text-pretty text-muted-foreground">{s.resumo}</p>}
                 <dl className="mt-6">
                   {/* as linhas, na ordem e com os rótulos do painel (campo "Linhas de cada cartão") */}
                   {linhas.map((l) => {

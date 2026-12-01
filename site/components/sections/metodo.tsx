@@ -88,7 +88,7 @@ function Palco({
         {praticas.map((p, i) => (
           <div key={i} className="metodo-pratica" data-ativa={i === ativa || undefined}>
             <span className="logo-chip self-start px-3.5! py-2.5!">{p.parceiro.logo}</span>
-            <h4 className="text-[clamp(26px,2.6vw,40px)] font-extrabold leading-[1.02] tracking-[-0.04em]">{p.titulo}</h4>
+            <h4 className="titulo-cartao-home">{p.titulo}</h4>
             <p className="texto-corrido opacity-90">{p.texto}</p>
           </div>
         ))}
@@ -120,12 +120,12 @@ export function Metodo({ c }: { c: ConteudoDe<"metodo"> }) {
       className="frame"
       style={{ paddingBlock: "var(--section-gap)" }}
     >
-      <div className="grid12 items-end gap-y-6">
-        <h2 id="metodo-title" className="head col-span-12 lg:col-span-7" data-reveal>
+      <div className="flex flex-col items-start gap-4 md:gap-5">
+        <h2 id="metodo-title" className="head titulo-secao-home" data-reveal>
           {c.titulo}
         </h2>
         <p
-          className="lead col-span-12 text-muted-foreground lg:col-span-5"
+          className="intro-secao-home text-muted-foreground"
           data-reveal
           style={{ "--d": "80ms" } as React.CSSProperties}
         >
@@ -135,7 +135,7 @@ export function Metodo({ c }: { c: ConteudoDe<"metodo"> }) {
 
       {/* computador: um palco com os 7 tópicos. O "hidden" fica num invólucro
           porque .metodo-palco (globals.css, fora das camadas) define display */}
-      <div className="mt-10 hidden md:mt-14 lg:block">
+      <div className="mt-8 hidden md:mt-12 lg:block">
         <Palco
           className="metodo-palco--unico"
           praticas={todas}
@@ -148,7 +148,7 @@ export function Metodo({ c }: { c: ConteudoDe<"metodo"> }) {
       </div>
 
       {/* celular e tablet: um palco para cada parceiro */}
-      <div className="mt-10 flex flex-col gap-16 md:mt-14 lg:hidden">
+      <div className="mt-8 flex flex-col gap-16 md:mt-12 lg:hidden">
         <div className="flex flex-col gap-5" data-reveal>
           <h3 className="text-[clamp(26px,5vw,36px)] font-extrabold leading-[1.05] tracking-[-0.04em]">{c.sasTitulo}</h3>
           <Palco praticas={doSas} grupos={[{ parceiro: sas, inicio: 0, fim: doSas.length }]} tamanhoFoto="(min-width: 1024px) 1px, 100vw" />
