@@ -87,20 +87,34 @@ function Palco({
       <div id={painel} className="metodo-painel" aria-live="polite">
         {praticas.map((p, i) => (
           <div key={i} className="metodo-pratica" data-ativa={i === ativa || undefined}>
-            <span className="logo-chip self-start px-3.5! py-2.5!">{p.parceiro.logo}</span>
+            {p.parceiro.site ? (
+              <a
+                href={p.parceiro.site}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir site oficial (${p.parceiro.nome}) em outra aba`}
+                className="logo-chip self-start px-3.5! py-2.5! hover:ring-2 hover:ring-brand"
+              >
+                {p.parceiro.logo}
+              </a>
+            ) : (
+              <span className="logo-chip self-start px-3.5! py-2.5!">{p.parceiro.logo}</span>
+            )}
             <h4 className="titulo-cartao-home">{p.titulo}</h4>
             <p className="texto-corrido opacity-90">{p.texto}</p>
           </div>
         ))}
-        <a
-          href={atual.parceiro.site}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link inline-flex items-center gap-1.5 self-start font-semibold"
-        >
-          {atual.parceiro.botao}
-          <ArrowUpRightIcon aria-hidden className="size-4" />
-        </a>
+        {atual.parceiro.site && atual.parceiro.botao && (
+          <a
+            href={atual.parceiro.site}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link inline-flex items-center gap-1.5 self-start font-semibold"
+          >
+            {atual.parceiro.botao}
+            <ArrowUpRightIcon aria-hidden className="size-4" />
+          </a>
+        )}
       </div>
     </div>
   )
