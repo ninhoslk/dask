@@ -14,8 +14,8 @@ export function Apresentacao({ c }: { c: ConteudoDe<"apresentacao"> }) {
   // no computador ocupa uma tela inteira: a frase no meio do espaço livre e a
   // faixa de fotos encostada embaixo, sem mostrar o começo da próxima seção
   return (
-    <section id="apresentacao" data-encaixe className="bg-tint lg:flex lg:min-h-svh lg:flex-col" aria-labelledby="apresentacao-title">
-      <div className="frame grid12 items-end gap-y-8 lg:flex-1 lg:content-center" style={{ paddingTop: "clamp(56px, 7vw, 104px)" }}>
+    <section id="apresentacao" data-encaixe className="bg-tint pt-3 md:pt-4 lg:flex lg:min-h-svh lg:flex-col" aria-labelledby="apresentacao-title">
+      <div className="frame grid12 items-end gap-y-8 lg:flex-1 lg:content-center" style={{ paddingTop: "clamp(32px, 5vw, 72px)" }}>
         <div className="col-span-12 flex flex-col gap-4 md:gap-5 lg:col-span-7">
           <h2 id="apresentacao-title" className="head titulo-secao-home">
             {c.titulo}

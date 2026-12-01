@@ -219,6 +219,31 @@
   object-fit: cover;
 }
 
+/* As faixas usam a proporção original e mantêm as duas extremidades visíveis. */
+#apresentacao::before,
+.rodape-com-mosaico::before {
+  content: "";
+  display: block;
+  flex: none;
+  inline-size: 100%;
+  max-inline-size: 1561px;
+  margin-inline: auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+#apresentacao::before {
+  inline-size: calc(100% - 2 * var(--margin));
+  aspect-ratio: 1561 / 60;
+  background-image: url("/marca/faixa-pontilhada.webp");
+  mix-blend-mode: multiply;
+}
+.rodape-com-mosaico::before {
+  aspect-ratio: 1561 / 130;
+  margin-block-end: clamp(24px, 3vw, 40px);
+  background-image: url("/marca/mosaico.webp");
+}
+
 /* ---------- ensino: cartões dos segmentos ---------- */
 /* A faixa ocupa a largura da tela. --i é o cartão em foco; o trilho desliza
    até o centro dele ficar no centro da faixa (50cqw). Os outros ficam
