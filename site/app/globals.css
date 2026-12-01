@@ -219,29 +219,27 @@
   object-fit: cover;
 }
 
-/* As faixas usam a proporção original e mantêm as duas extremidades visíveis. */
-#apresentacao::before,
+/* O recorte equivale às colunas 52–467 da arte, entre os desenhos. */
+#apresentacao-title::before {
+  content: "";
+  display: block;
+  inline-size: clamp(10.5rem, 17vw, 14.5rem);
+  max-inline-size: 100%;
+  aspect-ratio: 416 / 60;
+  margin-block-end: 0.75rem;
+  background: url("/marca/faixa-pontilhada.webp") 4.54% center / auto 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+/* A largura visível do mosaico original é de 1440 px, sem as margens transparentes. */
 .rodape-com-mosaico::before {
   content: "";
   display: block;
   flex: none;
-  inline-size: 100%;
-  max-inline-size: 1561px;
-  margin-inline: auto;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-}
-#apresentacao::before {
-  inline-size: calc(100% - 2 * var(--margin));
-  aspect-ratio: 1561 / 60;
-  background-image: url("/marca/faixa-pontilhada.webp");
-  mix-blend-mode: multiply;
-}
-.rodape-com-mosaico::before {
-  aspect-ratio: 1561 / 130;
+  inline-size: calc(100% + 2 * var(--margin));
+  aspect-ratio: 1440 / 130;
+  margin-inline: calc(-1 * var(--margin));
   margin-block-end: clamp(24px, 3vw, 40px);
-  background-image: url("/marca/mosaico.webp");
+  background: url("/marca/mosaico.webp") 50.41% center / auto 100% no-repeat;
 }
 
 /* ---------- ensino: cartões dos segmentos ---------- */
