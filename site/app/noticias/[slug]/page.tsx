@@ -5,7 +5,6 @@ import { notFound } from "next/navigation"
 import { ArrowLeftIcon } from "lucide-react"
 
 import { Compartilhar } from "@/components/compartilhar"
-import { RedesSociais } from "@/components/redes-sociais"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { listarCartoes, obterNoticia, relacionadas as buscarRelacionadas } from "@/lib/noticias"
@@ -45,16 +44,16 @@ export default async function PaginaNoticia({ params }: Props) {
       <div className="frame pt-5">
         <SiteHeader />
       </div>
-      <main id="conteudo" className="frame pb-32">
-        <Link href="/noticias" className="link mt-14 inline-flex items-center gap-2 font-semibold md:mt-20">
+      <main id="conteudo" className="frame mx-auto max-w-[calc(840px+var(--margin)+var(--margin))] pb-32">
+        <Link href="/noticias" className="link mt-8 inline-flex items-center gap-2 font-semibold md:mt-12">
           <ArrowLeftIcon aria-hidden className="size-4" />
           Voltar para Notícias
         </Link>
 
         <article className="mt-8">
-          <header className="max-w-5xl">
+          <header className="text-center">
             <p className="small font-semibold text-sky">{n.categoria}</p>
-            <h1 className="mt-2 text-[clamp(32px,4.6vw,68px)] font-extrabold leading-[1.02] tracking-[-0.045em] text-balance">
+            <h1 className="mt-2 text-[clamp(32px,4.4vw,61px)] font-extrabold leading-[1.02] tracking-[-0.045em] text-balance">
               {n.titulo}
             </h1>
             <p className="small mt-4 text-muted-foreground">
@@ -65,50 +64,41 @@ export default async function PaginaNoticia({ params }: Props) {
           {n.imagem && (
             // a capa nunca passa da largura do arquivo original (as do blog têm
             // 1024 px): ampliada, perderia nitidez
-            <div className="media mt-10 w-fit max-w-full md:mt-14">
+            <div className="mt-6 md:mt-8">
               <Image
                 src={n.imagem}
                 alt=""
                 width={1600}
                 height={1066}
-                sizes="100vw"
+                sizes="(min-width: 904px) 840px, 96vw"
                 priority
                 unoptimized={n.imagem.startsWith("http")}
-                className="h-auto max-h-[78svh] w-auto max-w-full"
+                className="mx-auto block h-auto max-h-[78svh] w-auto max-w-full rounded-[var(--radius)]"
               />
             </div>
           )}
 
-          <div className="grid12 mt-10 gap-y-10 md:mt-14">
-            <div
-              className="noticia-texto col-span-12 lg:col-span-7"
-              dangerouslySetInnerHTML={{ __html: htmlParaMostrar(n.conteudo) }}
-            />
-            <aside className="col-span-12 flex flex-col gap-8 lg:col-span-4 lg:col-start-9">
+          <div className="mx-auto mt-6 max-w-[692px] md:mt-7">
+            <div className="noticia-texto" dangerouslySetInnerHTML={{ __html: htmlParaMostrar(n.conteudo) }} />
+            <div className="mt-8 border-t border-foreground/15 pt-5">
               <Compartilhar url={url} titulo={n.titulo} imagem={n.imagem ?? undefined} />
-              <div>
-                <p className="font-semibold">{txt(cfg.paginas, "redesTitulo")}</p>
-                <div className="mt-3">
-                  <RedesSociais />
-                </div>
-              </div>
-            </aside>
+            </div>
           </div>
         </article>
 
         {relacionadas.length > 0 && (
-          <section aria-labelledby="relacionadas" className="mt-24">
+          <section aria-labelledby="relacionadas" className="mt-12 border-t border-foreground/15 pt-6 md:mt-14">
             <h2 id="relacionadas" className="text-[clamp(26px,2.6vw,40px)] font-extrabold tracking-[-0.04em]">
               {preencher(txt(cfg.paginas, "relacionadas"), { categoria: n.categoria === "Geral" ? "o Dask" : n.categoria })}
             </h2>
-            <ul className="mt-8 grid gap-8 md:grid-cols-3">
+            <ul className="mt-5 grid gap-4 md:grid-cols-3 md:gap-5">
               {relacionadas.map((r) => (
                 <li key={r.slug}>
-                  <Link href={`/noticias/${r.slug}`} className="group block">
+                  <Link href={`/noticias/${r.slug}`} className="group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 md:block">
                     <div className="media aspect-[4/3]">
                       {r.miniatura && <Image src={r.miniatura} alt="" width={768} height={576} unoptimized sizes="33vw" />}
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold leading-snug text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+                    <h3 className="text-base font-semibold leading-snug text-balance group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4 md:mt-3">
                       {r.titulo}
                     </h3>
                   </Link>

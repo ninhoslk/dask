@@ -9,11 +9,12 @@ import { IconeInstagram, IconeWhatsApp } from "@/components/icones-redes"
 import { contatoDe, redesDe } from "@/lib/conteudo/dados"
 import { rolarPara } from "@/lib/rolagem"
 
-// Canto inferior direito: WhatsApp sempre visível; Instagram logo acima; o
-// "voltar ao topo" só aparece depois de uma tela e meia de rolagem, para não
-// poluir a abertura. Fora do ar no painel administrativo.
+// Atalhos de contato e redes no canto inferior direito, exceto na leitura de
+// uma notícia. O botão de voltar ao topo aparece após uma tela e meia.
+// Os atalhos ficam fora do painel administrativo.
 export function BotoesFlutuantes({ naPrevia = false }: { naPrevia?: boolean } = {}) {
   const pathname = usePathname()
+  const mostrarRedes = !pathname?.startsWith("/noticias/")
   const topo = useRef<HTMLButtonElement>(null)
   const cfg = useConfig()
   const { whatsappVisita, nome } = contatoDe(cfg)
@@ -56,7 +57,7 @@ export function BotoesFlutuantes({ naPrevia = false }: { naPrevia?: boolean } = 
       >
         <ArrowUpIcon aria-hidden className="size-5" />
       </button>
-      {instagram && (
+      {mostrarRedes && instagram && (
         <a
           href={instagram.link}
           target="_blank"
@@ -67,7 +68,7 @@ export function BotoesFlutuantes({ naPrevia = false }: { naPrevia?: boolean } = 
           <IconeInstagram className="size-5" />
         </a>
       )}
-      {whatsappVisita && (
+      {mostrarRedes && whatsappVisita && (
         <a
           href={whatsappVisita}
           target="_blank"
