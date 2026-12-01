@@ -1,7 +1,7 @@
 # Graph Report - dask  (2026-12-01)
 
 ## Corpus Check
-- 150 files · ~110,656 words
+- 150 files · ~110,657 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 10, .css 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5344cf30`
+- Built from commit: `327320a3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

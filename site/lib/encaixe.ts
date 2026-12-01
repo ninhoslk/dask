@@ -7,9 +7,8 @@
 //     No meio de uma seção alta não há ponto: a leitura fica livre.
 //   - "Perto" depende do sentido: descendo, até 30% de uma tela antes do
 //     ponto ou 10% depois; subindo, o inverso. Quem passa direto não volta.
-//   - Zonas livres [data-sem-encaixe] (abertura, Nossa história, Ensino,
-//     robótica, Notícias): enquanto uma delas ocupa 25% da tela ou mais, nada
-//     encaixa. No celular o componente nem chama esta regra (rolagem livre).
+//   - Zonas livres [data-sem-encaixe]: enquanto uma delas ocupa 25% da tela
+//     ou mais, nada encaixa. No celular, a rolagem é sempre livre.
 
 export const ANTES = 0.3
 export const DEPOIS = 0.1
