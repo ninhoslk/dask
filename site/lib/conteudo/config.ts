@@ -331,7 +331,6 @@ export const grupos: Grupo[] = [
         padrao: "Acompanhe os projetos, as atividades em sala, os eventos e as conquistas dos alunos do Colégio Dask.",
         ajuda: "{total} e {ano} são trocados pelo número de notícias e o ano da mais antiga.",
       },
-      { chave: "redesTitulo", rotulo: "Notícia · chamada para as redes", tipo: "texto", padrao: "Siga o Dask" },
       {
         chave: "relacionadas",
         rotulo: "Notícia · título das relacionadas",
